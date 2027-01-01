@@ -1,0 +1,27 @@
+name: sleep_radio
+description: "Sleep Radio: a calm internet radio with a sleep timer for Gizlet handhelds."
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_gizlet: ^0.4.2
+  gizlet_device_input:
+    git:
+      url: https://github.com/gizlet/device-input
+      ref: v2.4.0
+      path: dart
+  web: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

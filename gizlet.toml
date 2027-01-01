@@ -1,0 +1,82 @@
+id = "io.github.tul68.sleep-radio"
+name = "Sleep Radio"
+version = "0.1.0"
+kind = "app"
+runtime = 1
+category = "app"
+platform = "native"
+subcategories = ["media", "utility"]
+background = ["audio"]
+license = "MIT"
+color = "#0D1224"
+icon = "store/icon.png"
+cover = "store/cover.png"
+pattern = "store/pattern.png"
+screenshots = [
+  "store/screenshots/relax-playing.png",
+  "store/screenshots/stations.png",
+  "store/screenshots/sleep-timer.png",
+  "store/screenshots/add-station.png",
+]
+
+description = "A calm internet radio for Gizlet handhelds: Relax and regular stations, custom stream URLs, and a gentle fade-out sleep timer that keeps playing from the home screen."
+
+[descriptions]
+zh-CN = "为 Gizlet 掌机做的助眠网络收音机：助眠与常规电台双板块，支持自定义流地址与淡出定时关闭，回主页也能继续收听。"
+
+[names]
+zh-CN = "睡眠电台"
+
+[about]
+en = "store/about.en.md"
+zh-CN = "store/about.zh-CN.md"
+
+[[controls]]
+button = "dpad"
+action = "Move focus and pick a station"
+actions = { zh-CN = "移动焦点、选择电台" }
+
+[[controls]]
+button = "a"
+action = "Play, pause, or confirm"
+actions = { zh-CN = "播放、暂停或确认" }
+
+[[controls]]
+button = "b"
+action = "Stop, go back, or exit"
+actions = { zh-CN = "停止、返回或退出" }
+
+[[controls]]
+button = "x"
+action = "Open the sleep timer"
+actions = { zh-CN = "打开定时关闭菜单" }
+
+[[controls]]
+button = "y"
+action = "Toggle a 30-minute timer; on a custom station, delete it"
+actions = { zh-CN = "快捷开关 30 分钟定时；在自定义电台上为删除" }
+
+[[controls]]
+button = "l"
+action = "Switch to Relax"
+actions = { zh-CN = "切换到助眠板块" }
+
+[[controls]]
+button = "r"
+action = "Switch to regular stations"
+actions = { zh-CN = "切换到常规电台板块" }
+
+[[controls]]
+button = "select"
+action = "Mute or unmute"
+actions = { zh-CN = "静音或取消静音" }
+
+[[controls]]
+button = "start"
+action = "Add a custom station"
+actions = { zh-CN = "添加自定义电台" }
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "flutter-pi"

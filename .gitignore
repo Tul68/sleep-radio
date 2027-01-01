@@ -1,0 +1,10 @@
+.dart_tool/
+.packages
+build/
+dist/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.log
+.DS_Store
+.idea/
+.vscode/
