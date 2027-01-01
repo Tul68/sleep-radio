@@ -16,6 +16,11 @@ abstract final class nightColors {
   static const error = Color(0xFFFF8D94);
 }
 
+/// Fonts bundled with the app. Kept as constants so widgets without a
+/// [Material] ancestor still pick up the same CJK-capable fallback chain.
+const String appFontFamily = 'Inter';
+const List<String> appFontFallback = ['DroidSansFallback'];
+
 double uiScale(Size size) =>
     (size.width / 640 < size.height / 480
             ? size.width / 640
@@ -24,8 +29,8 @@ double uiScale(Size size) =>
 
 ThemeData nightTheme() => ThemeData(
       useMaterial3: true,
-      fontFamily: 'Inter',
-      fontFamilyFallback: const ['DroidSansFallback'],
+      fontFamily: appFontFamily,
+      fontFamilyFallback: appFontFallback,
       colorScheme: const ColorScheme.dark(
         primary: nightColors.accent,
         secondary: nightColors.cool,

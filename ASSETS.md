@@ -13,6 +13,7 @@ Built-in station URLs point to publicly available, listener-supported internet r
 
 - `assets/fonts/Inter-Regular.ttf`, `Inter-SemiBold.ttf`: Inter by Rasmus Andersson, SIL Open Font License 1.1 (`assets/fonts/Inter-OFL.txt`), copied from `gizlet/live`.
 - `assets/fonts/DroidSansFallbackFull.ttf`: Droid Sans Fallback by Google, Apache License 2.0 (`assets/fonts/DroidSansFallback-LICENSE.txt`), copied from `gizlet/live`. Provides Simplified Chinese glyphs on every host, including Store screenshot generation.
+- `test/fonts/MaterialIcons-Regular.otf`: Material Icons from Flutter 3.47.0's `material_fonts` archive, Apache License 2.0 (`test/fonts/MaterialIcons_LICENSE.txt`). Test-only; loaded by `test/screenshot_test.dart` so golden renders include `Icons.*` glyphs.
 
 ## Adapted code (MIT)
 

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,6 +46,16 @@ void main() {
       final cjk = await rootBundle.load('assets/fonts/DroidSansFallbackFull.ttf');
       fallback.addFont(Future<ByteData>.value(cjk.buffer.asByteData()));
       await fallback.load();
+
+      // Golden tests do not ship Flutter's material_fonts automatically.
+      // This is the exact MaterialIcons-Regular.otf from Flutter 3.47.0's
+      // material_fonts archive (see test/fonts/MaterialIcons_LICENSE.txt).
+      final iconBytes = await File(
+        'test/fonts/MaterialIcons-Regular.otf',
+      ).readAsBytes();
+      final icons = FontLoader('MaterialIcons');
+      icons.addFont(Future<ByteData>.value(ByteData.sublistView(iconBytes)));
+      await icons.load();
     });
   }
 

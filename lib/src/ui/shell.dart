@@ -240,128 +240,135 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
       },
       child: ListenableBuilder(
         listenable: Listenable.merge([player, library]),
-        builder: (context, _) => Stack(
-          children: [
-            Column(
-              children: [
-                _Header(
-                  l10n: l10n,
-                  scale: scale,
-                  group: group,
-                  countdown: countdown,
-                  onGroupTap: _selectGroup,
-                  onTimerTap: _openTimer,
-                ),
-                Expanded(
-                  child: KeyedSubtree(
-                    key: ValueKey(group),
-                    child: FocusTraversalGroup(
-                      child: ListView.builder(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14 * scale,
-                          vertical: 8 * scale,
-                        ),
-                        itemCount: stations.length + 1,
-                        itemBuilder: (context, index) {
-                          if (index == stations.length) {
+        builder: (context, _) => DefaultTextStyle(
+          style: const TextStyle(
+            fontFamily: appFontFamily,
+            fontFamilyFallback: appFontFallback,
+            color: nightColors.text,
+          ),
+          child: Stack(
+            children: [
+              Column(
+                children: [
+                  _Header(
+                    l10n: l10n,
+                    scale: scale,
+                    group: group,
+                    countdown: countdown,
+                    onGroupTap: _selectGroup,
+                    onTimerTap: _openTimer,
+                  ),
+                  Expanded(
+                    child: KeyedSubtree(
+                      key: ValueKey(group),
+                      child: FocusTraversalGroup(
+                        child: ListView.builder(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 14 * scale,
+                            vertical: 8 * scale,
+                          ),
+                          itemCount: stations.length + 1,
+                          itemBuilder: (context, index) {
+                            if (index == stations.length) {
+                              return Padding(
+                                padding: EdgeInsets.only(
+                                  top: 6 * scale,
+                                  bottom: 10 * scale,
+                                ),
+                                child: _AddTile(
+                                  l10n: l10n,
+                                  scale: scale,
+                                  onTap: _openEditor,
+                                ),
+                              );
+                            }
+                            final station = stations[index];
+                            final active = current?.id == station.id && player.isActive;
                             return Padding(
-                              padding: EdgeInsets.only(
-                                top: 6 * scale,
-                                bottom: 10 * scale,
-                              ),
-                              child: _AddTile(
+                              padding: EdgeInsets.only(bottom: 6 * scale),
+                              child: _StationTile(
                                 l10n: l10n,
                                 scale: scale,
-                                onTap: _openEditor,
+                                station: station,
+                                active: active,
+                                autofocus: index == 0 && playingHere == false,
+                                onTap: () => unawaited(_play(station)),
+                                onDelete: station.custom
+                                    ? () => setState(() {
+                                          deleting = station;
+                                          overlay = OverlayMode.deleteConfirm;
+                                        })
+                                    : null,
                               ),
                             );
-                          }
-                          final station = stations[index];
-                          final active = current?.id == station.id && player.isActive;
-                          return Padding(
-                            padding: EdgeInsets.only(bottom: 6 * scale),
-                            child: _StationTile(
-                              l10n: l10n,
-                              scale: scale,
-                              station: station,
-                              active: active,
-                              autofocus: index == 0 && playingHere == false,
-                              onTap: () => unawaited(_play(station)),
-                              onDelete: station.custom
-                                  ? () => setState(() {
-                                        deleting = station;
-                                        overlay = OverlayMode.deleteConfirm;
-                                      })
-                                  : null,
-                            ),
-                          );
-                        },
+                          },
+                        ),
                       ),
                     ),
                   ),
-                ),
-                _NowPlayingBar(
-                  l10n: l10n,
-                  scale: scale,
-                  player: player,
-                  countdown: countdown,
-                  onRetry: () => unawaited(player.retry()),
-                  onStop: () => unawaited(player.stop(clearCurrent: false)),
-                ),
-              ],
-            ),
-            if (toast != null)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 56 * scale,
-                child: IgnorePointer(
-                  child: Center(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 14 * scale,
-                        vertical: 6 * scale,
-                      ),
-                      decoration: BoxDecoration(
-                        color: nightColors.surfaceRaised,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: nightColors.accent),
-                      ),
-                      child: Text(
-                        toast!,
-                        style: TextStyle(
-                          fontSize: 12 * scale,
-                          color: nightColors.text,
+                  _NowPlayingBar(
+                    l10n: l10n,
+                    scale: scale,
+                    player: player,
+                    countdown: countdown,
+                    onRetry: () => unawaited(player.retry()),
+                    onStop: () => unawaited(player.stop(clearCurrent: false)),
+                  ),
+                ],
+              ),
+              if (toast != null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 56 * scale,
+                  child: IgnorePointer(
+                    child: Center(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14 * scale,
+                          vertical: 6 * scale,
+                        ),
+                        decoration: BoxDecoration(
+                          color: nightColors.surfaceRaised,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: nightColors.accent),
+                        ),
+                        child: Text(
+                          toast!,
+                          style: TextStyle(
+                            fontSize: 12 * scale,
+                            color: nightColors.text,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            if (overlay == OverlayMode.timer)
-              TimerSheet(
-                l10n: l10n,
-                scale: scale,
-                selected: timer.option,
-                onSelect: _chooseTimer,
-                onClose: _closeOverlay,
-              ),
-            if (overlay == OverlayMode.editor)
-              StationEditor(
-                l10n: l10n,
-                scale: scale,
-                onSave: (station) => unawaited(_saveStation(station)),
-                onCancel: _closeOverlay,
-              ),
-            if (overlay == OverlayMode.deleteConfirm)
-              _DeleteConfirm(
-                l10n: l10n,
-                scale: scale,
-                name: deleting?.name(l10n) ?? '',
-                onConfirm: () => unawaited(_confirmDelete()),
-                onCancel: _closeOverlay,
-              ),
+              if (overlay == OverlayMode.timer)
+                TimerSheet(
+                  l10n: l10n,
+                  scale: scale,
+                  selected: timer.option,
+                  onSelect: _chooseTimer,
+                  onClose: _closeOverlay,
+                ),
+              if (overlay == OverlayMode.editor)
+                StationEditor(
+                  l10n: l10n,
+                  scale: scale,
+                  onSave: (station) => unawaited(_saveStation(station)),
+                  onCancel: _closeOverlay,
+                ),
+              if (overlay == OverlayMode.deleteConfirm)
+                _DeleteConfirm(
+                  l10n: l10n,
+                  scale: scale,
+                  name: deleting?.name(l10n) ?? '',
+                  onConfirm: () => unawaited(_confirmDelete()),
+                  onCancel: _closeOverlay,
+                ),
           ],
+          ),
         ),
       ),
     );
