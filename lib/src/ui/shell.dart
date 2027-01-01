@@ -47,6 +47,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
   late StationGroup group;
   late OverlayMode overlay;
   Station? deleting;
+  String? focusedStationId;
   String? toast;
   Timer? ticker;
   Timer? toastTimer;
@@ -99,7 +100,10 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
 
   void _selectGroup(StationGroup next) {
     if (group == next) return;
-    setState(() => group = next);
+    setState(() {
+      group = next;
+      focusedStationId = null;
+    });
   }
 
   Future<void> _play(Station station) async {
@@ -152,6 +156,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
     await library.remove(target.id);
     setState(() {
       deleting = null;
+      focusedStationId = null;
       overlay = OverlayMode.none;
     });
     _showToast(l10n.deleted);
@@ -198,7 +203,15 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
         _openTimer();
         return true;
       case GizletButton.y:
-        if (timer.isActive) {
+        final focused = focusedStationId == null
+            ? null
+            : library.stationById(focusedStationId!);
+        if (focused != null && focused.custom) {
+          setState(() {
+            deleting = focused;
+            overlay = OverlayMode.deleteConfirm;
+          });
+        } else if (timer.isActive) {
           timer.cancel();
           _showToast(l10n.timerOff);
         } else {
@@ -292,6 +305,13 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
                                 station: station,
                                 active: active,
                                 autofocus: index == 0 && playingHere == false,
+                                onFocusChange: (focused) {
+                                  if (focused && mounted) {
+                                    setState(
+                                      () => focusedStationId = station.id,
+                                    );
+                                  }
+                                },
                                 onTap: () => unawaited(_play(station)),
                                 onDelete: station.custom
                                     ? () => setState(() {
@@ -604,6 +624,7 @@ class _StationTile extends StatelessWidget {
     required this.active,
     required this.autofocus,
     required this.onTap,
+    this.onFocusChange,
     this.onDelete,
   });
 
@@ -613,12 +634,14 @@ class _StationTile extends StatelessWidget {
   final bool active;
   final bool autofocus;
   final VoidCallback onTap;
+  final ValueChanged<bool>? onFocusChange;
   final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
     return Focus(
       autofocus: autofocus,
+      onFocusChange: onFocusChange,
       child: Builder(
         builder: (context) {
           final focused = Focus.of(context).hasFocus;
