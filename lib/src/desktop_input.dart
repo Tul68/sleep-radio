@@ -12,15 +12,12 @@ import 'package:gizlet_device_input/gizlet_device_input.dart';
 /// Copyright (c) 2026 gizlet); see ASSETS.md.
 class DesktopGizletInput {
   DesktopGizletInput() {
-    _activeCount++;
     HardwareKeyboard.instance.addHandler(_onKey);
   }
 
-  static int _activeCount = 0;
-
   bool _disposed = false;
 
-  static const _keys = <PhysicalKeyboardKey, GizletButton>{
+  static final _keys = <PhysicalKeyboardKey, GizletButton>{
     PhysicalKeyboardKey.arrowUp: GizletButton.up,
     PhysicalKeyboardKey.keyW: GizletButton.up,
     PhysicalKeyboardKey.arrowDown: GizletButton.down,
@@ -108,7 +105,6 @@ class DesktopGizletInput {
   void dispose() {
     if (_disposed) return;
     _disposed = true;
-    _activeCount--;
     HardwareKeyboard.instance.removeHandler(_onKey);
     _down.clear();
     _controller.close();

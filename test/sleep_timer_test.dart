@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sleep_radio/sleep_timer.dart';
-import 'package:sleep_radio/strings.dart';
+import 'package:sleep_radio/src/sleep_timer.dart';
+import 'package:sleep_radio/src/strings.dart';
 
 void main() {
   test('starts with an exact deadline and counts down to zero', () {

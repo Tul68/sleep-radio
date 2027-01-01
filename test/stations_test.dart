@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sleep_radio/stations.dart';
-import 'package:sleep_radio/strings.dart';
+import 'package:sleep_radio/src/stations.dart';
+import 'package:sleep_radio/src/strings.dart';
 
 void main() {
   test('built-in stations are unique, valid HTTPS streams in both groups', () {

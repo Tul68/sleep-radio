@@ -12,7 +12,7 @@ enum SleepTimerOption {
 }
 
 class SleepTimer {
-  SleepTimer({DateTime? now}) : _now = now ?? DateTime.now();
+  SleepTimer({DateTime Function()? now}) : _now = now ?? DateTime.now;
 
   final DateTime Function() _now;
   SleepTimerOption _option = SleepTimerOption.off;

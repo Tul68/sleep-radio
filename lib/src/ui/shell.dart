@@ -44,8 +44,8 @@ class SleepRadioShell extends StatefulWidget {
 }
 
 class _SleepRadioShellState extends State<SleepRadioShell> {
-  late StationGroup group = widget.initialGroup;
-  OverlayMode overlay = widget.initialOverlay;
+  late StationGroup group;
+  late OverlayMode overlay;
   Station? deleting;
   String? toast;
   Timer? ticker;
@@ -60,6 +60,8 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
   @override
   void initState() {
     super.initState();
+    group = widget.initialGroup;
+    overlay = widget.initialOverlay;
     frozenCountdown = widget.initialCountdown;
     player.addListener(_onPlayerChanged);
     ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
@@ -858,7 +860,7 @@ class _NowPlayingBar extends StatelessWidget {
                 ),
               if (player.isActive && countdown != null)
                 Text(
-                  l10n.countdown(countdown),
+                  l10n.countdown(countdown!),
                   style: TextStyle(
                     fontSize: 12 * scale,
                     fontWeight: FontWeight.w800,

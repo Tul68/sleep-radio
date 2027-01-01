@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sleep_radio/radio_controller.dart';
-import 'package:sleep_radio/sleep_timer.dart';
-import 'package:sleep_radio/stations.dart';
-import 'package:sleep_radio/strings.dart';
-import 'package:sleep_radio/ui/shell.dart';
-import 'package:sleep_radio/ui/theme.dart';
+import 'package:sleep_radio/src/radio_controller.dart';
+import 'package:sleep_radio/src/sleep_timer.dart';
+import 'package:sleep_radio/src/stations.dart';
+import 'package:sleep_radio/src/strings.dart';
+import 'package:sleep_radio/src/ui/shell.dart';
+import 'package:sleep_radio/src/ui/theme.dart';
 
 import 'helpers.dart';
 

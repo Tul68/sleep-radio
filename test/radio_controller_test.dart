@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sleep_radio/radio_controller.dart';
-import 'package:sleep_radio/stations.dart';
+import 'package:sleep_radio/src/radio_controller.dart';
+import 'package:sleep_radio/src/stations.dart';
 
 import 'helpers.dart';
 
