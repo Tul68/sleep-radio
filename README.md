@@ -52,7 +52,7 @@ Custom stations and the last-tuned station live in `GIZLET_SAVE_DIR` (`stations.
 
 ## Verification
 
-Desktop / CI: `flutter analyze`, unit tests, golden captures at 1024×768, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing.
+Desktop / CI: `flutter analyze`, unit tests, golden captures at 1024×768, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing. For the `v0.1.1` stable release, the `.gzl` downloaded from Gizlet Store matched the API sha256; its `CHECKSUMS`, `manifest.json` (version `0.1.1`, `background: ["audio"]`, `entry: flutter-pi`), `flutter-pi.conf`, bundled fonts and runner channels were verified, and the Store page served the four final screenshots.
 
 Real handheld (needs a Gizlet OS device with background play): physical D-pad/A/B/L/R/Start/Select, screen readability at 640×480, live stream audio, timer fade-out, FN menu "Home, keep playing", Now Playing commands, and returning to the Launcher. Items not yet run on a physical device are reported as untested.
 
