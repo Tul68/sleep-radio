@@ -58,7 +58,9 @@ if [[ "$mode" == capture ]]; then
   exit
 fi
 
-"$flutter" test --no-pub test/stations_test.dart test/sleep_timer_test.dart test/radio_controller_test.dart
+"$flutter" test --no-pub \
+  test/stations_test.dart test/sleep_timer_test.dart test/radio_controller_test.dart \
+  test/radio_directory_test.dart test/layout_test.dart
 
 if [[ "$mode" == test ]]; then
   exit

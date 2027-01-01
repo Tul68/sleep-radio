@@ -10,16 +10,70 @@ import 'storage.dart';
 
 enum PlaybackStatus { idle, connecting, playing, error }
 
-/// Custom stations and last-tuned station, persisted under GIZLET_SAVE_DIR.
+/// User preferences persisted under GIZLET_SAVE_DIR.
+class RadioSettings {
+  const RadioSettings({
+    this.volume = 1.0,
+    this.fadeSeconds = 8,
+    this.resumeLast = false,
+    this.language,
+  });
+
+  final double volume;
+  final int fadeSeconds;
+  final bool resumeLast;
+  final String? language;
+
+  static const Object _noValue = Object();
+
+  RadioSettings copyWith({
+    double? volume,
+    int? fadeSeconds,
+    bool? resumeLast,
+    Object? language = _noValue,
+  }) =>
+      RadioSettings(
+        volume: (volume ?? this.volume).clamp(0.0, 1.0).toDouble(),
+        fadeSeconds: fadeSeconds ?? this.fadeSeconds,
+        resumeLast: resumeLast ?? this.resumeLast,
+        language: identical(language, _noValue)
+            ? this.language
+            : language as String?,
+      );
+
+  Map<String, Object?> toJson() => {
+        'volume': volume,
+        'fadeSeconds': fadeSeconds,
+        'resumeLast': resumeLast,
+        if (language != null) 'language': language,
+      };
+
+  factory RadioSettings.fromJson(Map<String, Object?> json) => RadioSettings(
+        volume: (json['volume'] as num? ?? 1.0).toDouble().clamp(0.0, 1.0),
+        fadeSeconds: (json['fadeSeconds'] as num? ?? 8).toInt().clamp(1, 30).toInt(),
+        resumeLast: json['resumeLast'] as bool? ?? false,
+        language: json['language'] as String?,
+      );
+}
+
+/// Custom stations, last-tuned station, favorites and preferences,
+/// persisted under GIZLET_SAVE_DIR.
 class RadioLibrary extends ChangeNotifier {
   RadioLibrary(this.storage);
 
   final RadioStorage storage;
   List<Station> custom = <Station>[];
   String? lastStationId;
+  RadioSettings settings = const RadioSettings();
+  final Set<String> favorites = <String>{};
+  List<String> recent = <String>[];
 
   static const _customKey = 'stations';
   static const _lastKey = 'last_station';
+  static const _settingsKey = 'settings';
+  static const _favoritesKey = 'favorites';
+  static const _recentKey = 'recent';
+  static const _recentLimit = 12;
 
   Future<void> load() async {
     final rawCustom = await storage.read(_customKey);
@@ -38,7 +92,38 @@ class RadioLibrary extends ChangeNotifier {
       }
     }
     lastStationId = await storage.read(_lastKey);
+    settings = await _readJson(
+      _settingsKey,
+      (raw) => RadioSettings.fromJson(raw),
+    ) ??
+        const RadioSettings();
+    final fav = await _readJson(_favoritesKey, (raw) => raw);
+    if (fav is Map && fav['ids'] is List) {
+      favorites.addAll((fav['ids'] as List).whereType<String>());
+    }
+    final rec = await _readJson(_recentKey, (raw) => raw);
+    if (rec is Map && rec['ids'] is List) {
+      recent = (rec['ids'] as List)
+          .whereType<String>()
+          .take(_recentLimit)
+          .toList();
+    }
     notifyListeners();
+  }
+
+  Future<T?> _readJson<T>(String key, T Function(Map<String, Object?>) parse) async {
+    final raw = await storage.read(key);
+    if (raw == null) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, Object?>) return parse(decoded);
+      if (decoded is Map) {
+        return parse(Map<String, Object?>.from(decoded));
+      }
+    } on FormatException {
+      return null;
+    }
+    return null;
   }
 
   Future<void> add(Station station) async {
@@ -48,16 +133,37 @@ class RadioLibrary extends ChangeNotifier {
 
   Future<void> remove(String id) async {
     custom = custom.where((s) => s.id != id).toList();
+    favorites.remove(id);
+    recent.remove(id);
     if (lastStationId == id) lastStationId = null;
     await _save();
+    await _writeJson(_favoritesKey, {'ids': favorites.toList()});
+    await _writeJson(_recentKey, {'ids': recent});
   }
 
   Future<void> remember(String id) async {
+    recent = [id, ...recent.where((s) => s != id)].take(_recentLimit).toList();
+    await _writeJson(_recentKey, {'ids': recent});
     if (lastStationId == id) return;
     lastStationId = id;
     await storage.write(_lastKey, id);
     notifyListeners();
   }
+
+  Future<void> toggleFavorite(String id) async {
+    if (!favorites.remove(id)) favorites.add(id);
+    await _writeJson(_favoritesKey, {'ids': favorites.toList()});
+    notifyListeners();
+  }
+
+  Future<void> updateSettings(RadioSettings value) async {
+    settings = value;
+    await _writeJson(_settingsKey, value.toJson());
+    notifyListeners();
+  }
+
+  Future<void> _writeJson(String key, Map<String, Object?> value) async =>
+      storage.write(key, jsonEncode(value));
 
   Future<void> _save() async {
     await storage.write(
@@ -69,6 +175,24 @@ class RadioLibrary extends ChangeNotifier {
 
   List<Station> stations(StationGroup group) =>
       StationCatalog.forGroup(group, custom);
+
+  List<Station> favoriteStations() {
+    final out = <Station>[];
+    for (final id in favorites) {
+      final station = stationById(id);
+      if (station != null) out.add(station);
+    }
+    return out;
+  }
+
+  List<Station> recentStations() {
+    final out = <Station>[];
+    for (final id in recent) {
+      final station = stationById(id);
+      if (station != null) out.add(station);
+    }
+    return out;
+  }
 
   Station? stationById(String id) => StationCatalog.byId(id, custom);
 }
@@ -97,6 +221,12 @@ class RadioController extends ChangeNotifier {
   bool get isPlaying => status == PlaybackStatus.playing;
 
   double get effectiveVolume => muted ? 0.0 : volume;
+
+  /// Called once the library has loaded its persisted settings.
+  void applySettings() {
+    volume = library.settings.volume;
+    notifyListeners();
+  }
 
   Future<void> tune(Station station, {bool remember = true}) async {
     final generation = ++_generation;
@@ -158,6 +288,9 @@ class RadioController extends ChangeNotifier {
     if (volume > 0) muted = false;
     await backend.setVolume(effectiveVolume);
     notifyListeners();
+    unawaited(library.updateSettings(
+      library.settings.copyWith(volume: volume),
+    ));
   }
 
   Future<void> stepVolume(double delta) =>
@@ -169,15 +302,17 @@ class RadioController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Gentle 8-second fade-out before the sleep timer stops playback.
-  Future<void> fadeOutAndStop({int steps = 8}) async {
+  /// Gentle fade-out before the sleep timer stops playback. Duration is a
+  /// user preference (steps = fadeSeconds) so a light sleeper can shorten it.
+  Future<void> fadeOutAndStop({int? steps}) async {
     if (!isActive || _fading) return;
+    final count = (steps ?? library.settings.fadeSeconds).clamp(1, 30);
     _fading = true;
     final generation = _generation;
     final startVolume = effectiveVolume;
-    for (var step = steps; step >= 0; step--) {
+    for (var step = count; step >= 0; step--) {
       if (generation != _generation) return;
-      await backend.setVolume(startVolume * step / steps);
+      await backend.setVolume(startVolume * step / count);
       if (step > 0) {
         await Future<void>.delayed(const Duration(seconds: 1));
       }

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sleep_radio/src/radio_controller.dart';
+import 'package:sleep_radio/src/radio_directory.dart';
+import 'package:sleep_radio/src/search_controller.dart';
 import 'package:sleep_radio/src/sleep_timer.dart';
 import 'package:sleep_radio/src/stations.dart';
 import 'package:sleep_radio/src/strings.dart';
@@ -67,6 +69,7 @@ void main() {
     SleepTimerOption timerOption = SleepTimerOption.off,
     OverlayMode overlay = OverlayMode.none,
     Duration? countdown,
+    String query = '',
   }) async {
     await loadRealFonts(tester);
     tester.view.physicalSize = const Size(1024, 768);
@@ -80,6 +83,15 @@ void main() {
     addTearDown(ctx.player.dispose);
     final timer = SleepTimer(now: () => fixedNow);
     timer.start(timerOption);
+    final directory = RadioDirectory();
+    await tester.runAsync(() => directory.load());
+    final search = SearchController(
+      directory: directory,
+      library: ctx.library,
+      l10n: const L10n(true),
+    );
+    addTearDown(search.dispose);
+    if (query.isNotEmpty) search.type(query);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -90,6 +102,8 @@ void main() {
           library: ctx.library,
           timer: timer,
           l10n: const L10n(true),
+          directory: directory,
+          search: search,
           clock: () => fixedNow,
           initialGroup: group,
           initialOverlay: overlay,
@@ -98,6 +112,10 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 100));
+    if (overlay == OverlayMode.search) {
+      search.open();
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     expect(find.byType(SleepRadioShell), matchesGoldenFile('../build/screenshots/$golden'));
   }
 
@@ -140,6 +158,27 @@ void main() {
       group: StationGroup.relax,
       golden: 'add-station.png',
       overlay: OverlayMode.editor,
+    );
+  });
+
+  testWidgets('directory search', (tester) async {
+    await render(
+      tester,
+      station: StationCatalog.builtins.first,
+      group: StationGroup.relax,
+      golden: 'search.png',
+      overlay: OverlayMode.search,
+      query: 'ambient',
+    );
+  });
+
+  testWidgets('settings and diagnostics', (tester) async {
+    await render(
+      tester,
+      station: StationCatalog.builtins.first,
+      group: StationGroup.relax,
+      golden: 'settings.png',
+      overlay: OverlayMode.settings,
     );
   });
 }

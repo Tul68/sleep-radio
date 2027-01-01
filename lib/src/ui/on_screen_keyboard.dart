@@ -14,6 +14,7 @@ class OnScreenKeyboard extends StatelessWidget {
     required this.onBackspace,
     required this.onDone,
     this.autofocus = true,
+    this.firstKeyFocusNode,
   });
 
   final L10n l10n;
@@ -22,6 +23,7 @@ class OnScreenKeyboard extends StatelessWidget {
   final VoidCallback onBackspace;
   final VoidCallback onDone;
   final bool autofocus;
+  final FocusNode? firstKeyFocusNode;
 
   static const _rows = <String>[
     'abcdefghijklm',
@@ -49,7 +51,13 @@ class OnScreenKeyboard extends StatelessWidget {
                         label: char,
                         height: keyHeight,
                         fontSize: fontSize,
-                        autofocus: autofocus && row == _rows.first && char == 'a',
+                        autofocus: autofocus &&
+                            firstKeyFocusNode == null &&
+                            row == _rows.first &&
+                            char == 'a',
+                        focusNode: row == _rows.first && char == 'a'
+                            ? firstKeyFocusNode
+                            : null,
                         onTap: () => onCharacter(char),
                       ),
                     ),
@@ -109,6 +117,7 @@ class _KeyButton extends StatelessWidget {
     required this.onTap,
     this.autofocus = false,
     this.accent = false,
+    this.focusNode,
   });
 
   final String label;
@@ -117,10 +126,12 @@ class _KeyButton extends StatelessWidget {
   final VoidCallback onTap;
   final bool autofocus;
   final bool accent;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
     return Focus(
+      focusNode: focusNode,
       autofocus: autofocus,
       child: Builder(
         builder: (context) {

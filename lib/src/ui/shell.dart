@@ -4,17 +4,24 @@ import 'package:flutter/material.dart';
 import 'package:gizlet_device_input/gizlet_device_input.dart';
 
 import '../radio_controller.dart';
+import '../radio_directory.dart';
+import '../search_controller.dart';
 import '../sleep_timer.dart';
-import '../strings.dart';
 import '../stations.dart';
+import '../strings.dart';
+import 'search_sheet.dart';
+import 'settings_sheet.dart';
 import 'station_editor.dart';
 import 'theme.dart';
 import 'timer_sheet.dart';
 
-enum OverlayMode { none, timer, editor, deleteConfirm }
+enum OverlayMode { none, timer, editor, deleteConfirm, search, settings }
 
-/// The single controller-driven screen: two station groups, a focusable
-/// station list, a sleep-timer chip and the now-playing bar.
+/// Which station list is shown. L/R cycles through these.
+enum ViewMode { relax, regular, favorites, recent }
+
+/// The single controller-driven screen: station views, a focusable station
+/// list, the sleep timer, the directory search and the now-playing bar.
 class SleepRadioShell extends StatefulWidget {
   const SleepRadioShell({
     super.key,
@@ -23,6 +30,10 @@ class SleepRadioShell extends StatefulWidget {
     required this.timer,
     required this.l10n,
     required this.clock,
+    required this.directory,
+    required this.search,
+    this.languageLabel = '',
+    this.onLanguageChange,
     this.initialGroup = StationGroup.relax,
     this.initialOverlay = OverlayMode.none,
     this.initialCountdown,
@@ -34,6 +45,10 @@ class SleepRadioShell extends StatefulWidget {
   final SleepTimer timer;
   final L10n l10n;
   final DateTime Function() clock;
+  final RadioDirectory directory;
+  final SearchController search;
+  final String languageLabel;
+  final ValueChanged<String?>? onLanguageChange;
   final StationGroup initialGroup;
   final OverlayMode initialOverlay;
   final Duration? initialCountdown;
@@ -44,7 +59,7 @@ class SleepRadioShell extends StatefulWidget {
 }
 
 class _SleepRadioShellState extends State<SleepRadioShell> {
-  late StationGroup group;
+  late ViewMode view;
   late OverlayMode overlay;
   Station? deleting;
   String? focusedStationId;
@@ -61,7 +76,9 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
   @override
   void initState() {
     super.initState();
-    group = widget.initialGroup;
+    view = widget.initialGroup == StationGroup.regular
+        ? ViewMode.regular
+        : ViewMode.relax;
     overlay = widget.initialOverlay;
     frozenCountdown = widget.initialCountdown;
     player.addListener(_onPlayerChanged);
@@ -98,12 +115,31 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
     });
   }
 
-  void _selectGroup(StationGroup next) {
-    if (group == next) return;
+  List<Station> get visibleStations => switch (view) {
+        ViewMode.relax => library.stations(StationGroup.relax),
+        ViewMode.regular => library.stations(StationGroup.regular),
+        ViewMode.favorites => library.favoriteStations(),
+        ViewMode.recent => library.recentStations(),
+      };
+
+  String get emptyLabel => switch (view) {
+        ViewMode.favorites => l10n.emptyFavorites,
+        ViewMode.recent => l10n.emptyRecent,
+        _ => l10n.idle,
+      };
+
+  void _selectView(ViewMode next) {
+    if (view == next) return;
     setState(() {
-      group = next;
+      view = next;
       focusedStationId = null;
     });
+  }
+
+  void _cycleView(int direction) {
+    final values = ViewMode.values;
+    final index = values.indexOf(view);
+    _selectView(values[(index + direction + values.length) % values.length]);
   }
 
   Future<void> _play(Station station) async {
@@ -126,6 +162,13 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
     _showToast(l10n.timerChoice(option.minutes));
   }
 
+  void _chooseCustom(int minutes) {
+    timer.startCustom(minutes);
+    frozenCountdown = null;
+    setState(() => overlay = OverlayMode.none);
+    _showToast(l10n.timerChoice(minutes));
+  }
+
   void _closeOverlay() {
     setState(() {
       overlay = OverlayMode.none;
@@ -137,13 +180,38 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
     setState(() => overlay = OverlayMode.editor);
   }
 
+  void _openSearch() {
+    setState(() => overlay = OverlayMode.search);
+    widget.search.open();
+  }
+
+  void _openSettings() {
+    setState(() => overlay = OverlayMode.settings);
+  }
+
   Future<void> _saveStation(Station station) async {
     await library.add(station);
     setState(() {
-      group = station.group;
+      view = station.group == StationGroup.relax
+          ? ViewMode.relax
+          : ViewMode.regular;
       overlay = OverlayMode.none;
     });
     _showToast(l10n.saved);
+    await _play(station);
+  }
+
+  Future<void> _addFromDirectory(DirectoryEntry entry) async {
+    final existing = library.stationById(entry.id);
+    final station = existing ?? entry.toStation(widget.search.addGroup);
+    if (existing == null) await library.add(station);
+    setState(() {
+      view = station.group == StationGroup.relax
+          ? ViewMode.relax
+          : ViewMode.regular;
+      overlay = OverlayMode.none;
+    });
+    _showToast(existing == null ? l10n.saved : l10n.searchAdded);
     await _play(station);
   }
 
@@ -160,6 +228,37 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
       overlay = OverlayMode.none;
     });
     _showToast(l10n.deleted);
+  }
+
+  void _settingsButton(GizletButton button) {
+    switch (button) {
+      case GizletButton.l1:
+        unawaited(player.stepVolume(-0.1));
+      case GizletButton.r1:
+        unawaited(player.stepVolume(0.1));
+      case GizletButton.x:
+        final options = <int>[4, 6, 8, 12, 16];
+        final index = options.indexOf(library.settings.fadeSeconds);
+        final next = options[(index + 1) % options.length];
+        unawaited(library.updateSettings(
+          library.settings.copyWith(fadeSeconds: next),
+        ));
+        _showToast('${l10n.timerFade} $next ${l10n.timerSeconds}');
+      case GizletButton.y:
+        unawaited(library.updateSettings(
+          library.settings.copyWith(resumeLast: !library.settings.resumeLast),
+        ));
+      case GizletButton.start:
+        final options = <String?>['auto', 'zh-CN', 'en'];
+        final current = library.settings.language ?? 'auto';
+        final index = options.indexOf(current);
+        final next = options[(index + 1) % options.length];
+        widget.onLanguageChange?.call(next == 'auto' ? null : next);
+      case GizletButton.select:
+        unawaited(player.toggleMute());
+      default:
+        break;
+    }
   }
 
   /// Handles Gizlet buttons that are app-level commands. D-pad and A return
@@ -191,13 +290,29 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
       }
       return null;
     }
+    if (overlay == OverlayMode.search) {
+      if (widget.search.onButton(button)) return true;
+      if (button == GizletButton.b) {
+        _closeOverlay();
+        return true;
+      }
+      return null;
+    }
+    if (overlay == OverlayMode.settings) {
+      if (button == GizletButton.b) {
+        _closeOverlay();
+        return true;
+      }
+      _settingsButton(button);
+      return true;
+    }
 
     switch (button) {
       case GizletButton.l1:
-        _selectGroup(StationGroup.relax);
+        _cycleView(-1);
         return true;
       case GizletButton.r1:
-        _selectGroup(StationGroup.regular);
+        _cycleView(1);
         return true;
       case GizletButton.x:
         _openTimer();
@@ -211,15 +326,15 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
             deleting = focused;
             overlay = OverlayMode.deleteConfirm;
           });
-        } else if (timer.isActive) {
-          timer.cancel();
-          _showToast(l10n.timerOff);
-        } else {
-          _chooseTimer(SleepTimerOption.minutes30);
+        } else if (focused != null) {
+          unawaited(library.toggleFavorite(focused.id));
+          _showToast(library.favorites.contains(focused.id)
+              ? l10n.favoriteOn
+              : l10n.favoriteOff);
         }
         return true;
       case GizletButton.start:
-        _openEditor();
+        _openSearch();
         return true;
       case GizletButton.select:
         unawaited(player.toggleMute());
@@ -238,12 +353,12 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final scale = uiScale(size);
-    final stations = library.stations(group);
+    final metrics = LayoutMetrics(MediaQuery.sizeOf(context));
+    final scale = metrics.scale;
+    final stations = visibleStations;
     final countdown = frozenCountdown ?? timer.remaining(at: widget.clock());
     final current = player.current;
-    final playingHere = current != null && current.group == group && player.isActive;
+    final playingHere = current != null && player.isActive;
 
     return Actions(
       actions: {
@@ -265,74 +380,48 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
                 children: [
                   _Header(
                     l10n: l10n,
-                    scale: scale,
-                    group: group,
+                    metrics: metrics,
+                    view: view,
                     countdown: countdown,
-                    onGroupTap: _selectGroup,
+                    onViewTap: _selectView,
                     onTimerTap: _openTimer,
                   ),
                   Expanded(
                     child: KeyedSubtree(
-                      key: ValueKey(group),
-                      child: FocusTraversalGroup(
-                        child: ListView.builder(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 14 * scale,
-                            vertical: 8 * scale,
-                          ),
-                          itemCount: stations.length + 1,
-                          itemBuilder: (context, index) {
-                            if (index == stations.length) {
-                              return Padding(
-                                padding: EdgeInsets.only(
-                                  top: 6 * scale,
-                                  bottom: 10 * scale,
-                                ),
-                                child: _AddTile(
-                                  l10n: l10n,
-                                  scale: scale,
-                                  onTap: _openEditor,
-                                ),
-                              );
-                            }
-                            final station = stations[index];
-                            final active = current?.id == station.id && player.isActive;
-                            return Padding(
-                              padding: EdgeInsets.only(bottom: 6 * scale),
-                              child: _StationTile(
-                                l10n: l10n,
-                                scale: scale,
-                                station: station,
-                                active: active,
-                                autofocus: index == 0 && playingHere == false,
-                                onFocusChange: (focused) {
-                                  if (focused && mounted) {
-                                    setState(
-                                      () => focusedStationId = station.id,
-                                    );
-                                  }
-                                },
-                                onTap: () => unawaited(_play(station)),
-                                onDelete: station.custom
-                                    ? () => setState(() {
-                                          deleting = station;
-                                          overlay = OverlayMode.deleteConfirm;
-                                        })
-                                    : null,
-                              ),
-                            );
-                          },
-                        ),
+                      key: ValueKey(view),
+                      child: _StationList(
+                        l10n: l10n,
+                        metrics: metrics,
+                        stations: stations,
+                        emptyLabel: emptyLabel,
+                        current: current,
+                        playingHere: playingHere,
+                        favorites: library.favorites,
+                        showAddTiles: view == ViewMode.relax ||
+                            view == ViewMode.regular,
+                        onFocus: (focused, id) {
+                          if (focused && mounted) {
+                            setState(() => focusedStationId = id);
+                          }
+                        },
+                        onTap: (station) => unawaited(_play(station)),
+                        onDelete: (station) => setState(() {
+                          deleting = station;
+                          overlay = OverlayMode.deleteConfirm;
+                        }),
+                        onSearch: _openSearch,
+                        onEditor: _openEditor,
                       ),
                     ),
                   ),
                   _NowPlayingBar(
                     l10n: l10n,
-                    scale: scale,
+                    metrics: metrics,
                     player: player,
                     countdown: countdown,
                     onRetry: () => unawaited(player.retry()),
                     onStop: () => unawaited(player.stop(clearCurrent: false)),
+                    onSettings: _openSettings,
                   ),
                 ],
               ),
@@ -369,7 +458,9 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
                   l10n: l10n,
                   scale: scale,
                   selected: timer.option,
+                  fadeSeconds: library.settings.fadeSeconds,
                   onSelect: _chooseTimer,
+                  onCustom: _chooseCustom,
                   onClose: _closeOverlay,
                 ),
               if (overlay == OverlayMode.editor)
@@ -387,9 +478,116 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
                   onConfirm: () => unawaited(_confirmDelete()),
                   onCancel: _closeOverlay,
                 ),
-          ],
+              if (overlay == OverlayMode.search)
+                SearchSheet(
+                  controller: widget.search,
+                  l10n: l10n,
+                  scale: scale,
+                  onAdd: (entry) => unawaited(_addFromDirectory(entry)),
+                  onClose: _closeOverlay,
+                  onManual: _openEditor,
+                  onSettings: _openSettings,
+                ),
+              if (overlay == OverlayMode.settings)
+                SettingsSheet(
+                  player: player,
+                  library: library,
+                  directory: widget.directory,
+                  l10n: l10n,
+                  scale: scale,
+                  languageLabel: widget.languageLabel,
+                  onClose: _closeOverlay,
+                ),
+            ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _StationList extends StatelessWidget {
+  const _StationList({
+    required this.l10n,
+    required this.metrics,
+    required this.stations,
+    required this.emptyLabel,
+    required this.current,
+    required this.playingHere,
+    required this.favorites,
+    required this.showAddTiles,
+    required this.onFocus,
+    required this.onTap,
+    required this.onDelete,
+    required this.onSearch,
+    required this.onEditor,
+  });
+
+  final L10n l10n;
+  final LayoutMetrics metrics;
+  final List<Station> stations;
+  final String emptyLabel;
+  final Station? current;
+  final bool playingHere;
+  final Set<String> favorites;
+  final bool showAddTiles;
+  final void Function(bool focused, String id) onFocus;
+  final ValueChanged<Station> onTap;
+  final ValueChanged<Station> onDelete;
+  final VoidCallback onSearch;
+  final VoidCallback onEditor;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = metrics.scale;
+    if (stations.isEmpty && !showAddTiles) {
+      return Center(
+        child: Text(
+          emptyLabel,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12 * scale, color: nightColors.muted),
+        ),
+      );
+    }
+    final tileCount = stations.length + (showAddTiles ? 2 : 0);
+    return FocusTraversalGroup(
+      child: GridView.builder(
+        padding: EdgeInsets.symmetric(
+          horizontal: 12 * scale,
+          vertical: 6 * scale,
+        ),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: metrics.twoColumn ? 2 : 1,
+          mainAxisExtent: 56 * scale,
+          crossAxisSpacing: 6 * scale,
+          mainAxisSpacing: 4 * scale,
+        ),
+        itemCount: tileCount,
+        itemBuilder: (context, index) {
+          if (index >= stations.length) {
+            final isSearch = index == stations.length;
+            return _AddTile(
+              l10n: l10n,
+              scale: scale,
+              label: isSearch ? l10n.searchFromDirectory : l10n.addStation,
+              icon: isSearch ? Icons.search : Icons.add_circle_outline,
+              onTap: isSearch ? onSearch : onEditor,
+            );
+          }
+          final station = stations[index];
+          final active = current?.id == station.id && playingHere;
+          return _StationTile(
+            l10n: l10n,
+            scale: scale,
+            station: station,
+            active: active,
+            favorite: favorites.contains(station.id),
+            autofocus: index == 0 && playingHere == false,
+            onFocusChange: (focused) => onFocus(focused, station.id),
+            onTap: () => onTap(station),
+            onDelete: station.custom ? () => onDelete(station) : null,
+          );
+        },
       ),
     );
   }
@@ -398,91 +596,114 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
 class _Header extends StatelessWidget {
   const _Header({
     required this.l10n,
-    required this.scale,
-    required this.group,
+    required this.metrics,
+    required this.view,
     required this.countdown,
-    required this.onGroupTap,
+    required this.onViewTap,
     required this.onTimerTap,
   });
 
   final L10n l10n;
-  final double scale;
-  final StationGroup group;
+  final LayoutMetrics metrics;
+  final ViewMode view;
   final Duration? countdown;
-  final ValueChanged<StationGroup> onGroupTap;
+  final ValueChanged<ViewMode> onViewTap;
   final VoidCallback onTimerTap;
 
   @override
   Widget build(BuildContext context) {
-    return FocusTraversalGroup(
-      child: Container(
-        padding: EdgeInsets.fromLTRB(
-          14 * scale,
-          10 * scale,
-          14 * scale,
-          8 * scale,
-        ),
-        decoration: const BoxDecoration(
-          color: nightColors.bgDeep,
-          border: Border(bottom: BorderSide(color: nightColors.border)),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              Icons.nightlight_round,
-              size: 22 * scale,
-              color: nightColors.accent,
-            ),
-            SizedBox(width: 8 * scale),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.appName,
-                    style: TextStyle(
-                      fontSize: 17 * scale,
-                      fontWeight: FontWeight.w800,
-                      color: nightColors.text,
-                    ),
-                  ),
-                  Text(
-                    l10n.tagline,
-                    style: TextStyle(
-                      fontSize: 10 * scale,
-                      color: nightColors.muted,
-                    ),
-                  ),
-                ],
+    final scale = metrics.scale;
+    final title = Row(
+      children: [
+        Icon(Icons.nightlight_round,
+            size: 22 * scale, color: nightColors.accent),
+        SizedBox(width: 8 * scale),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l10n.appName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 17 * scale,
+                  fontWeight: FontWeight.w800,
+                  color: nightColors.text,
+                ),
               ),
-            ),
-            _TabChip(
-              label: l10n.tabRelax,
-              icon: Icons.spa_outlined,
-              selected: group == StationGroup.relax,
-              scale: scale,
-              onTap: () => onGroupTap(StationGroup.relax),
-            ),
-            SizedBox(width: 6 * scale),
-            _TabChip(
-              label: l10n.tabRegular,
-              icon: Icons.radio_outlined,
-              selected: group == StationGroup.regular,
-              scale: scale,
-              onTap: () => onGroupTap(StationGroup.regular),
-            ),
-            SizedBox(width: 6 * scale),
-            _TimerChip(
-              l10n: l10n,
-              scale: scale,
-              countdown: countdown,
-              onTap: onTimerTap,
-            ),
-          ],
+              Text(
+                l10n.tagline,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 10 * scale, color: nightColors.muted),
+              ),
+            ],
+          ),
         ),
+      ],
+    );
+
+    final chips = <Widget>[
+      for (final mode in ViewMode.values) ...[
+        _TabChip(
+          label: _viewLabel(mode, l10n),
+          icon: _viewIcon(mode),
+          selected: view == mode,
+          scale: scale,
+          onTap: () => onViewTap(mode),
+        ),
+        SizedBox(width: 5 * scale),
+      ],
+      _TimerChip(
+        l10n: l10n,
+        scale: scale,
+        countdown: countdown,
+        onTap: onTimerTap,
+      ),
+    ];
+
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        12 * scale,
+        (metrics.shortScreen ? 6 : 10) * scale,
+        12 * scale,
+        7 * scale,
+      ),
+      decoration: const BoxDecoration(
+        color: nightColors.bgDeep,
+        border: Border(bottom: BorderSide(color: nightColors.border)),
+      ),
+      child: FocusTraversalGroup(
+        child: metrics.stackedHeader
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  title,
+                  SizedBox(height: 6 * scale),
+                  Row(children: chips),
+                ],
+              )
+            : Row(children: [Expanded(child: title), ...chips]),
       ),
     );
   }
+
+  static String _viewLabel(ViewMode mode, L10n l10n) => switch (mode) {
+        ViewMode.relax => l10n.tabRelax,
+        ViewMode.regular => l10n.tabRegular,
+        ViewMode.favorites => l10n.tabFavorites,
+        ViewMode.recent => l10n.tabRecent,
+      };
+
+  static IconData _viewIcon(ViewMode mode) => switch (mode) {
+        ViewMode.relax => Icons.spa_outlined,
+        ViewMode.regular => Icons.radio_outlined,
+        ViewMode.favorites => Icons.favorite_border,
+        ViewMode.recent => Icons.history,
+      };
 }
 
 class _TabChip extends StatelessWidget {
@@ -513,8 +734,8 @@ class _TabChip extends StatelessWidget {
               onTap: onTap,
               borderRadius: BorderRadius.circular(8),
               child: Container(
-                height: 32 * scale,
-                padding: EdgeInsets.symmetric(horizontal: 9 * scale),
+                height: 30 * scale,
+                padding: EdgeInsets.symmetric(horizontal: 7 * scale),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
@@ -527,12 +748,14 @@ class _TabChip extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(icon, size: 14 * scale, color: nightColors.cool),
-                    SizedBox(width: 4 * scale),
+                    Icon(icon, size: 13 * scale, color: nightColors.cool),
+                    SizedBox(width: 3 * scale),
                     Text(
                       label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12 * scale,
+                        fontSize: 11 * scale,
                         fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                         color: nightColors.text,
                       ),
@@ -575,8 +798,8 @@ class _TimerChip extends StatelessWidget {
               onTap: onTap,
               borderRadius: BorderRadius.circular(8),
               child: Container(
-                height: 32 * scale,
-                padding: EdgeInsets.symmetric(horizontal: 9 * scale),
+                height: 30 * scale,
+                padding: EdgeInsets.symmetric(horizontal: 7 * scale),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
@@ -589,18 +812,17 @@ class _TimerChip extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.timer_outlined,
-                      size: 14 * scale,
-                      color: nightColors.accent,
-                    ),
-                    SizedBox(width: 4 * scale),
+                    Icon(Icons.timer_outlined,
+                        size: 13 * scale, color: nightColors.accent),
+                    SizedBox(width: 3 * scale),
                     Text(
                       active
                           ? '${l10n.timerActive} ${l10n.countdown(countdown!)}'
                           : l10n.timerTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12 * scale,
+                        fontSize: 11 * scale,
                         fontWeight: FontWeight.w700,
                         color: active ? nightColors.accent : nightColors.text,
                       ),
@@ -622,6 +844,7 @@ class _StationTile extends StatelessWidget {
     required this.scale,
     required this.station,
     required this.active,
+    required this.favorite,
     required this.autofocus,
     required this.onTap,
     this.onFocusChange,
@@ -632,6 +855,7 @@ class _StationTile extends StatelessWidget {
   final double scale;
   final Station station;
   final bool active;
+  final bool favorite;
   final bool autofocus;
   final VoidCallback onTap;
   final ValueChanged<bool>? onFocusChange;
@@ -680,9 +904,7 @@ class _StationTile extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13 * scale,
                           fontWeight: FontWeight.w800,
-                          color: active
-                              ? nightColors.bgDeep
-                              : nightColors.cool,
+                          color: active ? nightColors.bgDeep : nightColors.cool,
                         ),
                       ),
                     ),
@@ -714,19 +936,16 @@ class _StationTile extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (favorite)
+                      Icon(Icons.favorite,
+                          size: 13 * scale, color: nightColors.error),
                     if (onDelete != null)
-                      Icon(
-                        Icons.delete_outline,
-                        size: 14 * scale,
-                        color: nightColors.muted,
-                      ),
+                      Icon(Icons.delete_outline,
+                          size: 14 * scale, color: nightColors.muted),
                     if (active) ...[
                       SizedBox(width: 6 * scale),
-                      Icon(
-                        Icons.graphic_eq,
-                        size: 18 * scale,
-                        color: nightColors.accent,
-                      ),
+                      Icon(Icons.graphic_eq,
+                          size: 18 * scale, color: nightColors.accent),
                     ],
                   ],
                 ),
@@ -743,11 +962,15 @@ class _AddTile extends StatelessWidget {
   const _AddTile({
     required this.l10n,
     required this.scale,
+    required this.label,
+    required this.icon,
     required this.onTap,
   });
 
   final L10n l10n;
   final double scale;
+  final String label;
+  final IconData icon;
   final VoidCallback onTap;
 
   @override
@@ -774,15 +997,18 @@ class _AddTile extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.add_circle_outline,
-                        size: 18 * scale, color: nightColors.accent),
+                    Icon(icon, size: 17 * scale, color: nightColors.accent),
                     SizedBox(width: 8 * scale),
-                    Text(
-                      l10n.addStation,
-                      style: TextStyle(
-                        fontSize: 13 * scale,
-                        fontWeight: FontWeight.w600,
-                        color: nightColors.text,
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12 * scale,
+                          fontWeight: FontWeight.w600,
+                          color: nightColors.text,
+                        ),
                       ),
                     ),
                   ],
@@ -799,22 +1025,25 @@ class _AddTile extends StatelessWidget {
 class _NowPlayingBar extends StatelessWidget {
   const _NowPlayingBar({
     required this.l10n,
-    required this.scale,
+    required this.metrics,
     required this.player,
     required this.countdown,
     required this.onRetry,
     required this.onStop,
+    required this.onSettings,
   });
 
   final L10n l10n;
-  final double scale;
+  final LayoutMetrics metrics;
   final RadioController player;
   final Duration? countdown;
   final VoidCallback onRetry;
   final VoidCallback onStop;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
+    final scale = metrics.scale;
     final station = player.current;
     final statusText = switch (player.status) {
       PlaybackStatus.connecting => l10n.connecting,
@@ -832,10 +1061,10 @@ class _NowPlayingBar extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        14 * scale,
-        8 * scale,
-        14 * scale,
-        8 * scale,
+        12 * scale,
+        (metrics.shortScreen ? 5 : 8) * scale,
+        12 * scale,
+        6 * scale,
       ),
       decoration: const BoxDecoration(
         color: nightColors.bgDeep,
@@ -853,19 +1082,20 @@ class _NowPlayingBar extends StatelessWidget {
               ),
               SizedBox(width: 4 * scale),
               SizedBox(
-                width: 60 * scale,
+                width: 48 * scale,
                 child: LinearProgressIndicator(
                   value: player.effectiveVolume,
                   minHeight: 4 * scale,
                   backgroundColor: nightColors.surface,
-                  valueColor:
-                      const AlwaysStoppedAnimation(nightColors.accent),
+                  valueColor: const AlwaysStoppedAnimation(nightColors.accent),
                 ),
               ),
               SizedBox(width: 8 * scale),
               Expanded(
                 child: Text(
-                  station == null ? statusText : '${station.name(l10n)} · $statusText',
+                  station == null
+                      ? statusText
+                      : '${station.name(l10n)} · $statusText',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -883,10 +1113,7 @@ class _NowPlayingBar extends StatelessWidget {
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: Text(
-                    l10n.retry,
-                    style: TextStyle(fontSize: 11 * scale),
-                  ),
+                  child: Text(l10n.retry, style: TextStyle(fontSize: 11 * scale)),
                 ),
               if (player.isActive && countdown != null)
                 Text(
@@ -905,11 +1132,18 @@ class _NowPlayingBar extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints.tight(Size(22 * scale, 22 * scale)),
                 ),
+              IconButton(
+                onPressed: onSettings,
+                icon: Icon(Icons.settings_outlined,
+                    size: 16 * scale, color: nightColors.muted),
+                padding: EdgeInsets.zero,
+                constraints: BoxConstraints.tight(Size(22 * scale, 22 * scale)),
+              ),
             ],
           ),
           SizedBox(height: 3 * scale),
           Text(
-            l10n.hintBar,
+            metrics.compactHint ? l10n.hintBarShort : l10n.hintBar,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 9 * scale, color: nightColors.muted),

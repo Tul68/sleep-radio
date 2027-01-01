@@ -21,11 +21,41 @@ abstract final class nightColors {
 const String appFontFamily = 'Inter';
 const List<String> appFontFallback = ['DroidSansFallback'];
 
+/// Continuous relative sizing, derived from the *actual* window size.
+/// The clamp only prevents unreadably small or comically large text; the
+/// layout itself is driven by [LayoutMetrics] breakpoints.
 double uiScale(Size size) =>
     (size.width / 640 < size.height / 480
             ? size.width / 640
             : size.height / 480)
-        .clamp(0.80, 1.60);
+        .clamp(0.65, 1.60);
+
+/// Layout decisions for whatever screen or desktop window Flutter gets.
+/// One package runs on 640x480, 720x480, 720x720, 1024x768 and resized
+/// windows, so nothing may assume a fixed resolution or 4:3 shape.
+class LayoutMetrics {
+  LayoutMetrics(Size size)
+      : width = size.width,
+        height = size.height,
+        scale = uiScale(size);
+
+  final double width;
+  final double height;
+  final double scale;
+
+  /// Put the tab chips on their own row when the header would squeeze the
+  /// app title into a vertical column of single characters.
+  bool get stackedHeader => width < 560 * scale;
+
+  /// Enough room for a two-column station grid.
+  bool get twoColumn => width >= 880 * scale;
+
+  /// Short key hints on narrow screens.
+  bool get compactHint => width < 520 * scale;
+
+  /// Tight vertical space: smaller paddings and hint row.
+  bool get shortScreen => height < 420 * scale;
+}
 
 ThemeData nightTheme() => ThemeData(
       useMaterial3: true,

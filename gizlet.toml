@@ -1,6 +1,6 @@
 id = "io.github.tul68.sleep-radio"
 name = "Sleep Radio"
-version = "0.1.2"
+version = "0.2.0"
 kind = "app"
 runtime = 1
 category = "app"
@@ -16,12 +16,14 @@ screenshots = [
   "store/screenshots/stations.png",
   "store/screenshots/sleep-timer.png",
   "store/screenshots/add-station.png",
+  "store/screenshots/search.png",
+  "store/screenshots/settings.png",
 ]
 
-description = "A calm internet radio for Gizlet handhelds: Relax and regular stations, custom stream URLs, and a gentle fade-out sleep timer that keeps playing from the home screen."
+description = "A calm internet radio for Gizlet handhelds: an offline directory of 65 public streams with keyword and tag search, favorites and recent stations, custom stream URLs, and an adjustable fade-out sleep timer that keeps playing from the home screen."
 
 [descriptions]
-zh-CN = "为 Gizlet 掌机做的助眠网络收音机：助眠与常规电台双板块，支持自定义流地址与淡出定时关闭，回主页也能继续收听。"
+zh-CN = "为 Gizlet 掌机做的助眠网络收音机：内置 65 个公开电台目录，支持关键词/标签搜索添加、收藏与最近播放、自定义流地址、可调淡出定时关闭，回主页也能继续收听。"
 
 [names]
 zh-CN = "睡眠电台"
@@ -52,18 +54,18 @@ actions = { zh-CN = "打开定时关闭菜单" }
 
 [[controls]]
 button = "y"
-action = "Toggle a 30-minute timer; on a custom station, delete it"
-actions = { zh-CN = "快捷开关 30 分钟定时；在自定义电台上为删除" }
+action = "Favorite a station; on a custom station, delete it"
+actions = { zh-CN = "收藏当前电台；在自定义电台上为删除" }
 
 [[controls]]
 button = "l"
-action = "Switch to Relax"
-actions = { zh-CN = "切换到助眠板块" }
+action = "Previous view (Relax / Stations / Favorites / Recent)"
+actions = { zh-CN = "上一个视图（助眠 / 常规 / 收藏 / 最近）" }
 
 [[controls]]
 button = "r"
-action = "Switch to regular stations"
-actions = { zh-CN = "切换到常规电台板块" }
+action = "Next view (Relax / Stations / Favorites / Recent)"
+actions = { zh-CN = "下一个视图（助眠 / 常规 / 收藏 / 最近）" }
 
 [[controls]]
 button = "select"
@@ -72,8 +74,8 @@ actions = { zh-CN = "静音或取消静音" }
 
 [[controls]]
 button = "start"
-action = "Add a custom station"
-actions = { zh-CN = "添加自定义电台" }
+action = "Search the offline station directory"
+actions = { zh-CN = "打开离线电台目录搜索" }
 
 [[packages]]
 target = "aarch64-unknown-linux-gnu"

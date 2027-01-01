@@ -1,7 +1,7 @@
 name: sleep_radio
 description: "Sleep Radio: a calm internet radio with a sleep timer for Gizlet handhelds."
 publish_to: "none"
-version: 0.1.2
+version: 0.2.0
 
 environment:
   sdk: ^3.13.0
@@ -26,6 +26,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/radio_directory.json
     - assets/fonts/Inter-OFL.txt
     - assets/fonts/DroidSansFallback-LICENSE.txt
   fonts:

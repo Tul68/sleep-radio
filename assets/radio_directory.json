@@ -1,0 +1,1119 @@
+{
+ "schema": 1,
+ "generated": "2027-01-02",
+ "sources": [
+  "https://somafm.com/channels.json",
+  "https://api.somafm.com/<channel>.pls",
+  "https://stream.radioparadise.com/"
+ ],
+ "entries": [
+  {
+   "id": "somafm-beatblender",
+   "nameZh": "节拍搅拌机",
+   "nameEn": "Beat Blender",
+   "pinyin": "jiepai jiaobanji",
+   "tags": [
+    "electronic",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/beatblender-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "A late night blend of deep-house and downtempo chill."
+  },
+  {
+   "id": "somafm-brfm",
+   "nameZh": "黑石沙漠电台",
+   "nameEn": "Black Rock FM",
+   "pinyin": "heishi shamo diantai",
+   "tags": [
+    "eclectic",
+    "其他"
+   ],
+   "genre": "eclectic",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/brfm-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "From the Black Rock Desert playa to the world, year round!"
+  },
+  {
+   "id": "somafm-bootliquor",
+   "nameZh": "牛仔酒馆",
+   "nameEn": "Boot Liquor",
+   "pinyin": "niuzai jiuguan",
+   "tags": [
+    "americana",
+    "复古",
+    "民谣"
+   ],
+   "genre": "americana",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/bootliquor-320-mp3",
+   "bitrate": 320,
+   "source": "SomaFM",
+   "description": "Americana Roots music for Cowhands, Cowpokes and Cowtippers"
+  },
+  {
+   "id": "somafm-bossa",
+   "nameZh": "巴萨之外",
+   "nameEn": "Bossa Beyond",
+   "pinyin": "basa zhiwai",
+   "tags": [
+    "bossanova",
+    "world",
+    "世界音乐",
+    "休闲"
+   ],
+   "genre": "bossanova|world",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/bossa-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Silky-smooth, laid-back Brazilian-style rhythms of Bossa Nova, Samba and beyond"
+  },
+  {
+   "id": "somafm-chillits",
+   "nameZh": "露营慢调",
+   "nameEn": "Chillits Radio",
+   "pinyin": "luying mandiao",
+   "tags": [
+    "chill",
+    "live",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "chill|live",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/chillits-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Celebrating 25 years of music, chilling and camping"
+  },
+  {
+   "id": "somafm-christmas",
+   "nameZh": "圣诞休息室",
+   "nameEn": "Christmas Lounge",
+   "pinyin": "shengdan xiuxishi",
+   "tags": [
+    "holiday",
+    "节日"
+   ],
+   "genre": "holiday",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/christmas-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Chilled holiday grooves and classic winter lounge tracks. (Kid and Parent safe!) "
+  },
+  {
+   "id": "somafm-xmasrocks",
+   "nameZh": "圣诞摇滚",
+   "nameEn": "Christmas Rocks!",
+   "pinyin": "shengdan yaogun",
+   "tags": [
+    "holiday",
+    "节日"
+   ],
+   "genre": "holiday",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/xmasrocks-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Have your self an indie/alternative holiday season!"
+  },
+  {
+   "id": "somafm-cliqhop",
+   "nameZh": "智能舞曲",
+   "nameEn": "cliqhop idm",
+   "pinyin": "zhineng wuqu",
+   "tags": [
+    "electronic",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/cliqhop-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Blips'n'beeps backed mostly w/beats. Intelligent Dance Music."
+  },
+  {
+   "id": "somafm-covers",
+   "nameZh": "翻唱精选",
+   "nameEn": "Covers",
+   "pinyin": "fanchang jingxuan",
+   "tags": [
+    "eclectic",
+    "其他"
+   ],
+   "genre": "eclectic",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/covers-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Just covers. Songs you know by artists you don't. We've got you covered. "
+  },
+  {
+   "id": "somafm-darkzone",
+   "nameZh": "暗区",
+   "nameEn": "The Dark Zone",
+   "pinyin": "anqu",
+   "tags": [
+    "ambient",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/darkzone-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "The darker side of deep ambient. Music for staring into the Abyss. "
+  },
+  {
+   "id": "somafm-darkzone-low",
+   "nameZh": "暗区 · 低码率",
+   "nameEn": "The Dark Zone (low bitrate)",
+   "pinyin": "anqu",
+   "tags": [
+    "ambient",
+    "低码率",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/darkzone-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "The darker side of deep ambient. Music for staring into the Abyss. "
+  },
+  {
+   "id": "somafm-deepspaceone",
+   "nameZh": "深空一号",
+   "nameEn": "Deep Space One",
+   "pinyin": "shenkong yihao",
+   "tags": [
+    "ambient",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/deepspaceone-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Deep ambient electronic, experimental and space music. For inner and outer space exploration."
+  },
+  {
+   "id": "somafm-deepspaceone-low",
+   "nameZh": "深空一号 · 低码率",
+   "nameEn": "Deep Space One (low bitrate)",
+   "pinyin": "shenkong yihao",
+   "tags": [
+    "ambient",
+    "低码率",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/deepspaceone-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "Deep ambient electronic, experimental and space music. For inner and outer space exploration."
+  },
+  {
+   "id": "somafm-defcon",
+   "nameZh": "极客电台",
+   "nameEn": "DEF CON Radio",
+   "pinyin": "jike diantai",
+   "tags": [
+    "electronic",
+    "specials",
+    "电子"
+   ],
+   "genre": "electronic|specials",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/defcon-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Music for Hacking. The DEF CON Year-Round Channel."
+  },
+  {
+   "id": "somafm-deptstore",
+   "nameZh": "百货商店节日音乐",
+   "nameEn": "Department Store Christmas",
+   "pinyin": "baihuo shangdian jieri yinyue",
+   "tags": [
+    "holiday",
+    "节日"
+   ],
+   "genre": "holiday",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/deptstore-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Holiday Elevator Music from a more innocent time."
+  },
+  {
+   "id": "somafm-digitalis",
+   "nameZh": "数字迷幻",
+   "nameEn": "Digitalis",
+   "pinyin": "shuzi mihuan",
+   "tags": [
+    "alternative",
+    "electronic",
+    "独立",
+    "电子"
+   ],
+   "genre": "electronic|alternative",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/digitalis-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Digitally affected analog rock to calm the agitated heart."
+  },
+  {
+   "id": "somafm-doomed",
+   "nameZh": "暗黑工业",
+   "nameEn": "Doomed",
+   "pinyin": "anhei gongye",
+   "tags": [
+    "ambient",
+    "industrial",
+    "氛围",
+    "电子"
+   ],
+   "genre": "ambient|industrial",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/doomed-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Where every day is Halloween: Dark industrial/ambient music for tortured souls. "
+  },
+  {
+   "id": "somafm-dronezone",
+   "nameZh": "无人机音景",
+   "nameEn": "Drone Zone",
+   "pinyin": "wurenji yinjing",
+   "tags": [
+    "ambient",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/dronezone-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Served best chilled, safe with most medications. Atmospheric textures with minimal beats."
+  },
+  {
+   "id": "somafm-dronezone-low",
+   "nameZh": "无人机音景 · 低码率",
+   "nameEn": "Drone Zone (low bitrate)",
+   "pinyin": "wurenji yinjing",
+   "tags": [
+    "ambient",
+    "低码率",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/dronezone-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "Served best chilled, safe with most medications. Atmospheric textures with minimal beats."
+  },
+  {
+   "id": "somafm-dz2",
+   "nameZh": "深层无人机音景",
+   "nameEn": "Drone Zone 2",
+   "pinyin": "shenceng wurenji yinjing",
+   "tags": [
+    "ambient",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/dz2-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "A more eclectic alternative mix of atmospheric textures with minimal beats."
+  },
+  {
+   "id": "somafm-dz2-low",
+   "nameZh": "深层无人机音景 · 低码率",
+   "nameEn": "Drone Zone 2 (low bitrate)",
+   "pinyin": "shenceng wurenji yinjing",
+   "tags": [
+    "ambient",
+    "低码率",
+    "助眠",
+    "氛围"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/dz2-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "A more eclectic alternative mix of atmospheric textures with minimal beats."
+  },
+  {
+   "id": "somafm-dubstep",
+   "nameZh": "低音回响",
+   "nameEn": "Dub Step Beyond",
+   "pinyin": "diyin huixiang",
+   "tags": [
+    "electronic",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/dubstep-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Dubstep, Dub and Deep Bass. May damage speakers at high volume."
+  },
+  {
+   "id": "somafm-fluid",
+   "nameZh": "流体节拍",
+   "nameEn": "Fluid",
+   "pinyin": "liuti jiepai",
+   "tags": [
+    "electronic",
+    "hiphop",
+    "电子",
+    "节奏"
+   ],
+   "genre": "electronic|hiphop",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/fluid-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Drown in the electronic sound of instrumental hiphop, future soul and liquid trap."
+  },
+  {
+   "id": "somafm-folkfwd",
+   "nameZh": "民谣向前",
+   "nameEn": "Folk Forward",
+   "pinyin": "minyao xiangqian",
+   "tags": [
+    "alternative",
+    "folk",
+    "民谣",
+    "独立"
+   ],
+   "genre": "folk|alternative",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/folkfwd-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Indie Folk, Alt-folk and the occasional folk classics. "
+  },
+  {
+   "id": "somafm-groovesalad",
+   "nameZh": "律动沙拉",
+   "nameEn": "Groove Salad",
+   "pinyin": "lvdong shala",
+   "tags": [
+    "ambient",
+    "electronic",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/groovesalad-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "A nicely chilled plate of ambient/downtempo beats and grooves."
+  },
+  {
+   "id": "somafm-groovesalad-low",
+   "nameZh": "律动沙拉 · 低码率",
+   "nameEn": "Groove Salad (low bitrate)",
+   "pinyin": "lvdong shala",
+   "tags": [
+    "ambient",
+    "electronic",
+    "低码率",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/groovesalad-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "A nicely chilled plate of ambient/downtempo beats and grooves."
+  },
+  {
+   "id": "somafm-groovesalad2",
+   "nameZh": "律动沙拉 2",
+   "nameEn": "Groove Salad 2",
+   "pinyin": "lvdong shala er",
+   "tags": [
+    "ambient",
+    "electronic",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/groovesalad2-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "A different mix of  nicely chilled ambient/downtempo beats and grooves."
+  },
+  {
+   "id": "somafm-gsclassic",
+   "nameZh": "律动沙拉 经典",
+   "nameEn": "Groove Salad Classic",
+   "pinyin": "lvdong shala jingdian",
+   "tags": [
+    "ambient",
+    "electronic",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/gsclassic-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "The classic (early 2000s) version of a nicely chilled plate of ambient/downtempo beats and grooves."
+  },
+  {
+   "id": "somafm-reggae",
+   "nameZh": "雷鬼重载",
+   "nameEn": "Heavyweight Reggae",
+   "pinyin": "leigui zhongzai",
+   "tags": [
+    "reggae",
+    "世界音乐",
+    "雷鬼"
+   ],
+   "genre": "reggae",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/reggae-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Reggae, Ska, Rocksteady classic and deep tracks."
+  },
+  {
+   "id": "somafm-illstreet",
+   "nameZh": "伊利诺伊休息室",
+   "nameEn": "Illinois Street Lounge",
+   "pinyin": "yilinuoyi xiuxishi",
+   "tags": [
+    "lounge",
+    "休闲",
+    "爵士"
+   ],
+   "genre": "lounge",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/illstreet-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Classic bachelor pad, playful exotica and vintage music of tomorrow."
+  },
+  {
+   "id": "somafm-insound",
+   "nameZh": "复古迷幻流行",
+   "nameEn": "The In-Sound",
+   "pinyin": "fugu mihuan liuxing",
+   "tags": [
+    "oldies",
+    "复古"
+   ],
+   "genre": "oldies",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/insound-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "60s/70s Hipster Euro Pop where psychedelic melodies meets groovy vibes. "
+  },
+  {
+   "id": "somafm-indiepop",
+   "nameZh": "独立流行",
+   "nameEn": "Indie Pop Rocks!",
+   "pinyin": "duli liuxing",
+   "tags": [
+    "alternative",
+    "rock",
+    "摇滚",
+    "独立"
+   ],
+   "genre": "alternative|rock",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/indiepop-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "New and classic favorite indie pop tracks."
+  },
+  {
+   "id": "somafm-jollysoul",
+   "nameZh": "灵魂圣诞",
+   "nameEn": "Jolly Ol' Soul",
+   "pinyin": "linghun shengdan",
+   "tags": [
+    "holiday",
+    "节日"
+   ],
+   "genre": "holiday",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/jollysoul-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Where we cut right to the soul of the season."
+  },
+  {
+   "id": "somafm-seventies",
+   "nameZh": "西海岸七十年代",
+   "nameEn": "Left Coast 70s",
+   "pinyin": "xihaian qishi niandai",
+   "tags": [
+    "70s",
+    "rock",
+    "复古",
+    "摇滚"
+   ],
+   "genre": "70s|rock",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/seventies-320-mp3",
+   "bitrate": 320,
+   "source": "SomaFM",
+   "description": "Mellow album rock from the Seventies. Yacht not required."
+  },
+  {
+   "id": "somafm-lush",
+   "nameZh": "柔光",
+   "nameEn": "Lush",
+   "pinyin": "rouguang",
+   "tags": [
+    "electronic",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/lush-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Sensuous and mellow female vocals, many with an electronic influence."
+  },
+  {
+   "id": "somafm-lush-low",
+   "nameZh": "柔光 · 低码率",
+   "nameEn": "Lush (low bitrate)",
+   "pinyin": "rouguang",
+   "tags": [
+    "electronic",
+    "低码率",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/lush-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "Sensuous and mellow female vocals, many with an electronic influence."
+  },
+  {
+   "id": "somafm-metal",
+   "nameZh": "金属探测器",
+   "nameEn": "Metal Detector",
+   "pinyin": "jinshu tanceqi",
+   "tags": [
+    "metal",
+    "摇滚"
+   ],
+   "genre": "metal",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/metal-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "From black to doom, prog to sludge, thrash to post, stoner to crossover, punk to industrial."
+  },
+  {
+   "id": "somafm-missioncontrol",
+   "nameZh": "任务控制",
+   "nameEn": "Mission Control",
+   "pinyin": "renwu kongzhi",
+   "tags": [
+    "ambient",
+    "electronic",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/missioncontrol-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Celebrating NASA and Space Explorers everywhere."
+  },
+  {
+   "id": "somafm-missioncontrol-low",
+   "nameZh": "任务控制 · 低码率",
+   "nameEn": "Mission Control (low bitrate)",
+   "pinyin": "renwu kongzhi",
+   "tags": [
+    "ambient",
+    "electronic",
+    "低码率",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/missioncontrol-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "Celebrating NASA and Space Explorers everywhere."
+  },
+  {
+   "id": "somafm-n5md",
+   "nameZh": "现代氛围作曲",
+   "nameEn": "n5MD Radio",
+   "pinyin": "xiandai fenwei zuoqu",
+   "tags": [
+    "specials",
+    "其他"
+   ],
+   "genre": "specials",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/n5md-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Emotional Experiments in Music: Ambient, modern composition, post-rock, & experimental electronic music"
+  },
+  {
+   "id": "somafm-poptron",
+   "nameZh": "电子流行",
+   "nameEn": "PopTron",
+   "pinyin": "dianzi liuxing",
+   "tags": [
+    "alternative",
+    "独立"
+   ],
+   "genre": "alternative",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/poptron-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Electropop and indie dance rock with sparkle and pop."
+  },
+  {
+   "id": "somafm-secretagent",
+   "nameZh": "秘密特工",
+   "nameEn": "Secret Agent",
+   "pinyin": "mimi tegong",
+   "tags": [
+    "lounge",
+    "休闲",
+    "爵士"
+   ],
+   "genre": "lounge",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/secretagent-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "The soundtrack for your stylish, mysterious, dangerous life. For Spies and PIs too!"
+  },
+  {
+   "id": "somafm-7soul",
+   "nameZh": "七寸灵魂",
+   "nameEn": "Seven Inch Soul",
+   "pinyin": "qicun linghun",
+   "tags": [
+    "oldies",
+    "复古"
+   ],
+   "genre": "oldies",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/7soul-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Vintage soul tracks from the original 45 RPM vinyl."
+  },
+  {
+   "id": "somafm-sf1033",
+   "nameZh": "旧金山环境电波",
+   "nameEn": "SF 10-33",
+   "pinyin": "jiujinshan huanjing dianbo",
+   "tags": [
+    "ambient",
+    "news",
+    "氛围",
+    "环境音"
+   ],
+   "genre": "ambient|news",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/sf1033-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Ambient music mixed with the sounds of San Francisco public safety radio traffic."
+  },
+  {
+   "id": "somafm-sfinsf",
+   "nameZh": "科幻读书会",
+   "nameEn": "SF in SF",
+   "pinyin": "kehuan dushuhui",
+   "tags": [
+    "spoken",
+    "其他"
+   ],
+   "genre": "spoken",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/sfinsf-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Author readings and discussions from the science fiction, fantasy, horror, and genre literary fields."
+  },
+  {
+   "id": "somafm-scanner",
+   "nameZh": "旧金山警用电台",
+   "nameEn": "SF Police Scanner",
+   "pinyin": "jiujinshan jingyong diantai",
+   "tags": [
+    "live",
+    "news",
+    "其他"
+   ],
+   "genre": "live|news",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/scanner-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "San Francisco Public Safety Scanner Feed"
+  },
+  {
+   "id": "somafm-live",
+   "nameZh": "现场特别节目",
+   "nameEn": "SomaFM Live",
+   "pinyin": "xianchang tebie jiemu",
+   "tags": [
+    "live",
+    "specials",
+    "其他"
+   ],
+   "genre": "live|specials",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/live-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Special Live Events and rebroadcasts of past live events"
+  },
+  {
+   "id": "somafm-specials",
+   "nameZh": "特别精选",
+   "nameEn": "SomaFM Specials",
+   "pinyin": "tebie jingxuan",
+   "tags": [
+    "specials",
+    "其他"
+   ],
+   "genre": "specials",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/specials-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Now featuring Afternoon Jazz, Wavepool, DubX, The Surf Report & More!"
+  },
+  {
+   "id": "somafm-sonicuniverse",
+   "nameZh": "声音宇宙",
+   "nameEn": "Sonic Universe",
+   "pinyin": "shengyin yuzhou",
+   "tags": [
+    "jazz",
+    "爵士"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/sonicuniverse-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Transcending the world of jazz with eclectic, avant-garde takes on tradition."
+  },
+  {
+   "id": "somafm-spacestation",
+   "nameZh": "太空站",
+   "nameEn": "Space Station Soma",
+   "pinyin": "taikongzhan",
+   "tags": [
+    "electronic",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/spacestation-320-mp3",
+   "bitrate": 320,
+   "source": "SomaFM",
+   "description": "Tune in, turn on, space out. Spaced-out ambient and mid-tempo electronica."
+  },
+  {
+   "id": "somafm-spacestation-low",
+   "nameZh": "太空站 · 低码率",
+   "nameEn": "Space Station Soma (low bitrate)",
+   "pinyin": "taikongzhan",
+   "tags": [
+    "electronic",
+    "低码率",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/spacestation-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "Tune in, turn on, space out. Spaced-out ambient and mid-tempo electronica."
+  },
+  {
+   "id": "somafm-suburbsofgoa",
+   "nameZh": "果阿郊区",
+   "nameEn": "Suburbs of Goa",
+   "pinyin": "guoa jiaoqu",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲"
+   ],
+   "genre": "world",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/suburbsofgoa-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Desi-influenced Asian world beats and beyond."
+  },
+  {
+   "id": "somafm-synphaera",
+   "nameZh": "合成氛围",
+   "nameEn": "Synphaera Radio",
+   "pinyin": "hecheng fenwei",
+   "tags": [
+    "ambient",
+    "electronic",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/synphaera-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Featuring the music from an independent record label focused on modern electronic ambient and space music."
+  },
+  {
+   "id": "somafm-synphaera-low",
+   "nameZh": "合成氛围 · 低码率",
+   "nameEn": "Synphaera Radio (low bitrate)",
+   "pinyin": "hecheng fenwei",
+   "tags": [
+    "ambient",
+    "electronic",
+    "低码率",
+    "助眠",
+    "电子"
+   ],
+   "genre": "ambient|electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/synphaera-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "Featuring the music from an independent record label focused on modern electronic ambient and space music."
+  },
+  {
+   "id": "somafm-thistle",
+   "nameZh": "凯尔特蓟花",
+   "nameEn": "ThistleRadio",
+   "pinyin": "kaierte jihua",
+   "tags": [
+    "celtic",
+    "world",
+    "世界音乐",
+    "休闲"
+   ],
+   "genre": "celtic|world",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/thistle-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Exploring music from Celtic roots and branches"
+  },
+  {
+   "id": "somafm-tikitime",
+   "nameZh": "提基时光",
+   "nameEn": "Tiki Time",
+   "pinyin": "tiji shiguang",
+   "tags": [
+    "tiki",
+    "world",
+    "世界音乐",
+    "休闲"
+   ],
+   "genre": "tiki|world",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/tikitime-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Classic Tiki music and Vintage island rhythms to sip cocktails by."
+  },
+  {
+   "id": "somafm-thetrip",
+   "nameZh": "迷幻旅程",
+   "nameEn": "The Trip",
+   "pinyin": "mihuan lvcheng",
+   "tags": [
+    "electronic",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/thetrip-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "Progressive house / trance. Tip top tunes."
+  },
+  {
+   "id": "somafm-u80s",
+   "nameZh": "地下八十年代",
+   "nameEn": "Underground 80s",
+   "pinyin": "dixia bashi niandai",
+   "tags": [
+    "alternative",
+    "electronic",
+    "独立",
+    "电子"
+   ],
+   "genre": "alternative|electronic",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/u80s-256-mp3",
+   "bitrate": 256,
+   "source": "SomaFM",
+   "description": "Early 80s UK Synthpop and a bit of New Wave."
+  },
+  {
+   "id": "somafm-vaporwaves",
+   "nameZh": "蒸汽波",
+   "nameEn": "Vaporwaves",
+   "pinyin": "zhengqibo",
+   "tags": [
+    "electronic",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/vaporwaves-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "All Vaporwave. All the time."
+  },
+  {
+   "id": "somafm-vaporwaves-low",
+   "nameZh": "蒸汽波 · 低码率",
+   "nameEn": "Vaporwaves (low bitrate)",
+   "pinyin": "zhengqibo",
+   "tags": [
+    "electronic",
+    "低码率",
+    "电子"
+   ],
+   "genre": "electronic",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/vaporwaves-32-aac",
+   "bitrate": 32,
+   "source": "SomaFM",
+   "description": "All Vaporwave. All the time."
+  },
+  {
+   "id": "somafm-xmasinfrisko",
+   "nameZh": "旧金山怪诞圣诞",
+   "nameEn": "Xmas in Frisko",
+   "pinyin": "jiujinshan guaidan shengdan",
+   "tags": [
+    "holiday",
+    "节日"
+   ],
+   "genre": "holiday",
+   "group": "regular",
+   "url": "https://ice4.somafm.com/xmasinfrisko-128-mp3",
+   "bitrate": 128,
+   "source": "SomaFM",
+   "description": "SomaFM's wacky and eclectic holiday mix. Not for the easily offended. "
+  },
+  {
+   "id": "rp-main",
+   "nameZh": "天堂电台 · 精选",
+   "nameEn": "Radio Paradise Main",
+   "pinyin": "tiantang diantai jingxuan",
+   "tags": [
+    "听众赞助",
+    "摇滚",
+    "精选"
+   ],
+   "genre": "eclectic",
+   "group": "regular",
+   "url": "https://stream.radioparadise.com/aac-128",
+   "bitrate": 128,
+   "source": "Radio Paradise",
+   "description": "Listener-supported commercial-free radio."
+  },
+  {
+   "id": "rp-mellow",
+   "nameZh": "天堂电台 · 轻柔",
+   "nameEn": "Radio Paradise Mellow",
+   "pinyin": "tiantang diantai qingrou",
+   "tags": [
+    "助眠",
+    "听众赞助",
+    "轻柔"
+   ],
+   "genre": "eclectic",
+   "group": "relax",
+   "url": "https://stream.radioparadise.com/mellow-128",
+   "bitrate": 128,
+   "source": "Radio Paradise",
+   "description": "Listener-supported commercial-free radio."
+  },
+  {
+   "id": "rp-rock",
+   "nameZh": "天堂电台 · 摇滚",
+   "nameEn": "Radio Paradise Rock",
+   "pinyin": "tiantang diantai yaogun",
+   "tags": [
+    "听众赞助",
+    "摇滚"
+   ],
+   "genre": "eclectic",
+   "group": "regular",
+   "url": "https://stream.radioparadise.com/rock-128",
+   "bitrate": 128,
+   "source": "Radio Paradise",
+   "description": "Listener-supported commercial-free radio."
+  },
+  {
+   "id": "rp-global",
+   "nameZh": "天堂电台 · 世界",
+   "nameEn": "Radio Paradise Global",
+   "pinyin": "tiantang diantai shijie",
+   "tags": [
+    "世界音乐",
+    "听众赞助"
+   ],
+   "genre": "eclectic",
+   "group": "regular",
+   "url": "https://stream.radioparadise.com/global-128",
+   "bitrate": 128,
+   "source": "Radio Paradise",
+   "description": "Listener-supported commercial-free radio."
+  }
+ ]
+}

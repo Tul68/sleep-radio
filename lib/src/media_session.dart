@@ -18,7 +18,7 @@ class SleepMediaSession {
 
   final RadioLibrary library;
   final RadioController player;
-  final L10n l10n;
+  L10n l10n;
   final GizletMediaSession session;
 
   static const actions = {
@@ -45,6 +45,9 @@ class SleepMediaSession {
     _commands = session.commands.listen(handle);
     _onChanged();
   }
+
+  /// Re-report info after a language change.
+  void refresh() => _onChanged();
 
   Future<void> dispose() async {
     if (!_started) return;
