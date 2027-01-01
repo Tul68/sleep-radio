@@ -1,4 +1,7 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sleep_radio/src/radio_controller.dart';
 import 'package:sleep_radio/src/sleep_timer.dart';
@@ -27,6 +30,25 @@ void main() {
     return (player: player, library: library);
   }
 
+  Future<void> loadRealFonts(WidgetTester tester) async {
+    await tester.runAsync(() async {
+      final inter = ui.FontLoader('Inter');
+      for (final path in [
+        'assets/fonts/Inter-Regular.ttf',
+        'assets/fonts/Inter-SemiBold.ttf',
+      ]) {
+        final data = await rootBundle.load(path);
+        inter.addFont(Future<ByteData>.value(data.buffer.asByteData()));
+      }
+      await inter.load();
+
+      final fallback = ui.FontLoader('DroidSansFallback');
+      final cjk = await rootBundle.load('assets/fonts/DroidSansFallbackFull.ttf');
+      fallback.addFont(Future<ByteData>.value(cjk.buffer.asByteData()));
+      await fallback.load();
+    });
+  }
+
   Future<void> render(
     WidgetTester tester, {
     required Station station,
@@ -36,6 +58,7 @@ void main() {
     OverlayMode overlay = OverlayMode.none,
     Duration? countdown,
   }) async {
+    await loadRealFonts(tester);
     tester.view.physicalSize = const Size(1024, 768);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {

@@ -9,6 +9,11 @@
 
 Built-in station URLs point to publicly available, listener-supported internet radio streams from [SomaFM](https://somafm.com/) and [Radio Paradise](https://radioparadise.com/), used for personal listening only. No stream audio is bundled or redistributed. Station names and descriptions are written for this app; trademarks belong to their respective owners. Availability and terms are subject to each broadcaster; custom URLs are user-supplied and stored locally.
 
+## Bundled fonts
+
+- `assets/fonts/Inter-Regular.ttf`, `Inter-SemiBold.ttf`: Inter by Rasmus Andersson, SIL Open Font License 1.1 (`assets/fonts/Inter-OFL.txt`), copied from `gizlet/live`.
+- `assets/fonts/DroidSansFallbackFull.ttf`: Droid Sans Fallback by Google, Apache License 2.0 (`assets/fonts/DroidSansFallback-LICENSE.txt`), copied from `gizlet/live`. Provides Simplified Chinese glyphs on every host, including Store screenshot generation.
+
 ## Adapted code (MIT)
 
 - `tool/ci.sh` build harness and the `xyz.luan/audioplayers` radio transport pattern are adapted from [gizlet/live](https://github.com/gizlet/live), MIT License, Copyright (c) 2026 gizlet.

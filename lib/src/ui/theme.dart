@@ -24,6 +24,8 @@ double uiScale(Size size) =>
 
 ThemeData nightTheme() => ThemeData(
       useMaterial3: true,
+      fontFamily: 'Inter',
+      fontFamilyFallback: const ['DroidSansFallback'],
       colorScheme: const ColorScheme.dark(
         primary: nightColors.accent,
         secondary: nightColors.cool,
