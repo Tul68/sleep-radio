@@ -1038,7 +1038,9 @@ class _StationTile extends StatelessWidget {
           return Material(
             color: focused
                 ? nightColors.focus
-                : (active ? nightColors.surfaceRaised : nightColors.surface),
+                : (active
+                    ? nightColors.surfaceRaised
+                    : nightColors.surface.withValues(alpha: 0.86)),
             borderRadius: BorderRadius.circular(10),
             child: InkWell(
               onTap: onTap,

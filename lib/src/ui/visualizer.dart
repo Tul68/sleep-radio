@@ -231,13 +231,13 @@ class _VisualizerPainter extends CustomPainter {
     }
     final center = Offset(size.width * 0.5, size.height * 0.72);
     final radius = math.min(size.width, size.height);
-    for (var ring = 0; ring < 5; ring++) {
-      final index = (ring * 6) % spectrumBandCount;
+    for (var ring = 0; ring < 7; ring++) {
+      final index = (ring * 4) % spectrumBandCount;
       final amp = frame.bands[index];
-      final r = radius * (0.12 + ring * 0.095 + amp * 0.05);
-      _soft.strokeWidth = 1.0 + amp * 5.0;
+      final r = radius * (0.12 + ring * 0.085 + amp * 0.06);
+      _soft.strokeWidth = 1.2 + amp * 7.0;
       _soft.color = (ring.isEven ? palette.accent : palette.cool)
-          .withValues(alpha: 0.05 + amp * 0.13);
+          .withValues(alpha: 0.08 + amp * 0.24);
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: r),
         math.pi * 1.05 + frame.tick * 0.0008,
@@ -251,13 +251,18 @@ class _VisualizerPainter extends CustomPainter {
       final amp = frame.bands[i % spectrumBandCount];
       final angle = math.pi * (1.05 + i / (spokes - 1) * 0.90);
       final r0 = radius * 0.12;
-      final r1 = r0 + radius * (0.10 + amp * 0.42);
-      _dot.color = palette.cool.withValues(alpha: 0.10 + amp * 0.30);
+      final r1 = r0 + radius * (0.10 + amp * 0.48);
+      _dot.color = palette.cool.withValues(alpha: 0.12 + amp * 0.40);
       canvas.drawLine(
         center + Offset(math.cos(angle) * r0, math.sin(angle) * r0),
         center + Offset(math.cos(angle) * r1, math.sin(angle) * r1),
-        _dot..strokeWidth = 1.4,
+        _dot..strokeWidth = 1.8,
       );
+    }
+    for (var haze = 0; haze < 3; haze++) {
+      _soft.color = palette.accent.withValues(alpha: 0.018 + frame.energy * 0.025);
+      _soft.strokeWidth = 1.0;
+      canvas.drawCircle(center, radius * (0.20 + haze * 0.18), _soft);
     }
   }
 
