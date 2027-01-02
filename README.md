@@ -76,6 +76,8 @@ Desktop / CI: `flutter analyze`, unit tests (directory search, backup/M3U, line 
 
 For `v0.2.0` stable the published `.gzl` (16,917,224 B) matched the API sha256 `8d1a8513…e35`; `CHECKSUMS` all passed, `manifest.json` reported version `0.2.0` with `background: ["audio"]`, `entry: flutter-pi`, `flutter-pi.conf` was `logical_size=640x480`, `assets/radio_directory.json` inside the package held all 65 entries, bundled fonts and the four runner channels were present, and the Store page referenced the six final screenshots. `status: ready`, `scan: clean`, `visibility: published` (awaiting editorial approval). The earlier `v0.1.1` release was verified the same way (four screenshots at that time).
 
+For `v0.3.0` stable the published `.gzl` (16,966,030 B) matched the API sha256 `c3efd23c…9c85`; `CHECKSUMS` all passed, `manifest.json` reported `0.3.0` with `background: ["audio"]`, `entry: flutter-pi` and `runtime: 1`, `flutter-pi.conf` was `logical_size=640x480`, `version.json` was `0.3.0`, `assets/radio_directory.json` inside the package held all 165 probed entries (up to six `altUrls` each), the bundled fonts, runtime notices and four runner channels were present, and the Store page referenced the eight final screenshots under `v0.3.0` (a downloaded screenshot matched the local file byte for byte at 1024×768). `status: ready`, `scan: clean`, `visibility: published` (awaiting editorial approval).
+
 Real handheld (needs a Gizlet OS device with background play): physical D-pad/A/B/L/R/Start/Select, screen readability at 640×480 and 720×480, live stream audio, timer fade-out, FN menu "Home, keep playing", Now Playing commands, and returning to the Launcher. Items not yet run on a physical device are reported as untested.
 
 ## Credits and licenses
