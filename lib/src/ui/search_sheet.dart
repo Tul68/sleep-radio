@@ -43,7 +43,8 @@ class SearchSheet extends StatelessWidget {
               12 * scale,
               6 * scale,
             ),
-            child: Column(
+            child: LayoutBuilder(builder: (context, constraints) {
+              return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
@@ -150,6 +151,7 @@ class SearchSheet extends StatelessWidget {
                 ),
                 SizedBox(height: 6 * scale),
                 Expanded(
+                  flex: 2,
                   child: FocusTraversalGroup(
                     child: results.isEmpty
                         ? Center(
@@ -184,14 +186,24 @@ class SearchSheet extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 6 * scale),
-                OnScreenKeyboard(
-                  l10n: l10n,
-                  scale: scale * 0.78,
-                  autofocus: false,
-                  firstKeyFocusNode: controller.keyboardNode,
-                  onCharacter: controller.type,
-                  onBackspace: controller.backspace,
-                  onDone: controller.toggleRegion,
+                Flexible(
+                  flex: 3,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.topCenter,
+                    child: SizedBox(
+                      width: constraints.maxWidth,
+                      child: OnScreenKeyboard(
+                        l10n: l10n,
+                        scale: scale * 0.78,
+                        autofocus: false,
+                        firstKeyFocusNode: controller.keyboardNode,
+                        onCharacter: controller.type,
+                        onBackspace: controller.backspace,
+                        onDone: controller.toggleRegion,
+                      ),
+                    ),
+                  ),
                 ),
                 SizedBox(height: 6 * scale),
                 Row(
@@ -229,11 +241,12 @@ class SearchSheet extends StatelessWidget {
                   style: TextStyle(fontSize: 9 * scale, color: nightColors.muted),
                 ),
               ],
-            ),
-          );
-        },
-      ),
-    );
+            );
+          }),
+        );
+      },
+    ),
+  );
   }
 }
 
