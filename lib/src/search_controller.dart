@@ -55,7 +55,8 @@ class StationSearchController extends ChangeNotifier {
   }
 
   void type(String char) {
-    query = (query + char).substring(0, 64);
+    final next = query + char;
+    query = next.length > 64 ? next.substring(0, 64) : next;
     notifyListeners();
   }
 

@@ -104,6 +104,7 @@ void main() {
           l10n: const L10n(true),
           directory: directory,
           search: search,
+          languageLabel: '跟随系统',
           clock: () => fixedNow,
           initialGroup: group,
           initialOverlay: overlay,
