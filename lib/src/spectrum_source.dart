@@ -43,7 +43,7 @@ class SpectrumFrame {
 /// frame beyond the one [Float32List], and no audio thread: the whole thing is
 /// a handful of sin() calls per 33 ms tick. Driven by playback state plus a
 /// per-station seed, so switching stations visibly changes the pattern.
-class ProceduralSpectrumSource implements SpectrumSource {
+class ProceduralSpectrumSource extends SpectrumSource {
   const ProceduralSpectrumSource();
 
   @override

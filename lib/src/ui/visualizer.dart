@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -212,13 +211,22 @@ class _VisualizerPainter extends CustomPainter {
 
   void _paintAura(Canvas canvas, Size size) {
     if (shader != null) {
+      // FragmentShader.setFloat addresses scalar float slots in declaration
+      // order: 3 scalars, 32 array elements, then two vec4 colors.
       final s = shader!;
-      s.setFloat(0, size.width);
-      s.setFloat(1, size.height);
-      s.setFloat(2, frame.tick / spectrumFps);
-      s.setFloats(3, frame.bands);
-      s.setFloats(4, _color(palette.accent));
-      s.setFloats(5, _color(palette.cool));
+      var slot = 0;
+      s.setFloat(slot++, size.width);
+      s.setFloat(slot++, size.height);
+      s.setFloat(slot++, frame.tick / spectrumFps);
+      for (final band in frame.bands) {
+        s.setFloat(slot++, band);
+      }
+      for (final c in <Color>[palette.accent, palette.cool]) {
+        s.setFloat(slot++, c.r);
+        s.setFloat(slot++, c.g);
+        s.setFloat(slot++, c.b);
+        s.setFloat(slot++, c.a);
+      }
       canvas.drawRect(Offset.zero & size, _shaderPaint);
     }
     final center = Offset(size.width * 0.5, size.height * 0.72);
@@ -280,13 +288,6 @@ class _VisualizerPainter extends CustomPainter {
       );
     }
   }
-
-  Float32List _color(Color c) => Float32List.fromList(<double>[
-        c.r,
-        c.g,
-        c.b,
-        c.a,
-      ]);
 
   @override
   bool shouldRepaint(covariant _VisualizerPainter old) =>
