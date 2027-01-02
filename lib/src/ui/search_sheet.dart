@@ -20,7 +20,7 @@ class SearchSheet extends StatelessWidget {
     required this.onSettings,
   });
 
-  final SearchController controller;
+  final StationSearchController controller;
   final L10n l10n;
   final double scale;
   final ValueChanged<DirectoryEntry> onAdd;

@@ -81,7 +81,7 @@ class L10n {
   String get searchBrowsing => zh ? '结果列表' : 'Results';
   String get searchFromDirectory =>
       zh ? '从目录搜索添加…' : 'Search the directory…';
-  String get searchCount(int count) =>
+  String searchCount(int count) =>
       zh ? '目录 $count 个电台' : '$count stations in directory';
 
   // Favorites and recent

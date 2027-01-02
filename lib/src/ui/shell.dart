@@ -46,7 +46,7 @@ class SleepRadioShell extends StatefulWidget {
   final L10n l10n;
   final DateTime Function() clock;
   final RadioDirectory directory;
-  final SearchController search;
+  final StationSearchController search;
   final String languageLabel;
   final ValueChanged<String?>? onLanguageChange;
   final StationGroup initialGroup;

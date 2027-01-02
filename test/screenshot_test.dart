@@ -85,7 +85,7 @@ void main() {
     timer.start(timerOption);
     final directory = RadioDirectory();
     await tester.runAsync(() => directory.load());
-    final search = SearchController(
+    final search = StationSearchController(
       directory: directory,
       library: ctx.library,
       l10n: const L10n(true),

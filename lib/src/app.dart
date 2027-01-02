@@ -51,7 +51,7 @@ class _SleepRadioAppState extends State<SleepRadioApp> {
       RadioController(backend: backend, library: library);
   late final SleepTimer timer = SleepTimer(now: widget.clock);
   late final RadioDirectory directory = RadioDirectory();
-  late final SearchController search = SearchController(
+  late final StationSearchController search = StationSearchController(
     directory: directory,
     library: library,
     l10n: l10n,

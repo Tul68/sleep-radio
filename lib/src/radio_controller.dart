@@ -98,15 +98,14 @@ class RadioLibrary extends ChangeNotifier {
     ) ??
         const RadioSettings();
     final fav = await _readJson(_favoritesKey, (raw) => raw);
-    if (fav is Map && fav['ids'] is List) {
-      favorites.addAll((fav['ids'] as List).whereType<String>());
+    final favIds = fav?['ids'];
+    if (favIds is List) {
+      favorites.addAll(favIds.whereType<String>());
     }
     final rec = await _readJson(_recentKey, (raw) => raw);
-    if (rec is Map && rec['ids'] is List) {
-      recent = (rec['ids'] as List)
-          .whereType<String>()
-          .take(_recentLimit)
-          .toList();
+    final recIds = rec?['ids'];
+    if (recIds is List) {
+      recent = recIds.whereType<String>().take(_recentLimit).toList();
     }
     notifyListeners();
   }

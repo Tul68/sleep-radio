@@ -2,7 +2,9 @@
 
 A calm internet radio for Gizlet OS handhelds, built for personal bedtime listening. Pick a station from **Relax** or **Stations**, set a fade-out sleep timer, and press FN → "Home, keep playing" to let the sound continue on the home screen.
 
-Confirmed first scope (2027-01-01): two station groups with curated public streams plus custom stream URLs, a sleep timer (off / 15 / 30 / 45 / 60 / 90 min), remembered last station, graceful offline/error handling, and background audio through Gizlet OS's media session. No local music library, accounts, station search API, equalizer or sleep stats. GitHub Store release route, public repository `Tul68/sleep-radio`, Store key `github.com/tul68/sleep-radio`, package id `io.github.tul68.sleep-radio`, MIT license.
+Confirmed first scope (2027-01-01): two station groups with curated public streams plus custom stream URLs, a sleep timer (off / 15 / 30 / 45 / 60 / 90 min), remembered last station, graceful offline/error handling, and background audio through Gizlet OS's media session. GitHub Store release route, public repository `Tul68/sleep-radio`, Store key `github.com/tul68/sleep-radio`, package id `io.github.tul68.sleep-radio`, MIT license.
+
+Second scope (2027-01-02, `0.2.0`), after a real 720×480 handheld photo showed the app title collapsing into a vertical column: responsive layouts from the actual window size, an offline directory of 65 public streams with keyword/tag search, favorites and recently played views, custom timer minutes / snooze / adjustable fade-out, and a settings + diagnostics sheet. No local music library, accounts, remote search API, equalizer or sleep stats.
 
 There is no browser (`wasm32-unknown-emscripten`) package: playback uses flutter-pi's GStreamer-backed `xyz.luan/audioplayers` protocol, which has no equivalent in the sandboxed gizlet.io web player. The desktop/web target provides a UI preview only; audio playback is verified on Gizlet OS handhelds.
 
@@ -12,16 +14,22 @@ Gizlet buttons are read through `gizlet_device_input` v2.4.0 via `GizletInputSco
 
 | Button | Action |
 | --- | --- |
-| D-pad | Move focus between tabs, station rows, timer options and the on-screen keyboard |
-| A | Play / pause the focused station, or confirm |
+| D-pad | Move focus between tabs, station rows, timer options, directory results and the on-screen keyboard |
+| A | Play / pause the focused station, confirm, or add the highlighted directory result |
 | B | Stop playback, go back from a sheet, or exit to the Launcher |
 | X | Open the sleep timer |
-| Y | Toggle a quick 30-minute timer; on a focused custom station, delete it |
-| L / R | Switch between Relax and Stations |
-| Select | Mute / unmute |
-| Start | Add a custom station |
+| Y | Favorite the focused station; on a focused custom station, delete it |
+| L / R | Cycle views: Relax → Stations → Favorites → Recent |
+| Select | Mute / unmute; in Search, switch between keyboard and results |
+| Start | Search the offline station directory |
 
 Desktop native fallback uses device-input's default keys (arrows/WASD, Space/Enter/K = A, Backspace/J = B, I = X, U = Y, Q = L, E = R, O = Select, P = Start). System volume keys work on Gizlet OS while playing.
+
+Inside **Search**: L/R cycle tags, X clears the keyword, Y picks the group a station is added to, Start toggles "this group only", Select switches focus region, B returns. Inside **Settings**: L/R adjust volume, X cycles the fade-out length, Y toggles resume-on-start, Start cycles the language, B returns. The gear button in the now-playing bar also opens Settings.
+
+## Screen sizes
+
+One package runs on 640×480, 720×480, 720×720, 1024×768 and resized desktop windows. `LayoutMetrics` derives breakpoints from `MediaQuery` size; the header stacks its tab chips onto a second row whenever the title would be squeezed, and all header text is single-line with ellipsis so it can never wrap into a column of characters. `test/layout_test.dart` renders the shell at five sizes on every CI run. Store screenshots stay 4:3 at 1024×768 as required by `check-project.py`.
 
 ## Commands
 
@@ -31,30 +39,33 @@ Use Flutter **3.47.0** and set `FLUTTER_SDK` or put `flutter` on `PATH`.
 | --- | --- |
 | `./scripts/dev.sh run` | Runs the keyboard-friendly Chrome UI preview |
 | `./scripts/dev.sh build` | Builds the Flutter web app into `build/web/` |
-| `./scripts/dev.sh test` | Runs `flutter analyze` and unit tests (`tool/ci.sh` bootstraps Flutter 3.47.0 on ARM64 Linux if needed) |
+| `./scripts/dev.sh test` | Runs `flutter analyze` and unit tests incl. directory and multi-size layout tests (`tool/ci.sh` bootstraps Flutter 3.47.0 on ARM64 Linux if needed) |
 | `./scripts/dev.sh capture` | Renders the real 1024×768 Store screenshots into `dist/screenshots/` |
 | `./scripts/dev.sh package` | Builds and verifies the `aarch64-unknown-linux-gnu` `lite` `.gzl` in `dist/` (ARM64 Linux host or CI) |
+| `python tool/generate_directory.py` | Refreshes `assets/radio_directory.json` from SomaFM's public channel list/PLS files and Radio Paradise streams |
 
 ## Key files
 
 - `gizlet.toml` — Store metadata, background audio flag, controls, and the `flutter-pi` package declaration.
+- `assets/radio_directory.json` — 65 offline station entries (name, pinyin, tags, genre, group, URL, bitrate, source).
 - `lib/src/stations.dart` — curated public streams and custom station validation.
-- `lib/src/radio_backend.dart` — `xyz.luan/audioplayers` GStreamer transport for Gizlet OS and a desktop/web preview backend.
-- `lib/src/radio_controller.dart` — playback state, library persistence, volume and timer fade-out.
+- `lib/src/radio_directory.dart` — directory model, tag list and case-insensitive AND search with prefix ranking.
+- `lib/src/search_controller.dart` — search state, tag/group filters and focus-region switching.
+- `lib/src/radio_controller.dart` — settings, favorites, recent list, playback state, volume and timer fade-out.
 - `lib/src/media_session.dart` — `GizletMediaSession` reporting for the FN menu, Now Playing dock and background playback.
-- `lib/src/ui/` — controller-driven shell, sleep timer sheet, on-screen keyboard and custom station editor.
+- `lib/src/ui/` — responsive shell, directory search sheet, settings/diagnostics sheet, sleep timer sheet, on-screen keyboard and custom station editor.
 - `tool/ci.sh` — Flutter 3.47.0 / `flutter_gizlet` pinned build and package verification.
 - `.github/workflows/store-ci.yml` — tests, packages and publishes dev/stable releases to the Gizlet Store.
 
 ## Storage and language
 
-Custom stations and the last-tuned station live in `GIZLET_SAVE_DIR` (`stations.json`, `last_station.json`); browser previews use `localStorage`. UI language follows `GIZLET_LANG` (`zh-CN` and English). No hardcoded `/data` or `/media/tf1` paths.
+Custom stations, favorites, recent stations, settings and the last-tuned station live in `GIZLET_SAVE_DIR` (`stations.json`, `favorites.json`, `recent.json`, `settings.json`, `last_station.json`); browser previews use `localStorage`. UI language follows `GIZLET_LANG` (`zh-CN` and English) and can be overridden in Settings. No hardcoded `/data` or `/media/tf1` paths.
 
 ## Verification
 
-Desktop / CI: `flutter analyze`, unit tests, golden captures at 1024×768, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing. For the `v0.1.1` stable release, the `.gzl` downloaded from Gizlet Store matched the API sha256; its `CHECKSUMS`, `manifest.json` (version `0.1.1`, `background: ["audio"]`, `entry: flutter-pi`), `flutter-pi.conf`, bundled fonts and runner channels were verified, and the Store page served the four final screenshots.
+Desktop / CI: `flutter analyze`, unit tests (including directory search and five layout sizes), golden captures at 1024×768, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing. For the `v0.1.1` stable release, the `.gzl` downloaded from Gizlet Store matched the API sha256; its `CHECKSUMS`, `manifest.json` (version `0.1.1`, `background: ["audio"]`, `entry: flutter-pi`), `flutter-pi.conf`, bundled fonts and runner channels were verified, and the Store page served the four final screenshots.
 
-Real handheld (needs a Gizlet OS device with background play): physical D-pad/A/B/L/R/Start/Select, screen readability at 640×480, live stream audio, timer fade-out, FN menu "Home, keep playing", Now Playing commands, and returning to the Launcher. Items not yet run on a physical device are reported as untested.
+Real handheld (needs a Gizlet OS device with background play): physical D-pad/A/B/L/R/Start/Select, screen readability at 640×480 and 720×480, live stream audio, timer fade-out, FN menu "Home, keep playing", Now Playing commands, and returning to the Launcher. Items not yet run on a physical device are reported as untested.
 
 ## Credits and licenses
 

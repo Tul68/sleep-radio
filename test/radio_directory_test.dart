@@ -48,7 +48,7 @@ void main() {
     await tester.runAsync(() => directory.load());
     final library = RadioLibrary(MemoryStorage());
     await library.load();
-    final controller = SearchController(
+    final controller = StationSearchController(
       directory: directory,
       library: library,
       l10n: const L10n(true),

@@ -10,8 +10,8 @@ enum SearchRegion { keyboard, results }
 
 /// State for the offline directory browser. D-pad focus stays with
 /// GizletInputScope; this controller only owns the app-level button commands.
-class SearchController extends ChangeNotifier {
-  SearchController({
+class StationSearchController extends ChangeNotifier {
+  StationSearchController({
     required this.directory,
     required this.library,
     required this.l10n,
