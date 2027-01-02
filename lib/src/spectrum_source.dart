@@ -11,6 +11,8 @@ const int spectrumFps = 30;
 /// [SpectrumSource] is the seam that lets a later native FFT implementation
 /// replace the generated one without touching the UI, settings or tests.
 abstract class SpectrumSource {
+  const SpectrumSource();
+
   /// True when bands are real FFT magnitudes, false for audio-responsive
   /// animation. Shown verbatim in the diagnostics sheet, so the app never
   /// claims a real spectrum it does not have.
