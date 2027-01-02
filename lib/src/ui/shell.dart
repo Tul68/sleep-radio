@@ -481,7 +481,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
       child: ListenableBuilder(
         listenable: Listenable.merge([player, library]),
         builder: (context, _) => DefaultTextStyle(
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: appFontFamily,
             fontFamilyFallback: appFontFallback,
             color: nightColors.text,
