@@ -130,24 +130,28 @@ class SearchSheet extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 4 * scale),
-                Wrap(
-                  spacing: 4 * scale,
-                  runSpacing: 4 * scale,
-                  children: [
-                    _TagChip(
-                      label: l10n.searchAll,
-                      selected: controller.tag == null,
-                      scale: scale,
-                      onTap: () => controller.setTag(null),
-                    ),
-                    for (final tag in RadioDirectory.featuredTags.take(7))
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
                       _TagChip(
-                        label: tag,
-                        selected: controller.tag == tag,
+                        label: l10n.searchAll,
+                        selected: controller.tag == null,
                         scale: scale,
-                        onTap: () => controller.setTag(tag),
+                        onTap: () => controller.setTag(null),
                       ),
-                  ],
+                      SizedBox(width: 4 * scale),
+                      for (final tag in RadioDirectory.featuredTags.take(7)) ...[
+                        _TagChip(
+                          label: tag,
+                          selected: controller.tag == tag,
+                          scale: scale,
+                          onTap: () => controller.setTag(tag),
+                        ),
+                        SizedBox(width: 4 * scale),
+                      ],
+                    ],
+                  ),
                 ),
                 SizedBox(height: 6 * scale),
                 Expanded(

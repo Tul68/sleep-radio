@@ -96,7 +96,7 @@ class L10n {
   String get settingsTitle => zh ? '设置与诊断' : 'Settings & diagnostics';
   String get settingsFade => zh ? '定时淡出' : 'Timer fade-out';
   String get settingsResume =>
-      zh ? '启动时恢复上次电台' : 'Resume last station on start';
+      zh ? '启动恢复' : 'Resume on start';
   String get settingsLanguage => zh ? '界面语言' : 'Language';
   String get settingsLanguageAuto => zh ? '跟随系统' : 'Follow system';
   String get settingsHint =>
