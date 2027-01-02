@@ -62,18 +62,22 @@ void main() {
     expect(backend.stops, 1);
   });
 
-  test('backend errors surface as PlaybackStatus.error', () async {
+  test('a dropped stream surfaces an error only after recovery is exhausted',
+      () async {
     final backend = FakeRadioBackend();
     final controller = RadioController(
       backend: backend,
       library: RadioLibrary(MemoryStorage()),
+      retryDelay: (_) => Duration.zero,
     );
     addTearDown(controller.dispose);
 
     await controller.tune(StationCatalog.builtins.first);
+    backend.failing.add(StationCatalog.builtins.first.url);
     backend.onError?.call('network unreachable');
+    await Future<void>.delayed(const Duration(milliseconds: 20));
     expect(controller.status, PlaybackStatus.error);
-    expect(controller.error, 'network unreachable');
+    expect(controller.error, isNotNull);
   });
 
   test('falls through to a backup line when the first fails', () async {
