@@ -480,12 +480,14 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
       },
       child: ListenableBuilder(
         listenable: Listenable.merge([player, library]),
-        builder: (context, _) => DefaultTextStyle(
-          style: TextStyle(
-            fontFamily: appFontFamily,
-            fontFamilyFallback: appFontFallback,
-            color: nightColors.text,
-          ),
+        builder: (context, _) => ColoredBox(
+          color: nightColors.bg,
+          child: DefaultTextStyle(
+            style: TextStyle(
+              fontFamily: appFontFamily,
+              fontFamilyFallback: appFontFallback,
+              color: nightColors.text,
+            ),
           child: Stack(
             children: [
               Column(
@@ -630,6 +632,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
                 ),
             ],
           ),
+        ),
         ),
       ),
     );
