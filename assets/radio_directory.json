@@ -1,10 +1,11 @@
 {
- "schema": 1,
+ "schema": 2,
  "generated": "2027-01-02",
  "sources": [
   "https://somafm.com/channels.json",
   "https://api.somafm.com/<channel>.pls",
-  "https://stream.radioparadise.com/"
+  "https://stream.radioparadise.com/",
+  "https://de1.api.radio-browser.info/"
  ],
  "entries": [
   {
@@ -21,7 +22,15 @@
    "url": "https://ice4.somafm.com/beatblender-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "A late night blend of deep-house and downtempo chill."
+   "description": "A late night blend of deep-house and downtempo chill.",
+   "altUrls": [
+    "https://ice2.somafm.com/beatblender-128-mp3",
+    "https://ice6.somafm.com/beatblender-128-mp3",
+    "https://ice5.somafm.com/beatblender-128-mp3",
+    "https://ice4.somafm.com/beatblender-32-aac",
+    "https://ice2.somafm.com/beatblender-32-aac",
+    "https://ice6.somafm.com/beatblender-32-aac"
+   ]
   },
   {
    "id": "somafm-brfm",
@@ -37,7 +46,15 @@
    "url": "https://ice4.somafm.com/brfm-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "From the Black Rock Desert playa to the world, year round!"
+   "description": "From the Black Rock Desert playa to the world, year round!",
+   "altUrls": [
+    "https://ice2.somafm.com/brfm-128-mp3",
+    "https://ice6.somafm.com/brfm-128-mp3",
+    "https://ice5.somafm.com/brfm-128-mp3",
+    "https://ice4.somafm.com/brfm-32-aac",
+    "https://ice2.somafm.com/brfm-32-aac",
+    "https://ice6.somafm.com/brfm-32-aac"
+   ]
   },
   {
    "id": "somafm-bootliquor",
@@ -54,7 +71,15 @@
    "url": "https://ice4.somafm.com/bootliquor-320-mp3",
    "bitrate": 320,
    "source": "SomaFM",
-   "description": "Americana Roots music for Cowhands, Cowpokes and Cowtippers"
+   "description": "Americana Roots music for Cowhands, Cowpokes and Cowtippers",
+   "altUrls": [
+    "https://ice2.somafm.com/bootliquor-320-mp3",
+    "https://ice6.somafm.com/bootliquor-320-mp3",
+    "https://ice5.somafm.com/bootliquor-320-mp3",
+    "https://ice4.somafm.com/bootliquor-32-aac",
+    "https://ice2.somafm.com/bootliquor-32-aac",
+    "https://ice6.somafm.com/bootliquor-32-aac"
+   ]
   },
   {
    "id": "somafm-bossa",
@@ -72,7 +97,15 @@
    "url": "https://ice4.somafm.com/bossa-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Silky-smooth, laid-back Brazilian-style rhythms of Bossa Nova, Samba and beyond"
+   "description": "Silky-smooth, laid-back Brazilian-style rhythms of Bossa Nova, Samba and beyond",
+   "altUrls": [
+    "https://ice2.somafm.com/bossa-256-mp3",
+    "https://ice6.somafm.com/bossa-256-mp3",
+    "https://ice5.somafm.com/bossa-256-mp3",
+    "https://ice4.somafm.com/bossa-32-aac",
+    "https://ice2.somafm.com/bossa-32-aac",
+    "https://ice6.somafm.com/bossa-32-aac"
+   ]
   },
   {
    "id": "somafm-chillits",
@@ -90,7 +123,15 @@
    "url": "https://ice4.somafm.com/chillits-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Celebrating 25 years of music, chilling and camping"
+   "description": "Celebrating 25 years of music, chilling and camping",
+   "altUrls": [
+    "https://ice2.somafm.com/chillits-256-mp3",
+    "https://ice6.somafm.com/chillits-256-mp3",
+    "https://ice5.somafm.com/chillits-256-mp3",
+    "https://ice4.somafm.com/chillits-32-aac",
+    "https://ice2.somafm.com/chillits-32-aac",
+    "https://ice6.somafm.com/chillits-32-aac"
+   ]
   },
   {
    "id": "somafm-christmas",
@@ -106,7 +147,15 @@
    "url": "https://ice4.somafm.com/christmas-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Chilled holiday grooves and classic winter lounge tracks. (Kid and Parent safe!) "
+   "description": "Chilled holiday grooves and classic winter lounge tracks. (Kid and Parent safe!) ",
+   "altUrls": [
+    "https://ice2.somafm.com/christmas-256-mp3",
+    "https://ice6.somafm.com/christmas-256-mp3",
+    "https://ice5.somafm.com/christmas-256-mp3",
+    "https://ice4.somafm.com/christmas-32-aac",
+    "https://ice2.somafm.com/christmas-32-aac",
+    "https://ice6.somafm.com/christmas-32-aac"
+   ]
   },
   {
    "id": "somafm-xmasrocks",
@@ -122,7 +171,15 @@
    "url": "https://ice4.somafm.com/xmasrocks-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Have your self an indie/alternative holiday season!"
+   "description": "Have your self an indie/alternative holiday season!",
+   "altUrls": [
+    "https://ice2.somafm.com/xmasrocks-128-mp3",
+    "https://ice6.somafm.com/xmasrocks-128-mp3",
+    "https://ice5.somafm.com/xmasrocks-128-mp3",
+    "https://ice4.somafm.com/xmasrocks-32-aac",
+    "https://ice2.somafm.com/xmasrocks-32-aac",
+    "https://ice6.somafm.com/xmasrocks-32-aac"
+   ]
   },
   {
    "id": "somafm-cliqhop",
@@ -138,7 +195,15 @@
    "url": "https://ice4.somafm.com/cliqhop-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Blips'n'beeps backed mostly w/beats. Intelligent Dance Music."
+   "description": "Blips'n'beeps backed mostly w/beats. Intelligent Dance Music.",
+   "altUrls": [
+    "https://ice2.somafm.com/cliqhop-256-mp3",
+    "https://ice6.somafm.com/cliqhop-256-mp3",
+    "https://ice5.somafm.com/cliqhop-256-mp3",
+    "https://ice4.somafm.com/cliqhop-32-aac",
+    "https://ice2.somafm.com/cliqhop-32-aac",
+    "https://ice6.somafm.com/cliqhop-32-aac"
+   ]
   },
   {
    "id": "somafm-covers",
@@ -154,7 +219,15 @@
    "url": "https://ice4.somafm.com/covers-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Just covers. Songs you know by artists you don't. We've got you covered. "
+   "description": "Just covers. Songs you know by artists you don't. We've got you covered. ",
+   "altUrls": [
+    "https://ice2.somafm.com/covers-128-mp3",
+    "https://ice6.somafm.com/covers-128-mp3",
+    "https://ice5.somafm.com/covers-128-mp3",
+    "https://ice4.somafm.com/covers-32-aac",
+    "https://ice2.somafm.com/covers-32-aac",
+    "https://ice6.somafm.com/covers-32-aac"
+   ]
   },
   {
    "id": "somafm-darkzone",
@@ -171,7 +244,15 @@
    "url": "https://ice4.somafm.com/darkzone-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "The darker side of deep ambient. Music for staring into the Abyss. "
+   "description": "The darker side of deep ambient. Music for staring into the Abyss. ",
+   "altUrls": [
+    "https://ice2.somafm.com/darkzone-256-mp3",
+    "https://ice6.somafm.com/darkzone-256-mp3",
+    "https://ice5.somafm.com/darkzone-256-mp3",
+    "https://ice4.somafm.com/darkzone-32-aac",
+    "https://ice2.somafm.com/darkzone-32-aac",
+    "https://ice6.somafm.com/darkzone-32-aac"
+   ]
   },
   {
    "id": "somafm-darkzone-low",
@@ -189,7 +270,15 @@
    "url": "https://ice4.somafm.com/darkzone-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "The darker side of deep ambient. Music for staring into the Abyss. "
+   "description": "The darker side of deep ambient. Music for staring into the Abyss. ",
+   "altUrls": [
+    "https://ice2.somafm.com/darkzone-32-aac",
+    "https://ice6.somafm.com/darkzone-32-aac",
+    "https://ice5.somafm.com/darkzone-32-aac",
+    "https://ice4.somafm.com/darkzone-256-mp3",
+    "https://ice2.somafm.com/darkzone-256-mp3",
+    "https://ice6.somafm.com/darkzone-256-mp3"
+   ]
   },
   {
    "id": "somafm-deepspaceone",
@@ -206,7 +295,15 @@
    "url": "https://ice4.somafm.com/deepspaceone-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Deep ambient electronic, experimental and space music. For inner and outer space exploration."
+   "description": "Deep ambient electronic, experimental and space music. For inner and outer space exploration.",
+   "altUrls": [
+    "https://ice2.somafm.com/deepspaceone-128-mp3",
+    "https://ice6.somafm.com/deepspaceone-128-mp3",
+    "https://ice5.somafm.com/deepspaceone-128-mp3",
+    "https://ice4.somafm.com/deepspaceone-32-aac",
+    "https://ice2.somafm.com/deepspaceone-32-aac",
+    "https://ice6.somafm.com/deepspaceone-32-aac"
+   ]
   },
   {
    "id": "somafm-deepspaceone-low",
@@ -224,7 +321,15 @@
    "url": "https://ice4.somafm.com/deepspaceone-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "Deep ambient electronic, experimental and space music. For inner and outer space exploration."
+   "description": "Deep ambient electronic, experimental and space music. For inner and outer space exploration.",
+   "altUrls": [
+    "https://ice2.somafm.com/deepspaceone-32-aac",
+    "https://ice6.somafm.com/deepspaceone-32-aac",
+    "https://ice5.somafm.com/deepspaceone-32-aac",
+    "https://ice4.somafm.com/deepspaceone-128-mp3",
+    "https://ice2.somafm.com/deepspaceone-128-mp3",
+    "https://ice6.somafm.com/deepspaceone-128-mp3"
+   ]
   },
   {
    "id": "somafm-defcon",
@@ -241,7 +346,15 @@
    "url": "https://ice4.somafm.com/defcon-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Music for Hacking. The DEF CON Year-Round Channel."
+   "description": "Music for Hacking. The DEF CON Year-Round Channel.",
+   "altUrls": [
+    "https://ice2.somafm.com/defcon-256-mp3",
+    "https://ice6.somafm.com/defcon-256-mp3",
+    "https://ice5.somafm.com/defcon-256-mp3",
+    "https://ice4.somafm.com/defcon-32-aac",
+    "https://ice2.somafm.com/defcon-32-aac",
+    "https://ice6.somafm.com/defcon-32-aac"
+   ]
   },
   {
    "id": "somafm-deptstore",
@@ -257,7 +370,15 @@
    "url": "https://ice4.somafm.com/deptstore-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Holiday Elevator Music from a more innocent time."
+   "description": "Holiday Elevator Music from a more innocent time.",
+   "altUrls": [
+    "https://ice2.somafm.com/deptstore-256-mp3",
+    "https://ice6.somafm.com/deptstore-256-mp3",
+    "https://ice5.somafm.com/deptstore-256-mp3",
+    "https://ice4.somafm.com/deptstore-32-aac",
+    "https://ice2.somafm.com/deptstore-32-aac",
+    "https://ice6.somafm.com/deptstore-32-aac"
+   ]
   },
   {
    "id": "somafm-digitalis",
@@ -275,7 +396,15 @@
    "url": "https://ice4.somafm.com/digitalis-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Digitally affected analog rock to calm the agitated heart."
+   "description": "Digitally affected analog rock to calm the agitated heart.",
+   "altUrls": [
+    "https://ice2.somafm.com/digitalis-256-mp3",
+    "https://ice6.somafm.com/digitalis-256-mp3",
+    "https://ice5.somafm.com/digitalis-256-mp3",
+    "https://ice4.somafm.com/digitalis-32-aac",
+    "https://ice2.somafm.com/digitalis-32-aac",
+    "https://ice6.somafm.com/digitalis-32-aac"
+   ]
   },
   {
    "id": "somafm-doomed",
@@ -293,7 +422,15 @@
    "url": "https://ice4.somafm.com/doomed-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Where every day is Halloween: Dark industrial/ambient music for tortured souls. "
+   "description": "Where every day is Halloween: Dark industrial/ambient music for tortured souls. ",
+   "altUrls": [
+    "https://ice2.somafm.com/doomed-256-mp3",
+    "https://ice6.somafm.com/doomed-256-mp3",
+    "https://ice5.somafm.com/doomed-256-mp3",
+    "https://ice4.somafm.com/doomed-32-aac",
+    "https://ice2.somafm.com/doomed-32-aac",
+    "https://ice6.somafm.com/doomed-32-aac"
+   ]
   },
   {
    "id": "somafm-dronezone",
@@ -310,7 +447,15 @@
    "url": "https://ice4.somafm.com/dronezone-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Served best chilled, safe with most medications. Atmospheric textures with minimal beats."
+   "description": "Served best chilled, safe with most medications. Atmospheric textures with minimal beats.",
+   "altUrls": [
+    "https://ice2.somafm.com/dronezone-256-mp3",
+    "https://ice6.somafm.com/dronezone-256-mp3",
+    "https://ice5.somafm.com/dronezone-256-mp3",
+    "https://ice4.somafm.com/dronezone-32-aac",
+    "https://ice2.somafm.com/dronezone-32-aac",
+    "https://ice6.somafm.com/dronezone-32-aac"
+   ]
   },
   {
    "id": "somafm-dronezone-low",
@@ -328,7 +473,15 @@
    "url": "https://ice4.somafm.com/dronezone-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "Served best chilled, safe with most medications. Atmospheric textures with minimal beats."
+   "description": "Served best chilled, safe with most medications. Atmospheric textures with minimal beats.",
+   "altUrls": [
+    "https://ice2.somafm.com/dronezone-32-aac",
+    "https://ice6.somafm.com/dronezone-32-aac",
+    "https://ice5.somafm.com/dronezone-32-aac",
+    "https://ice4.somafm.com/dronezone-256-mp3",
+    "https://ice2.somafm.com/dronezone-256-mp3",
+    "https://ice6.somafm.com/dronezone-256-mp3"
+   ]
   },
   {
    "id": "somafm-dz2",
@@ -345,7 +498,15 @@
    "url": "https://ice4.somafm.com/dz2-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "A more eclectic alternative mix of atmospheric textures with minimal beats."
+   "description": "A more eclectic alternative mix of atmospheric textures with minimal beats.",
+   "altUrls": [
+    "https://ice2.somafm.com/dz2-128-mp3",
+    "https://ice6.somafm.com/dz2-128-mp3",
+    "https://ice5.somafm.com/dz2-128-mp3",
+    "https://ice4.somafm.com/dz2-32-aac",
+    "https://ice2.somafm.com/dz2-32-aac",
+    "https://ice6.somafm.com/dz2-32-aac"
+   ]
   },
   {
    "id": "somafm-dz2-low",
@@ -363,7 +524,15 @@
    "url": "https://ice4.somafm.com/dz2-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "A more eclectic alternative mix of atmospheric textures with minimal beats."
+   "description": "A more eclectic alternative mix of atmospheric textures with minimal beats.",
+   "altUrls": [
+    "https://ice2.somafm.com/dz2-32-aac",
+    "https://ice6.somafm.com/dz2-32-aac",
+    "https://ice5.somafm.com/dz2-32-aac",
+    "https://ice4.somafm.com/dz2-128-mp3",
+    "https://ice2.somafm.com/dz2-128-mp3",
+    "https://ice6.somafm.com/dz2-128-mp3"
+   ]
   },
   {
    "id": "somafm-dubstep",
@@ -379,7 +548,15 @@
    "url": "https://ice4.somafm.com/dubstep-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Dubstep, Dub and Deep Bass. May damage speakers at high volume."
+   "description": "Dubstep, Dub and Deep Bass. May damage speakers at high volume.",
+   "altUrls": [
+    "https://ice2.somafm.com/dubstep-256-mp3",
+    "https://ice6.somafm.com/dubstep-256-mp3",
+    "https://ice5.somafm.com/dubstep-256-mp3",
+    "https://ice4.somafm.com/dubstep-32-aac",
+    "https://ice2.somafm.com/dubstep-32-aac",
+    "https://ice6.somafm.com/dubstep-32-aac"
+   ]
   },
   {
    "id": "somafm-fluid",
@@ -397,7 +574,15 @@
    "url": "https://ice4.somafm.com/fluid-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Drown in the electronic sound of instrumental hiphop, future soul and liquid trap."
+   "description": "Drown in the electronic sound of instrumental hiphop, future soul and liquid trap.",
+   "altUrls": [
+    "https://ice2.somafm.com/fluid-128-mp3",
+    "https://ice6.somafm.com/fluid-128-mp3",
+    "https://ice5.somafm.com/fluid-128-mp3",
+    "https://ice4.somafm.com/fluid-32-aac",
+    "https://ice2.somafm.com/fluid-32-aac",
+    "https://ice6.somafm.com/fluid-32-aac"
+   ]
   },
   {
    "id": "somafm-folkfwd",
@@ -415,7 +600,15 @@
    "url": "https://ice4.somafm.com/folkfwd-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Indie Folk, Alt-folk and the occasional folk classics. "
+   "description": "Indie Folk, Alt-folk and the occasional folk classics. ",
+   "altUrls": [
+    "https://ice2.somafm.com/folkfwd-128-mp3",
+    "https://ice6.somafm.com/folkfwd-128-mp3",
+    "https://ice5.somafm.com/folkfwd-128-mp3",
+    "https://ice4.somafm.com/folkfwd-32-aac",
+    "https://ice2.somafm.com/folkfwd-32-aac",
+    "https://ice6.somafm.com/folkfwd-32-aac"
+   ]
   },
   {
    "id": "somafm-groovesalad",
@@ -433,7 +626,15 @@
    "url": "https://ice4.somafm.com/groovesalad-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "A nicely chilled plate of ambient/downtempo beats and grooves."
+   "description": "A nicely chilled plate of ambient/downtempo beats and grooves.",
+   "altUrls": [
+    "https://ice2.somafm.com/groovesalad-256-mp3",
+    "https://ice6.somafm.com/groovesalad-256-mp3",
+    "https://ice5.somafm.com/groovesalad-256-mp3",
+    "https://ice4.somafm.com/groovesalad-32-aac",
+    "https://ice2.somafm.com/groovesalad-32-aac",
+    "https://ice6.somafm.com/groovesalad-32-aac"
+   ]
   },
   {
    "id": "somafm-groovesalad-low",
@@ -452,7 +653,15 @@
    "url": "https://ice4.somafm.com/groovesalad-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "A nicely chilled plate of ambient/downtempo beats and grooves."
+   "description": "A nicely chilled plate of ambient/downtempo beats and grooves.",
+   "altUrls": [
+    "https://ice2.somafm.com/groovesalad-32-aac",
+    "https://ice6.somafm.com/groovesalad-32-aac",
+    "https://ice5.somafm.com/groovesalad-32-aac",
+    "https://ice4.somafm.com/groovesalad-256-mp3",
+    "https://ice2.somafm.com/groovesalad-256-mp3",
+    "https://ice6.somafm.com/groovesalad-256-mp3"
+   ]
   },
   {
    "id": "somafm-groovesalad2",
@@ -470,7 +679,15 @@
    "url": "https://ice4.somafm.com/groovesalad2-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "A different mix of  nicely chilled ambient/downtempo beats and grooves."
+   "description": "A different mix of  nicely chilled ambient/downtempo beats and grooves.",
+   "altUrls": [
+    "https://ice2.somafm.com/groovesalad2-256-mp3",
+    "https://ice6.somafm.com/groovesalad2-256-mp3",
+    "https://ice5.somafm.com/groovesalad2-256-mp3",
+    "https://ice4.somafm.com/groovesalad2-32-aac",
+    "https://ice2.somafm.com/groovesalad2-32-aac",
+    "https://ice6.somafm.com/groovesalad2-32-aac"
+   ]
   },
   {
    "id": "somafm-gsclassic",
@@ -488,7 +705,15 @@
    "url": "https://ice4.somafm.com/gsclassic-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "The classic (early 2000s) version of a nicely chilled plate of ambient/downtempo beats and grooves."
+   "description": "The classic (early 2000s) version of a nicely chilled plate of ambient/downtempo beats and grooves.",
+   "altUrls": [
+    "https://ice2.somafm.com/gsclassic-128-mp3",
+    "https://ice6.somafm.com/gsclassic-128-mp3",
+    "https://ice5.somafm.com/gsclassic-128-mp3",
+    "https://ice4.somafm.com/gsclassic-32-aac",
+    "https://ice2.somafm.com/gsclassic-32-aac",
+    "https://ice6.somafm.com/gsclassic-32-aac"
+   ]
   },
   {
    "id": "somafm-reggae",
@@ -505,7 +730,15 @@
    "url": "https://ice4.somafm.com/reggae-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Reggae, Ska, Rocksteady classic and deep tracks."
+   "description": "Reggae, Ska, Rocksteady classic and deep tracks.",
+   "altUrls": [
+    "https://ice2.somafm.com/reggae-256-mp3",
+    "https://ice6.somafm.com/reggae-256-mp3",
+    "https://ice5.somafm.com/reggae-256-mp3",
+    "https://ice4.somafm.com/reggae-32-aac",
+    "https://ice2.somafm.com/reggae-32-aac",
+    "https://ice6.somafm.com/reggae-32-aac"
+   ]
   },
   {
    "id": "somafm-illstreet",
@@ -522,7 +755,15 @@
    "url": "https://ice4.somafm.com/illstreet-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Classic bachelor pad, playful exotica and vintage music of tomorrow."
+   "description": "Classic bachelor pad, playful exotica and vintage music of tomorrow.",
+   "altUrls": [
+    "https://ice2.somafm.com/illstreet-128-mp3",
+    "https://ice6.somafm.com/illstreet-128-mp3",
+    "https://ice5.somafm.com/illstreet-128-mp3",
+    "https://ice4.somafm.com/illstreet-32-aac",
+    "https://ice2.somafm.com/illstreet-32-aac",
+    "https://ice6.somafm.com/illstreet-32-aac"
+   ]
   },
   {
    "id": "somafm-insound",
@@ -538,7 +779,15 @@
    "url": "https://ice4.somafm.com/insound-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "60s/70s Hipster Euro Pop where psychedelic melodies meets groovy vibes. "
+   "description": "60s/70s Hipster Euro Pop where psychedelic melodies meets groovy vibes. ",
+   "altUrls": [
+    "https://ice2.somafm.com/insound-256-mp3",
+    "https://ice6.somafm.com/insound-256-mp3",
+    "https://ice5.somafm.com/insound-256-mp3",
+    "https://ice4.somafm.com/insound-32-aac",
+    "https://ice2.somafm.com/insound-32-aac",
+    "https://ice6.somafm.com/insound-32-aac"
+   ]
   },
   {
    "id": "somafm-indiepop",
@@ -556,7 +805,15 @@
    "url": "https://ice4.somafm.com/indiepop-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "New and classic favorite indie pop tracks."
+   "description": "New and classic favorite indie pop tracks.",
+   "altUrls": [
+    "https://ice2.somafm.com/indiepop-128-mp3",
+    "https://ice6.somafm.com/indiepop-128-mp3",
+    "https://ice5.somafm.com/indiepop-128-mp3",
+    "https://ice4.somafm.com/indiepop-32-aac",
+    "https://ice2.somafm.com/indiepop-32-aac",
+    "https://ice6.somafm.com/indiepop-32-aac"
+   ]
   },
   {
    "id": "somafm-jollysoul",
@@ -572,7 +829,15 @@
    "url": "https://ice4.somafm.com/jollysoul-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Where we cut right to the soul of the season."
+   "description": "Where we cut right to the soul of the season.",
+   "altUrls": [
+    "https://ice2.somafm.com/jollysoul-128-mp3",
+    "https://ice6.somafm.com/jollysoul-128-mp3",
+    "https://ice5.somafm.com/jollysoul-128-mp3",
+    "https://ice4.somafm.com/jollysoul-32-aac",
+    "https://ice2.somafm.com/jollysoul-32-aac",
+    "https://ice6.somafm.com/jollysoul-32-aac"
+   ]
   },
   {
    "id": "somafm-seventies",
@@ -590,7 +855,15 @@
    "url": "https://ice4.somafm.com/seventies-320-mp3",
    "bitrate": 320,
    "source": "SomaFM",
-   "description": "Mellow album rock from the Seventies. Yacht not required."
+   "description": "Mellow album rock from the Seventies. Yacht not required.",
+   "altUrls": [
+    "https://ice2.somafm.com/seventies-320-mp3",
+    "https://ice6.somafm.com/seventies-320-mp3",
+    "https://ice5.somafm.com/seventies-320-mp3",
+    "https://ice4.somafm.com/seventies-32-aac",
+    "https://ice2.somafm.com/seventies-32-aac",
+    "https://ice6.somafm.com/seventies-32-aac"
+   ]
   },
   {
    "id": "somafm-lush",
@@ -606,7 +879,15 @@
    "url": "https://ice4.somafm.com/lush-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Sensuous and mellow female vocals, many with an electronic influence."
+   "description": "Sensuous and mellow female vocals, many with an electronic influence.",
+   "altUrls": [
+    "https://ice2.somafm.com/lush-128-mp3",
+    "https://ice6.somafm.com/lush-128-mp3",
+    "https://ice5.somafm.com/lush-128-mp3",
+    "https://ice4.somafm.com/lush-32-aac",
+    "https://ice2.somafm.com/lush-32-aac",
+    "https://ice6.somafm.com/lush-32-aac"
+   ]
   },
   {
    "id": "somafm-lush-low",
@@ -623,7 +904,15 @@
    "url": "https://ice4.somafm.com/lush-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "Sensuous and mellow female vocals, many with an electronic influence."
+   "description": "Sensuous and mellow female vocals, many with an electronic influence.",
+   "altUrls": [
+    "https://ice2.somafm.com/lush-32-aac",
+    "https://ice6.somafm.com/lush-32-aac",
+    "https://ice5.somafm.com/lush-32-aac",
+    "https://ice4.somafm.com/lush-128-mp3",
+    "https://ice2.somafm.com/lush-128-mp3",
+    "https://ice6.somafm.com/lush-128-mp3"
+   ]
   },
   {
    "id": "somafm-metal",
@@ -639,7 +928,15 @@
    "url": "https://ice4.somafm.com/metal-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "From black to doom, prog to sludge, thrash to post, stoner to crossover, punk to industrial."
+   "description": "From black to doom, prog to sludge, thrash to post, stoner to crossover, punk to industrial.",
+   "altUrls": [
+    "https://ice2.somafm.com/metal-128-mp3",
+    "https://ice6.somafm.com/metal-128-mp3",
+    "https://ice5.somafm.com/metal-128-mp3",
+    "https://ice4.somafm.com/metal-32-aac",
+    "https://ice2.somafm.com/metal-32-aac",
+    "https://ice6.somafm.com/metal-32-aac"
+   ]
   },
   {
    "id": "somafm-missioncontrol",
@@ -657,7 +954,15 @@
    "url": "https://ice4.somafm.com/missioncontrol-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Celebrating NASA and Space Explorers everywhere."
+   "description": "Celebrating NASA and Space Explorers everywhere.",
+   "altUrls": [
+    "https://ice2.somafm.com/missioncontrol-128-mp3",
+    "https://ice6.somafm.com/missioncontrol-128-mp3",
+    "https://ice5.somafm.com/missioncontrol-128-mp3",
+    "https://ice4.somafm.com/missioncontrol-32-aac",
+    "https://ice2.somafm.com/missioncontrol-32-aac",
+    "https://ice6.somafm.com/missioncontrol-32-aac"
+   ]
   },
   {
    "id": "somafm-missioncontrol-low",
@@ -676,7 +981,15 @@
    "url": "https://ice4.somafm.com/missioncontrol-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "Celebrating NASA and Space Explorers everywhere."
+   "description": "Celebrating NASA and Space Explorers everywhere.",
+   "altUrls": [
+    "https://ice2.somafm.com/missioncontrol-32-aac",
+    "https://ice6.somafm.com/missioncontrol-32-aac",
+    "https://ice5.somafm.com/missioncontrol-32-aac",
+    "https://ice4.somafm.com/missioncontrol-128-mp3",
+    "https://ice2.somafm.com/missioncontrol-128-mp3",
+    "https://ice6.somafm.com/missioncontrol-128-mp3"
+   ]
   },
   {
    "id": "somafm-n5md",
@@ -692,7 +1005,15 @@
    "url": "https://ice4.somafm.com/n5md-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Emotional Experiments in Music: Ambient, modern composition, post-rock, & experimental electronic music"
+   "description": "Emotional Experiments in Music: Ambient, modern composition, post-rock, & experimental electronic music",
+   "altUrls": [
+    "https://ice2.somafm.com/n5md-128-mp3",
+    "https://ice6.somafm.com/n5md-128-mp3",
+    "https://ice5.somafm.com/n5md-128-mp3",
+    "https://ice4.somafm.com/n5md-32-aac",
+    "https://ice2.somafm.com/n5md-32-aac",
+    "https://ice6.somafm.com/n5md-32-aac"
+   ]
   },
   {
    "id": "somafm-poptron",
@@ -708,7 +1029,15 @@
    "url": "https://ice4.somafm.com/poptron-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Electropop and indie dance rock with sparkle and pop."
+   "description": "Electropop and indie dance rock with sparkle and pop.",
+   "altUrls": [
+    "https://ice2.somafm.com/poptron-128-mp3",
+    "https://ice6.somafm.com/poptron-128-mp3",
+    "https://ice5.somafm.com/poptron-128-mp3",
+    "https://ice4.somafm.com/poptron-32-aac",
+    "https://ice2.somafm.com/poptron-32-aac",
+    "https://ice6.somafm.com/poptron-32-aac"
+   ]
   },
   {
    "id": "somafm-secretagent",
@@ -725,7 +1054,15 @@
    "url": "https://ice4.somafm.com/secretagent-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "The soundtrack for your stylish, mysterious, dangerous life. For Spies and PIs too!"
+   "description": "The soundtrack for your stylish, mysterious, dangerous life. For Spies and PIs too!",
+   "altUrls": [
+    "https://ice2.somafm.com/secretagent-128-mp3",
+    "https://ice6.somafm.com/secretagent-128-mp3",
+    "https://ice5.somafm.com/secretagent-128-mp3",
+    "https://ice4.somafm.com/secretagent-32-aac",
+    "https://ice2.somafm.com/secretagent-32-aac",
+    "https://ice6.somafm.com/secretagent-32-aac"
+   ]
   },
   {
    "id": "somafm-7soul",
@@ -741,7 +1078,15 @@
    "url": "https://ice4.somafm.com/7soul-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Vintage soul tracks from the original 45 RPM vinyl."
+   "description": "Vintage soul tracks from the original 45 RPM vinyl.",
+   "altUrls": [
+    "https://ice2.somafm.com/7soul-128-mp3",
+    "https://ice6.somafm.com/7soul-128-mp3",
+    "https://ice5.somafm.com/7soul-128-mp3",
+    "https://ice4.somafm.com/7soul-32-aac",
+    "https://ice2.somafm.com/7soul-32-aac",
+    "https://ice6.somafm.com/7soul-32-aac"
+   ]
   },
   {
    "id": "somafm-sf1033",
@@ -759,7 +1104,15 @@
    "url": "https://ice4.somafm.com/sf1033-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Ambient music mixed with the sounds of San Francisco public safety radio traffic."
+   "description": "Ambient music mixed with the sounds of San Francisco public safety radio traffic.",
+   "altUrls": [
+    "https://ice2.somafm.com/sf1033-128-mp3",
+    "https://ice6.somafm.com/sf1033-128-mp3",
+    "https://ice5.somafm.com/sf1033-128-mp3",
+    "https://ice4.somafm.com/sf1033-32-aac",
+    "https://ice2.somafm.com/sf1033-32-aac",
+    "https://ice6.somafm.com/sf1033-32-aac"
+   ]
   },
   {
    "id": "somafm-sfinsf",
@@ -775,7 +1128,15 @@
    "url": "https://ice4.somafm.com/sfinsf-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Author readings and discussions from the science fiction, fantasy, horror, and genre literary fields."
+   "description": "Author readings and discussions from the science fiction, fantasy, horror, and genre literary fields.",
+   "altUrls": [
+    "https://ice2.somafm.com/sfinsf-128-mp3",
+    "https://ice6.somafm.com/sfinsf-128-mp3",
+    "https://ice5.somafm.com/sfinsf-128-mp3",
+    "https://ice4.somafm.com/sfinsf-32-aac",
+    "https://ice2.somafm.com/sfinsf-32-aac",
+    "https://ice6.somafm.com/sfinsf-32-aac"
+   ]
   },
   {
    "id": "somafm-scanner",
@@ -792,7 +1153,15 @@
    "url": "https://ice4.somafm.com/scanner-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "San Francisco Public Safety Scanner Feed"
+   "description": "San Francisco Public Safety Scanner Feed",
+   "altUrls": [
+    "https://ice2.somafm.com/scanner-128-mp3",
+    "https://ice6.somafm.com/scanner-128-mp3",
+    "https://ice5.somafm.com/scanner-128-mp3",
+    "https://ice4.somafm.com/scanner-32-aac",
+    "https://ice2.somafm.com/scanner-32-aac",
+    "https://ice6.somafm.com/scanner-32-aac"
+   ]
   },
   {
    "id": "somafm-live",
@@ -809,7 +1178,15 @@
    "url": "https://ice4.somafm.com/live-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Special Live Events and rebroadcasts of past live events"
+   "description": "Special Live Events and rebroadcasts of past live events",
+   "altUrls": [
+    "https://ice2.somafm.com/live-128-mp3",
+    "https://ice6.somafm.com/live-128-mp3",
+    "https://ice5.somafm.com/live-128-mp3",
+    "https://ice4.somafm.com/live-32-aac",
+    "https://ice2.somafm.com/live-32-aac",
+    "https://ice6.somafm.com/live-32-aac"
+   ]
   },
   {
    "id": "somafm-specials",
@@ -825,7 +1202,15 @@
    "url": "https://ice4.somafm.com/specials-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Now featuring Afternoon Jazz, Wavepool, DubX, The Surf Report & More!"
+   "description": "Now featuring Afternoon Jazz, Wavepool, DubX, The Surf Report & More!",
+   "altUrls": [
+    "https://ice2.somafm.com/specials-128-mp3",
+    "https://ice6.somafm.com/specials-128-mp3",
+    "https://ice5.somafm.com/specials-128-mp3",
+    "https://ice4.somafm.com/specials-32-aac",
+    "https://ice2.somafm.com/specials-32-aac",
+    "https://ice6.somafm.com/specials-32-aac"
+   ]
   },
   {
    "id": "somafm-sonicuniverse",
@@ -841,7 +1226,15 @@
    "url": "https://ice4.somafm.com/sonicuniverse-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Transcending the world of jazz with eclectic, avant-garde takes on tradition."
+   "description": "Transcending the world of jazz with eclectic, avant-garde takes on tradition.",
+   "altUrls": [
+    "https://ice2.somafm.com/sonicuniverse-256-mp3",
+    "https://ice6.somafm.com/sonicuniverse-256-mp3",
+    "https://ice5.somafm.com/sonicuniverse-256-mp3",
+    "https://ice4.somafm.com/sonicuniverse-32-aac",
+    "https://ice2.somafm.com/sonicuniverse-32-aac",
+    "https://ice6.somafm.com/sonicuniverse-32-aac"
+   ]
   },
   {
    "id": "somafm-spacestation",
@@ -857,7 +1250,15 @@
    "url": "https://ice4.somafm.com/spacestation-320-mp3",
    "bitrate": 320,
    "source": "SomaFM",
-   "description": "Tune in, turn on, space out. Spaced-out ambient and mid-tempo electronica."
+   "description": "Tune in, turn on, space out. Spaced-out ambient and mid-tempo electronica.",
+   "altUrls": [
+    "https://ice2.somafm.com/spacestation-320-mp3",
+    "https://ice6.somafm.com/spacestation-320-mp3",
+    "https://ice5.somafm.com/spacestation-320-mp3",
+    "https://ice4.somafm.com/spacestation-32-aac",
+    "https://ice2.somafm.com/spacestation-32-aac",
+    "https://ice6.somafm.com/spacestation-32-aac"
+   ]
   },
   {
    "id": "somafm-spacestation-low",
@@ -874,7 +1275,15 @@
    "url": "https://ice4.somafm.com/spacestation-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "Tune in, turn on, space out. Spaced-out ambient and mid-tempo electronica."
+   "description": "Tune in, turn on, space out. Spaced-out ambient and mid-tempo electronica.",
+   "altUrls": [
+    "https://ice2.somafm.com/spacestation-32-aac",
+    "https://ice6.somafm.com/spacestation-32-aac",
+    "https://ice5.somafm.com/spacestation-32-aac",
+    "https://ice4.somafm.com/spacestation-320-mp3",
+    "https://ice2.somafm.com/spacestation-320-mp3",
+    "https://ice6.somafm.com/spacestation-320-mp3"
+   ]
   },
   {
    "id": "somafm-suburbsofgoa",
@@ -891,7 +1300,15 @@
    "url": "https://ice4.somafm.com/suburbsofgoa-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Desi-influenced Asian world beats and beyond."
+   "description": "Desi-influenced Asian world beats and beyond.",
+   "altUrls": [
+    "https://ice2.somafm.com/suburbsofgoa-128-mp3",
+    "https://ice6.somafm.com/suburbsofgoa-128-mp3",
+    "https://ice5.somafm.com/suburbsofgoa-128-mp3",
+    "https://ice4.somafm.com/suburbsofgoa-32-aac",
+    "https://ice2.somafm.com/suburbsofgoa-32-aac",
+    "https://ice6.somafm.com/suburbsofgoa-32-aac"
+   ]
   },
   {
    "id": "somafm-synphaera",
@@ -909,7 +1326,15 @@
    "url": "https://ice4.somafm.com/synphaera-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Featuring the music from an independent record label focused on modern electronic ambient and space music."
+   "description": "Featuring the music from an independent record label focused on modern electronic ambient and space music.",
+   "altUrls": [
+    "https://ice2.somafm.com/synphaera-256-mp3",
+    "https://ice6.somafm.com/synphaera-256-mp3",
+    "https://ice5.somafm.com/synphaera-256-mp3",
+    "https://ice4.somafm.com/synphaera-32-aac",
+    "https://ice2.somafm.com/synphaera-32-aac",
+    "https://ice6.somafm.com/synphaera-32-aac"
+   ]
   },
   {
    "id": "somafm-synphaera-low",
@@ -928,7 +1353,15 @@
    "url": "https://ice4.somafm.com/synphaera-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "Featuring the music from an independent record label focused on modern electronic ambient and space music."
+   "description": "Featuring the music from an independent record label focused on modern electronic ambient and space music.",
+   "altUrls": [
+    "https://ice2.somafm.com/synphaera-32-aac",
+    "https://ice6.somafm.com/synphaera-32-aac",
+    "https://ice5.somafm.com/synphaera-32-aac",
+    "https://ice4.somafm.com/synphaera-256-mp3",
+    "https://ice2.somafm.com/synphaera-256-mp3",
+    "https://ice6.somafm.com/synphaera-256-mp3"
+   ]
   },
   {
    "id": "somafm-thistle",
@@ -946,7 +1379,15 @@
    "url": "https://ice4.somafm.com/thistle-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Exploring music from Celtic roots and branches"
+   "description": "Exploring music from Celtic roots and branches",
+   "altUrls": [
+    "https://ice2.somafm.com/thistle-128-mp3",
+    "https://ice6.somafm.com/thistle-128-mp3",
+    "https://ice5.somafm.com/thistle-128-mp3",
+    "https://ice4.somafm.com/thistle-32-aac",
+    "https://ice2.somafm.com/thistle-32-aac",
+    "https://ice6.somafm.com/thistle-32-aac"
+   ]
   },
   {
    "id": "somafm-tikitime",
@@ -964,7 +1405,15 @@
    "url": "https://ice4.somafm.com/tikitime-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Classic Tiki music and Vintage island rhythms to sip cocktails by."
+   "description": "Classic Tiki music and Vintage island rhythms to sip cocktails by.",
+   "altUrls": [
+    "https://ice2.somafm.com/tikitime-256-mp3",
+    "https://ice6.somafm.com/tikitime-256-mp3",
+    "https://ice5.somafm.com/tikitime-256-mp3",
+    "https://ice4.somafm.com/tikitime-32-aac",
+    "https://ice2.somafm.com/tikitime-32-aac",
+    "https://ice6.somafm.com/tikitime-32-aac"
+   ]
   },
   {
    "id": "somafm-thetrip",
@@ -980,7 +1429,15 @@
    "url": "https://ice4.somafm.com/thetrip-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "Progressive house / trance. Tip top tunes."
+   "description": "Progressive house / trance. Tip top tunes.",
+   "altUrls": [
+    "https://ice2.somafm.com/thetrip-128-mp3",
+    "https://ice6.somafm.com/thetrip-128-mp3",
+    "https://ice5.somafm.com/thetrip-128-mp3",
+    "https://ice4.somafm.com/thetrip-32-aac",
+    "https://ice2.somafm.com/thetrip-32-aac",
+    "https://ice6.somafm.com/thetrip-32-aac"
+   ]
   },
   {
    "id": "somafm-u80s",
@@ -998,7 +1455,15 @@
    "url": "https://ice4.somafm.com/u80s-256-mp3",
    "bitrate": 256,
    "source": "SomaFM",
-   "description": "Early 80s UK Synthpop and a bit of New Wave."
+   "description": "Early 80s UK Synthpop and a bit of New Wave.",
+   "altUrls": [
+    "https://ice2.somafm.com/u80s-256-mp3",
+    "https://ice6.somafm.com/u80s-256-mp3",
+    "https://ice5.somafm.com/u80s-256-mp3",
+    "https://ice4.somafm.com/u80s-32-aac",
+    "https://ice2.somafm.com/u80s-32-aac",
+    "https://ice6.somafm.com/u80s-32-aac"
+   ]
   },
   {
    "id": "somafm-vaporwaves",
@@ -1014,7 +1479,15 @@
    "url": "https://ice4.somafm.com/vaporwaves-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "All Vaporwave. All the time."
+   "description": "All Vaporwave. All the time.",
+   "altUrls": [
+    "https://ice2.somafm.com/vaporwaves-128-mp3",
+    "https://ice6.somafm.com/vaporwaves-128-mp3",
+    "https://ice5.somafm.com/vaporwaves-128-mp3",
+    "https://ice4.somafm.com/vaporwaves-32-aac",
+    "https://ice2.somafm.com/vaporwaves-32-aac",
+    "https://ice6.somafm.com/vaporwaves-32-aac"
+   ]
   },
   {
    "id": "somafm-vaporwaves-low",
@@ -1031,7 +1504,15 @@
    "url": "https://ice4.somafm.com/vaporwaves-32-aac",
    "bitrate": 32,
    "source": "SomaFM",
-   "description": "All Vaporwave. All the time."
+   "description": "All Vaporwave. All the time.",
+   "altUrls": [
+    "https://ice2.somafm.com/vaporwaves-32-aac",
+    "https://ice6.somafm.com/vaporwaves-32-aac",
+    "https://ice5.somafm.com/vaporwaves-32-aac",
+    "https://ice4.somafm.com/vaporwaves-128-mp3",
+    "https://ice2.somafm.com/vaporwaves-128-mp3",
+    "https://ice6.somafm.com/vaporwaves-128-mp3"
+   ]
   },
   {
    "id": "somafm-xmasinfrisko",
@@ -1047,7 +1528,15 @@
    "url": "https://ice4.somafm.com/xmasinfrisko-128-mp3",
    "bitrate": 128,
    "source": "SomaFM",
-   "description": "SomaFM's wacky and eclectic holiday mix. Not for the easily offended. "
+   "description": "SomaFM's wacky and eclectic holiday mix. Not for the easily offended. ",
+   "altUrls": [
+    "https://ice2.somafm.com/xmasinfrisko-128-mp3",
+    "https://ice6.somafm.com/xmasinfrisko-128-mp3",
+    "https://ice5.somafm.com/xmasinfrisko-128-mp3",
+    "https://ice4.somafm.com/xmasinfrisko-32-aac",
+    "https://ice2.somafm.com/xmasinfrisko-32-aac",
+    "https://ice6.somafm.com/xmasinfrisko-32-aac"
+   ]
   },
   {
    "id": "rp-main",
@@ -1064,7 +1553,8 @@
    "url": "https://stream.radioparadise.com/aac-128",
    "bitrate": 128,
    "source": "Radio Paradise",
-   "description": "Listener-supported commercial-free radio."
+   "description": "Listener-supported commercial-free radio.",
+   "altUrls": []
   },
   {
    "id": "rp-mellow",
@@ -1081,7 +1571,8 @@
    "url": "https://stream.radioparadise.com/mellow-128",
    "bitrate": 128,
    "source": "Radio Paradise",
-   "description": "Listener-supported commercial-free radio."
+   "description": "Listener-supported commercial-free radio.",
+   "altUrls": []
   },
   {
    "id": "rp-rock",
@@ -1097,7 +1588,8 @@
    "url": "https://stream.radioparadise.com/rock-128",
    "bitrate": 128,
    "source": "Radio Paradise",
-   "description": "Listener-supported commercial-free radio."
+   "description": "Listener-supported commercial-free radio.",
+   "altUrls": []
   },
   {
    "id": "rp-global",
@@ -1113,7 +1605,1943 @@
    "url": "https://stream.radioparadise.com/global-128",
    "bitrate": 128,
    "source": "Radio Paradise",
-   "description": "Listener-supported commercial-free radio."
+   "description": "Listener-supported commercial-free radio.",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioarmisa-65",
+   "nameZh": "Radio Armisa",
+   "nameEn": "Radio Armisa",
+   "pinyin": "radio armisa",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://onair.armisa.it/listen/armisa/radio.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-anonfm-66",
+   "nameZh": "Anon.FM",
+   "nameEn": "Anon.FM",
+   "pinyin": "anon.fm",
+   "tags": [
+    "downtempo",
+    "休闲",
+    "助眠",
+    "慢拍",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "downtempo",
+   "group": "relax",
+   "url": "https://icecast.anon.fm/radio",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-walm2hd-67",
+   "nameZh": "WALM 2 HD",
+   "nameEn": "WALM 2 HD",
+   "pinyin": "walm 2 hd",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://icecast.walmradio.com:8443/walm2",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-chillhouselive-68",
+   "nameZh": "Chillhouse Live",
+   "nameEn": "Chillhouse Live",
+   "pinyin": "chillhouse live",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "慢拍",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://stream.chillhouse-live.com/live",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-rdmixclassicrock70s80s90-69",
+   "nameZh": "# RdMix Classic Rock 70s 80s 90s",
+   "nameEn": "# RdMix Classic Rock 70s 80s 90s",
+   "pinyin": "# rdmix classic rock 70s 80s 90s",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://cast1.torontocast.com:4610/stream",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-classicvinylhdopus-70",
+   "nameZh": "Classic Vinyl HD Opus",
+   "nameEn": "Classic Vinyl HD Opus",
+   "pinyin": "classic vinyl hd opus",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://icecast.walmradio.com:8443/classic_opus",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · OGG · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radiosimorghauthenticira-71",
+   "nameZh": "RadioSimorgh Authentic Iranian music",
+   "nameEn": "RadioSimorgh Authentic Iranian music",
+   "pinyin": "radiosimorgh authentic iranian music",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://stream.zeno.fm/9svfnobkrxrvv",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-station-72",
+   "nameZh": "إذاعة القرآن الكريم",
+   "nameEn": "إذاعة القرآن الكريم",
+   "pinyin": "إذاعة القرآن الكريم",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://n0a.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABhdgGORQA-2acfyF3_4WY2g",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-smoothchill-73",
+   "nameZh": "Smooth Chill",
+   "nameEn": "Smooth Chill",
+   "pinyin": "smooth chill",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://media-ssl.musicradio.com/ChillMP3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioswissjazzaac192-74",
+   "nameZh": "Radio Swiss Jazz (AAC 192)",
+   "nameEn": "Radio Swiss Jazz (AAC 192)",
+   "pinyin": "radio swiss jazz (aac 192)",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://stream.srg-ssr.ch/srgssr/rsj/aac/192",
+   "bitrate": 176,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 176 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-alaraby-75",
+   "nameZh": "Al araby",
+   "nameEn": "Al araby",
+   "pinyin": "al araby",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://l3.itworkscdn.net/alarabyradiolive/alarabyradio_audio/icecast.audio",
+   "bitrate": 56,
+   "source": "Radio Browser",
+   "description": "Community station · AAC+ · 56 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-caferomaloungemusicjazza-76",
+   "nameZh": "Cafe Roma Lounge | Music Jazz, Ambient, Lounge and Chillout 24/7",
+   "nameEn": "Cafe Roma Lounge | Music Jazz, Ambient, Lounge and Chillout 24/7",
+   "pinyin": "cafe roma lounge | music jazz, ambient, lounge and chillout 24/7",
+   "tags": [
+    "ambient",
+    "休闲",
+    "助眠",
+    "氛围",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://cafe-roma-lounge.stream.laut.fm/cafe-roma-lounge",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-christmassouljazzgtunes-77",
+   "nameZh": "Christmas Soul & Jazz | G-Tunes",
+   "nameEn": "Christmas Soul & Jazz | G-Tunes",
+   "pinyin": "christmas soul & jazz | g-tunes",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://radio.g-tunes.app/christmas.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-mahitradiomaroc-78",
+   "nameZh": "MA:-Hit Radio Maroc",
+   "nameEn": "MA:-Hit Radio Maroc",
+   "pinyin": "ma:-hit radio maroc",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://stream.zeno.fm/une3a02mb",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-smoothjazzlounge-79",
+   "nameZh": "Smooth Jazz Lounge",
+   "nameEn": "Smooth Jazz Lounge",
+   "pinyin": "smooth jazz lounge",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://radio4.vip-radios.fm:18060/stream-128kmp3-SmoothJazzLounge",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-klassikradiolive-80",
+   "nameZh": "Klassik Radio - Live",
+   "nameEn": "Klassik Radio - Live",
+   "pinyin": "klassik radio - live",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://live.streams.klassikradio.de/klassikradio-deutschland/stream/mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radiomojdehiranianfarsip-81",
+   "nameZh": "Radio Mojdeh - Iranian Farsi/Persian Christian music and talk",
+   "nameEn": "Radio Mojdeh - Iranian Farsi/Persian Christian music and talk",
+   "pinyin": "radio mojdeh - iranian farsi/persian christian music and talk",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://ic2326.c1261.fastserv.com/rm128",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-amississippiblues-82",
+   "nameZh": "A MISSISSIPPI BLUES",
+   "nameEn": "A MISSISSIPPI BLUES",
+   "pinyin": "a mississippi blues",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://cast1.torontocast.com:4450/;?type=http&nocache=1745625391",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-0nsmoothjazzonradio-83",
+   "nameZh": "- 0 N - Smooth Jazz on Radio",
+   "nameEn": "- 0 N - Smooth Jazz on Radio",
+   "pinyin": "- 0 n - smooth jazz on radio",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://0n-smoothjazz.radionetz.de/0n-smoothjazz.aac",
+   "bitrate": 64,
+   "source": "Radio Browser",
+   "description": "Community station · AAC+ · 64 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-181fmtrueblues-84",
+   "nameZh": "181.FM - True Blues",
+   "nameEn": "181.FM - True Blues",
+   "pinyin": "181.fm - true blues",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://listen.181fm.com/181-blues_128k.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-smoothjazzcompl-85",
+   "nameZh": "SmoothJazz.com.pl",
+   "nameEn": "SmoothJazz.com.pl",
+   "pinyin": "smoothjazz.com.pl",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://bcast.vigormultimedia.com:48888/sjcompl320mp3",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-classicfmhd-86",
+   "nameZh": "Classic FM HD",
+   "nameEn": "Classic FM HD",
+   "pinyin": "classic fm hd",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://ice-sov.musicradio.com/ClassicFMHD?hdauth=:2000000000:a290d4b39a16153061d4c743008b9fe8d424a7e5ec6469d40acf51fdcd336e80",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-chillwaveradio-87",
+   "nameZh": "Chillwave Radio",
+   "nameEn": "Chillwave Radio",
+   "pinyin": "chillwave radio",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://radio.rklab.co.in/stream.mp3",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-swr4bw48aac-88",
+   "nameZh": "SWR4 BW [48 aac]",
+   "nameEn": "SWR4 BW [48 aac]",
+   "pinyin": "swr4 bw [48 aac]",
+   "tags": [
+    "classical",
+    "古典",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://liveradio.swr.de/sw890cl/swr4bw/",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-708090vibrazionirockradi-89",
+   "nameZh": "70 80 90 Vibrazioni Rock Radio",
+   "nameEn": "70 80 90 Vibrazioni Rock Radio",
+   "pinyin": "70 80 90 vibrazioni rock radio",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://maggie.torontocast.com:2020/stream/vibrazionirockradio",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-0nchilloutonradio-90",
+   "nameZh": "- 0 N - Chillout on Radio",
+   "nameEn": "- 0 N - Chillout on Radio",
+   "pinyin": "- 0 n - chillout on radio",
+   "tags": [
+    "ambient",
+    "休闲",
+    "助眠",
+    "氛围",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://0n-chillout.radionetz.de/0n-chillout.aac",
+   "bitrate": 64,
+   "source": "Radio Browser",
+   "description": "Community station · AAC+ · 64 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-classicvinylhd-91",
+   "nameZh": "Classic Vinyl HD",
+   "nameEn": "Classic Vinyl HD",
+   "pinyin": "classic vinyl hd",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://icecast.walmradio.com:8443/classic",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-brklassik-92",
+   "nameZh": "BR-Klassik",
+   "nameEn": "BR-Klassik",
+   "pinyin": "br-klassik",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://dispatcher.rndfnk.com/br/brklassik/live/mp3/high",
+   "bitrate": 256,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 256 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-medinafmamazigh128kbps-93",
+   "nameZh": "Medina FM Amazigh (128 kbps)",
+   "nameEn": "Medina FM Amazigh (128 kbps)",
+   "pinyin": "medina fm amazigh (128 kbps)",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://medinaamazigh.ice.infomaniak.ch/medinaamazigh-128.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-yabiladichaabimaroc-94",
+   "nameZh": "Yabiladi Chaabi Maroc",
+   "nameEn": "Yabiladi Chaabi Maroc",
+   "pinyin": "yabiladi chaabi maroc",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://radio.yabiladi.com:8102/;stream.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-klassikradioklassischewe-95",
+   "nameZh": "Klassik Radio - Klassische Weihnachten",
+   "nameEn": "Klassik Radio - Klassische Weihnachten",
+   "pinyin": "klassik radio - klassische weihnachten",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://klassikr.streamabc.net/klr_iy6mpimjwei_n5e7-aac-128-5331326?sABC=6758900q%230%23orq240r0103qo0337onr6o922140oq34%23&zrgnvq=13161515-30nq-42r4-no2p-42n979n7n853&ezfvq=fryrpg-jro&aw_0_1st.playerid=%26metaid%3D13161515-30ad-42e4-ab2c-42a979a7a853%26rmsid%3Dselect-web&amsparams=playerid:%26metaid%3D13161515-30ad-42e4-ab2c-42a979a7a853%26rmsid%3Dselect-web;skey:1733857293",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-instrumentaljazz-96",
+   "nameZh": "Instrumental Jazz",
+   "nameEn": "Instrumental Jazz",
+   "pinyin": "instrumental jazz",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://jfm1.hostingradio.ru:14536/ijstream.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioswissclassicdeaac19-97",
+   "nameZh": "Radio Swiss Classic DE (AAC 192)",
+   "nameEn": "Radio Swiss Classic DE (AAC 192)",
+   "pinyin": "radio swiss classic de (aac 192)",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://stream.srg-ssr.ch/srgssr/rsc_de/aac/192",
+   "bitrate": 184,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 184 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-fayroz-98",
+   "nameZh": "Fayroz",
+   "nameEn": "Fayroz",
+   "pinyin": "fayroz",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://stream.zeno.fm/zv3e5wykprhvv.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-somafmgroovesalad128kmp3-99",
+   "nameZh": "SomaFM Groove Salad (128k MP3)",
+   "nameEn": "SomaFM Groove Salad (128k MP3)",
+   "pinyin": "somafm groove salad (128k mp3)",
+   "tags": [
+    "ambient",
+    "休闲",
+    "助眠",
+    "慢拍",
+    "氛围",
+    "爵士",
+    "白噪音",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice6.somafm.com/groovesalad-128-mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-pulsradiolounge-100",
+   "nameZh": "PulsRadio Lounge",
+   "nameEn": "PulsRadio Lounge",
+   "pinyin": "pulsradio lounge",
+   "tags": [
+    "ambient",
+    "休闲",
+    "助眠",
+    "氛围",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://icecast.pulsradio.com/relaxHD.mp3",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioclassique-101",
+   "nameZh": "Radio Classique",
+   "nameEn": "Radio Classique",
+   "pinyin": "radio classique",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://radioclassique.ice.infomaniak.ch/radioclassique-high.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radiogigantebolivia-102",
+   "nameZh": "Radio Gigante Bolivia",
+   "nameEn": "Radio Gigante Bolivia",
+   "pinyin": "radio gigante bolivia",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://cloudstream2032.conectarhosting.com:7311/;",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-nordicchilloutradio-103",
+   "nameZh": "Nordic Chillout Radio",
+   "nameEn": "Nordic Chillout Radio",
+   "pinyin": "nordic chillout radio",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "慢拍",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://play.radioking.io/nordic-chillout-radio/736489",
+   "bitrate": 64,
+   "source": "Radio Browser",
+   "description": "Community station · AAC+ · 64 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-station-104",
+   "nameZh": "تراتيل",
+   "nameEn": "تراتيل",
+   "pinyin": "تراتيل",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://qurango.net/radio/tarateel",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-pureloungeradioflac-105",
+   "nameZh": "Pure Lounge Radio FLAC",
+   "nameEn": "Pure Lounge Radio FLAC",
+   "pinyin": "pure lounge radio flac",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://mscp4.live-streams.nl:8142/lounge.ogg",
+   "bitrate": 1411,
+   "source": "Radio Browser",
+   "description": "Community station · OGG · 1411 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-classicalradiolondonsymp-106",
+   "nameZh": "Classical Radio - London Symphony Orchestra",
+   "nameEn": "Classical Radio - London Symphony Orchestra",
+   "pinyin": "classical radio - london symphony orchestra",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://drive.uber.radio/uber/crlso/icecast.audio",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-jazzfm-107",
+   "nameZh": "Jazz FM",
+   "nameEn": "Jazz FM",
+   "pinyin": "jazz fm",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://stream-al.hellorayo.co.uk/jazzhigh.aac?direct=true&aw_0_1st.skey=1602676850",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-jazzradio-108",
+   "nameZh": "Jazz Radio",
+   "nameEn": "Jazz Radio",
+   "pinyin": "jazz radio",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://jazzradio.ice.infomaniak.ch/jazzradio-high.aac?i=84509",
+   "bitrate": 64,
+   "source": "Radio Browser",
+   "description": "Community station · AAC+ · 64 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-gen987fmjakarta-109",
+   "nameZh": "Gen 98.7 FM (Jakarta)",
+   "nameEn": "Gen 98.7 FM (Jakarta)",
+   "pinyin": "gen 98.7 fm (jakarta)",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://ic2.mari.co.id:8443/genfm",
+   "bitrate": 32,
+   "source": "Radio Browser",
+   "description": "Community station · AAC+ · 32 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-npoklassiek-110",
+   "nameZh": "NPO Klassiek",
+   "nameEn": "NPO Klassiek",
+   "pinyin": "npo klassiek",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://icecast.omroep.nl/radio4-bb-mp3",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-sunsetchilloutlounge-111",
+   "nameZh": "Sunset Chillout Lounge",
+   "nameEn": "Sunset Chillout Lounge",
+   "pinyin": "sunset chillout lounge",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://listen.radioking.com/radio/571682/stream/631712",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-yabiladiazawanamazigh-112",
+   "nameZh": "Yabiladi Azawan Amazigh",
+   "nameEn": "Yabiladi Azawan Amazigh",
+   "pinyin": "yabiladi azawan amazigh",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://radio.yabiladi.com:9002/;stream.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radiotvornicazagreb-113",
+   "nameZh": "Radio Tvornica Zagreb",
+   "nameEn": "Radio Tvornica Zagreb",
+   "pinyin": "radio tvornica zagreb",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://cast5.asurahosting.com/proxy/tvornica_main/stream",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-ahmetkayaannebulbenianne-114",
+   "nameZh": "Ahmet Kaya - Anne Bul Beni Anne",
+   "nameEn": "Ahmet Kaya - Anne Bul Beni Anne",
+   "pinyin": "ahmet kaya - anne bul beni anne",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://stream.zeno.fm/mk6qxx8hpm0uv",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-ambiancefm-115",
+   "nameZh": "Ambiance FM",
+   "nameEn": "Ambiance FM",
+   "pinyin": "ambiance fm",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://stream.zeno.fm/0rehsamc9xxtv",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-jfsrjazzfunksoulradio-116",
+   "nameZh": "JFSR - Jazz Funk Soul Radio",
+   "nameEn": "JFSR - Jazz Funk Soul Radio",
+   "pinyin": "jfsr - jazz funk soul radio",
+   "tags": [
+    "jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "jazz",
+   "group": "regular",
+   "url": "https://s2.radio.co/s22ae5a8a6/listen",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radiotransdutorundergrou-117",
+   "nameZh": "Radio Transdutor - Underground Electronic Music",
+   "nameEn": "Radio Transdutor - Underground Electronic Music",
+   "pinyin": "radio transdutor - underground electronic music",
+   "tags": [
+    "ambient",
+    "休闲",
+    "助眠",
+    "慢拍",
+    "氛围",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://server28.srvsh.com.br:9138/",
+   "bitrate": 96,
+   "source": "Radio Browser",
+   "description": "Community station · AAC+ · 96 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-vrtklara-118",
+   "nameZh": "VRT Klara",
+   "nameEn": "VRT Klara",
+   "pinyin": "vrt klara",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://icecast.vrtcdn.be/klara.aac",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-amapianofm-119",
+   "nameZh": "Amapiano FM",
+   "nameEn": "Amapiano FM",
+   "pinyin": "amapiano fm",
+   "tags": [
+    "piano",
+    "社区电台",
+    "轻音乐",
+    "钢琴"
+   ],
+   "genre": "piano",
+   "group": "relax",
+   "url": "https://stream.zeno.fm/xs6zeac1ts8uv",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radionovafrance-120",
+   "nameZh": "Radio Nova France",
+   "nameEn": "Radio Nova France",
+   "pinyin": "radio nova france",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://novazz.ice.infomaniak.ch/novazz-128.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-relaxfmchillout-121",
+   "nameZh": "Relax FM Chillout",
+   "nameEn": "Relax FM Chillout",
+   "pinyin": "relax fm chillout",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://pub0201.101.ru/stream/trust/mp3/128/24?",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-station-122",
+   "nameZh": "في ضلال السيرة النبوية",
+   "nameEn": "في ضلال السيرة النبوية",
+   "pinyin": "في ضلال السيرة النبوية",
+   "tags": [
+    "classical",
+    "古典",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "classical",
+   "group": "relax",
+   "url": "https://qurango.net/radio/fi_zilal_alsiyra",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-easyfm-123",
+   "nameZh": "Easy FM",
+   "nameEn": "Easy FM",
+   "pinyin": "easy fm",
+   "tags": [
+    "smooth jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "smooth jazz",
+   "group": "relax",
+   "url": "https://netradio.ziniur.lt/easyfm.mp3",
+   "bitrate": 256,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 256 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioburimi-124",
+   "nameZh": "Radio burimi",
+   "nameEn": "Radio burimi",
+   "pinyin": "radio burimi",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://stream-156.zeno.fm/vzp9uf0u3ehvv?zs=Jubk5XJHTEC2zFWm3mOTfA",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-brheimat-125",
+   "nameZh": "BR Heimat",
+   "nameEn": "BR Heimat",
+   "pinyin": "br heimat",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://dispatcher.rndfnk.com/br/brheimat/live/mp3/mid",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-kexpthegreatestradiostat-126",
+   "nameZh": "KEXP: The greatest radio station in the galaxy",
+   "nameEn": "KEXP: The greatest radio station in the galaxy",
+   "pinyin": "kexp: the greatest radio station in the galaxy",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://kexp.streamguys1.com/kexp160.aac",
+   "bitrate": 162,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 162 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-natureradiosleep-127",
+   "nameZh": "NATURE RADIO SLEEP",
+   "nameEn": "NATURE RADIO SLEEP",
+   "pinyin": "nature radio sleep",
+   "tags": [
+    "ambient",
+    "助眠",
+    "新世纪",
+    "氛围",
+    "白噪音",
+    "社区电台",
+    "自然声"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://az1.mediacp.eu/listen/natureradiosleep/radio.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-yurdfm-128",
+   "nameZh": "Yurd FM",
+   "nameEn": "Yurd FM",
+   "pinyin": "yurd fm",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://icecast.livetv.az/yurdfm",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-abcloungeradio-129",
+   "nameZh": "ABC Lounge Radio",
+   "nameEn": "ABC Lounge Radio",
+   "pinyin": "abc lounge radio",
+   "tags": [
+    "lounge",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "lounge",
+   "group": "relax",
+   "url": "https://cast1.asurahosting.com/proxy/julien/stream",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-blueswaveradio-130",
+   "nameZh": "BluesWave Radio",
+   "nameEn": "BluesWave Radio",
+   "pinyin": "blueswave radio",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://blueswave.radio:8100/hifiblues",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-kexp-131",
+   "nameZh": "KEXP",
+   "nameEn": "KEXP",
+   "pinyin": "kexp",
+   "tags": [
+    "ambient",
+    "助眠",
+    "民谣",
+    "氛围",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://kexp.streamguys1.com/kexp160.aac?listenerid=f4bcb5c771d830fbdd4195088a946ea6&awparams=companionAds%3Atrue",
+   "bitrate": 168,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 168 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-mellowbangla-132",
+   "nameZh": "Mellow Bangla",
+   "nameEn": "Mellow Bangla",
+   "pinyin": "mellow bangla",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://radio.mellowbangla.com/stream",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-smoothjazzdeluxe-133",
+   "nameZh": "SMOOTH JAZZ DELUXE",
+   "nameEn": "SMOOTH JAZZ DELUXE",
+   "pinyin": "smooth jazz deluxe",
+   "tags": [
+    "smooth jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "smooth jazz",
+   "group": "relax",
+   "url": "https://cast1.torontocast.com:4490/;?type=http&nocache=1745925758",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-tropicalsmoothjazz-134",
+   "nameZh": "Tropical Smooth Jazz",
+   "nameEn": "Tropical Smooth Jazz",
+   "pinyin": "tropical smooth jazz",
+   "tags": [
+    "smooth jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "smooth jazz",
+   "group": "relax",
+   "url": "https://servidor32-3.brlogic.com:8230/live",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-jointradiobeattrance-135",
+   "nameZh": "#joint radio Beat Trance",
+   "nameEn": "#joint radio Beat Trance",
+   "pinyin": "#joint radio beat trance",
+   "tags": [
+    "ambient",
+    "助眠",
+    "氛围",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://jointil.com/stream-beat",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radiorelaxjazzblues-136",
+   "nameZh": "Radio Relax - Jazz & Blues",
+   "nameEn": "Radio Relax - Jazz & Blues",
+   "pinyin": "radio relax - jazz & blues",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://radio2.dixi.md/listen/relax_jazz__blues/relaxjazzblues128.aac",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-bluesradiouk-137",
+   "nameZh": "Blues Radio UK",
+   "nameEn": "Blues Radio UK",
+   "pinyin": "blues radio uk",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://blues-radio-uk-3f77be5c.radiocult.fm/stream",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-popradio21-138",
+   "nameZh": "Pop Radio 21",
+   "nameEn": "Pop Radio 21",
+   "pinyin": "pop radio 21",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://listen.radioking.com/radio/318317/stream/365846",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioparadiseserenityfla-139",
+   "nameZh": "Radio Paradise Serenity - FLAC",
+   "nameEn": "Radio Paradise Serenity - FLAC",
+   "pinyin": "radio paradise serenity - flac",
+   "tags": [
+    "acoustic",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "acoustic",
+   "group": "relax",
+   "url": "https://audio-geo.radioparadise.com/chan/42/x/4254/4/b/4254-0.flac?ngsw-bypass=true",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · FLAC · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-4youfm-140",
+   "nameZh": "4YOU.fm",
+   "nameEn": "4YOU.fm",
+   "pinyin": "4you.fm",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://myradio24.org/2455",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-sbariyadhradio915fm-141",
+   "nameZh": "SBA Riyadh Radio 91.5 FM",
+   "nameEn": "SBA Riyadh Radio 91.5 FM",
+   "pinyin": "sba riyadh radio 91.5 fm",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://stream-154.zeno.fm/pdeizhgrtrstv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJwZGVpemhncnRyc3R2IiwiaG9zdCI6InN0cmVhbS0xNTQuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Im9vbng2V1J3UXJ5Q0k5TVV0N01heEEiLCJpYXQiOjE3MjgyMjQ1MTYsImV4cCI6MTcyODIyNDU3Nn0.gpUIWkDBFNNFjqCg2R-xQN4LXT4z8_Ivs7d2UkeFE_8",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-loungefm100austria-142",
+   "nameZh": "Lounge.FM - 100% Austria",
+   "nameEn": "Lounge.FM - 100% Austria",
+   "pinyin": "lounge.fm - 100% austria",
+   "tags": [
+    "downtempo",
+    "休闲",
+    "助眠",
+    "慢拍",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "downtempo",
+   "group": "relax",
+   "url": "https://s35.derstream.net/100austria.mp3",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-relaxingjazz-143",
+   "nameZh": "RelaxingJazz",
+   "nameEn": "RelaxingJazz",
+   "pinyin": "relaxingjazz",
+   "tags": [
+    "chillout",
+    "休闲",
+    "助眠",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "chillout",
+   "group": "relax",
+   "url": "https://443-1.autopo.st/171/stream/3/",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-tranzistor-144",
+   "nameZh": "Tranzistor",
+   "nameEn": "Tranzistor",
+   "pinyin": "tranzistor",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://ec2s.crolive.com.hr/tranzistor",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-ellaradiochristmasjazz-145",
+   "nameZh": "Ella Radio - Christmas Jazz",
+   "nameEn": "Ella Radio - Christmas Jazz",
+   "pinyin": "ella radio - christmas jazz",
+   "tags": [
+    "smooth jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "smooth jazz",
+   "group": "relax",
+   "url": "https://stream.ella-radio.de/ella-christmas-jazz/mp3-192?ref=radio-browser",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-somafmspacestationsoma12-146",
+   "nameZh": "SomaFM Space Station Soma (128k AAC)",
+   "nameEn": "SomaFM Space Station Soma (128k AAC)",
+   "pinyin": "somafm space station soma (128k aac)",
+   "tags": [
+    "ambient",
+    "助眠",
+    "氛围",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://ice4.somafm.com/spacestation-128-aac",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-ellaradiobluesrock-147",
+   "nameZh": "Ella Radio - Blues Rock",
+   "nameEn": "Ella Radio - Blues Rock",
+   "pinyin": "ella radio - blues rock",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://stream.ella-radio.de/ella-blues-rock/mp3-192/?ref=radio-browser",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radyoiran-148",
+   "nameZh": "Radyo Şiran",
+   "nameEn": "Radyo Şiran",
+   "pinyin": "radyo şiran",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://live.radyositesihazir.com/8078/stream",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-timesradio-149",
+   "nameZh": "Times Radio",
+   "nameEn": "Times Radio",
+   "pinyin": "times radio",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://timesradio.wireless.radio/stream",
+   "bitrate": 127,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 127 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-jointradiobluesrock-150",
+   "nameZh": "#joint radio Blues Rock",
+   "nameEn": "#joint radio Blues Rock",
+   "pinyin": "#joint radio blues rock",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://jointil.com/stream-blues",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-1stgreekjazzflacradioaac-151",
+   "nameZh": "1st Greek Jazz FLAC Radio AAC+",
+   "nameEn": "1st Greek Jazz FLAC Radio AAC+",
+   "pinyin": "1st greek jazz flac radio aac+",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://stream.newageradio.gr/listen/jazz/radio.aac",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-bytefm192k-152",
+   "nameZh": "ByteFM (192k)",
+   "nameEn": "ByteFM (192k)",
+   "pinyin": "bytefm (192k)",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://bytefm.cast.addradio.de/bytefm/main/high/stream",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-kslo1053thehomeofzydeco-153",
+   "nameZh": "KSLO 105.3 The Home Of Zydeco",
+   "nameEn": "KSLO 105.3 The Home Of Zydeco",
+   "pinyin": "kslo 105.3 the home of zydeco",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://ice6.securenetsystems.net/KSLO",
+   "bitrate": 32,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 32 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioparadiseworldetcmix-154",
+   "nameZh": "Radio Paradise World/Etc Mix 320k AAC",
+   "nameEn": "Radio Paradise World/Etc Mix 320k AAC",
+   "pinyin": "radio paradise world/etc mix 320k aac",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://stream.radioparadise.com/world-etc-320",
+   "bitrate": 320,
+   "source": "Radio Browser",
+   "description": "Community station · AAC · 320 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-smoothjazzflorida-155",
+   "nameZh": "Smooth Jazz Florida",
+   "nameEn": "Smooth Jazz Florida",
+   "pinyin": "smooth jazz florida",
+   "tags": [
+    "smooth jazz",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "smooth jazz",
+   "group": "relax",
+   "url": "https://streaming.live365.com/a57422",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-966skyabcradio-156",
+   "nameZh": "96.6 SKY ABC RADIO",
+   "nameEn": "96.6 SKY ABC RADIO",
+   "pinyin": "96.6 sky abc radio",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://cast.skyradio105.com/proxy/skyradio105/stream",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-chilloutibizafm-157",
+   "nameZh": "Chillout Ibiza FM",
+   "nameEn": "Chillout Ibiza FM",
+   "pinyin": "chillout ibiza fm",
+   "tags": [
+    "lounge",
+    "休闲",
+    "爵士",
+    "社区电台"
+   ],
+   "genre": "lounge",
+   "group": "relax",
+   "url": "https://edge3.peta.live365.net/b05055_128mp3",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-christmasloungestupidpot-158",
+   "nameZh": "Christmas Lounge | Stupid Potato",
+   "nameEn": "Christmas Lounge | Stupid Potato",
+   "pinyin": "christmas lounge | stupid potato",
+   "tags": [
+    "sleep",
+    "休闲",
+    "助眠",
+    "爵士",
+    "白噪音",
+    "社区电台"
+   ],
+   "genre": "sleep",
+   "group": "relax",
+   "url": "https://stupidpotato.com/christmas-lounge/live",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-ellaradioblues-159",
+   "nameZh": "Ella Radio - Blues",
+   "nameEn": "Ella Radio - Blues",
+   "pinyin": "ella radio - blues",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://stream.ella-radio.de/ella-blues/mp3-192/?ref=radio-browser",
+   "bitrate": 192,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 192 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-radioplai-160",
+   "nameZh": "Radio Plai",
+   "nameEn": "Radio Plai",
+   "pinyin": "radio plai",
+   "tags": [
+    "folk",
+    "民谣",
+    "社区电台",
+    "轻音乐"
+   ],
+   "genre": "folk",
+   "group": "regular",
+   "url": "https://stream.radioplai.md/live",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-ambientsleepingpill-161",
+   "nameZh": "Ambient Sleeping Pill",
+   "nameEn": "Ambient Sleeping Pill",
+   "pinyin": "ambient sleeping pill",
+   "tags": [
+    "ambient",
+    "休闲",
+    "助眠",
+    "氛围",
+    "白噪音",
+    "社区电台"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://radio.stereoscenic.com/asp-h",
+   "bitrate": 256,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 256 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-chakdeindia-162",
+   "nameZh": "Chak de India",
+   "nameEn": "Chak de India",
+   "pinyin": "chak de india",
+   "tags": [
+    "world",
+    "世界音乐",
+    "休闲",
+    "社区电台"
+   ],
+   "genre": "world",
+   "group": "regular",
+   "url": "https://listen.nobexradio.com/station_chakdeindia?ref=radiobrowser",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-exclusivelyledzeppelinon-163",
+   "nameZh": "Exclusively Led Zeppelin - Only Hits",
+   "nameEn": "Exclusively Led Zeppelin - Only Hits",
+   "pinyin": "exclusively led zeppelin - only hits",
+   "tags": [
+    "blues",
+    "休闲",
+    "社区电台",
+    "蓝调"
+   ],
+   "genre": "blues",
+   "group": "regular",
+   "url": "https://streaming.exclusive.radio/er-app/ledzeppelinhits/icecast.audio",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
+  },
+  {
+   "id": "rb-natureradiorain-164",
+   "nameZh": "Nature Radio Rain",
+   "nameEn": "Nature Radio Rain",
+   "pinyin": "nature radio rain",
+   "tags": [
+    "ambient",
+    "助眠",
+    "氛围",
+    "社区电台",
+    "自然声"
+   ],
+   "genre": "ambient",
+   "group": "relax",
+   "url": "https://maggie.torontocast.com:2020/stream/natureradiorain",
+   "bitrate": 128,
+   "source": "Radio Browser",
+   "description": "Community station · MP3 · 128 kbps",
+   "altUrls": []
   }
  ]
 }

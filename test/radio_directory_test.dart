@@ -15,10 +15,16 @@ void main() {
     final directory = RadioDirectory();
     await tester.runAsync(() => directory.load());
 
-    expect(directory.entries.length, greaterThanOrEqualTo(60));
+    expect(directory.entries.length, greaterThanOrEqualTo(150));
+    expect(directory.entries.length, lessThanOrEqualTo(180));
     expect(
       directory.entries.every((e) => e.url.startsWith('https://')),
       isTrue,
+    );
+    expect(
+      directory.entries.where((e) => e.altUrls.isNotEmpty).length,
+      greaterThan(50),
+      reason: 'SomaFM entries should carry real mirror/low-bitrate backups',
     );
     expect(
       {for (final e in directory.entries) e.id}.length,
@@ -40,6 +46,7 @@ void main() {
     final station = directory.entries.first.toStation(StationGroup.relax);
     expect(station.custom, isTrue);
     expect(station.id, directory.entries.first.id);
+    expect(station.candidates.length, greaterThan(1));
   });
 
   testWidgets('search controller handles keyword, tag and duplicates',

@@ -22,11 +22,13 @@ class FakeRadioBackend implements RadioBackend {
   bool disposed = false;
   ValueChanged<String>? onError;
   Completer<void>? pending;
+  final Set<String> failing = <String>{};
 
   @override
   Future<void> start(String url, ValueChanged<String> onError) async {
     started.add(url);
     this.onError = onError;
+    if (failing.contains(url)) throw Exception('stream error');
     final completer = pending;
     if (completer != null) {
       await completer.future;

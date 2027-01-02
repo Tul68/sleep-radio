@@ -5,6 +5,17 @@ import 'package:sleep_radio/src/strings.dart';
 
 import 'helpers.dart';
 
+Station _stationWithLines() => Station(
+      id: 'test-lines',
+      nameZh: '测试电台',
+      nameEn: 'Test Station',
+      subtitleZh: '',
+      subtitleEn: '',
+      url: 'https://example.com/one.mp3',
+      group: StationGroup.relax,
+      urls: ['https://example.com/two.mp3'],
+    );
+
 void main() {
   test('library loads, persists and removes custom stations', () async {
     final storage = MemoryStorage();
@@ -63,6 +74,64 @@ void main() {
     backend.onError?.call('network unreachable');
     expect(controller.status, PlaybackStatus.error);
     expect(controller.error, 'network unreachable');
+  });
+
+  test('falls through to a backup line when the first fails', () async {
+    final backend = FakeRadioBackend()
+      ..failing.add('https://example.com/one.mp3');
+    final library = RadioLibrary(MemoryStorage());
+    await library.load();
+    final controller = RadioController(
+      backend: backend,
+      library: library,
+      retryDelay: (_) => Duration.zero,
+    );
+    addTearDown(controller.dispose);
+
+    await controller.tune(_stationWithLines());
+    expect(controller.status, PlaybackStatus.playing);
+    expect(controller.lineCount, 2);
+    expect(backend.started, [
+      'https://example.com/one.mp3',
+      'https://example.com/two.mp3',
+    ]);
+  });
+
+  test('reports an error when every line is unreachable', () async {
+    final backend = FakeRadioBackend()
+      ..failing.addAll([
+        'https://example.com/one.mp3',
+        'https://example.com/two.mp3',
+      ]);
+    final controller = RadioController(
+      backend: backend,
+      library: RadioLibrary(MemoryStorage()),
+      retryDelay: (_) => Duration.zero,
+    );
+    addTearDown(controller.dispose);
+
+    await controller.tune(_stationWithLines());
+    expect(controller.status, PlaybackStatus.error);
+    expect(controller.error, isNotNull);
+    expect(backend.started.length, 2);
+  });
+
+  test('recovers a dropped stream without leaving playing state', () async {
+    final backend = FakeRadioBackend();
+    final controller = RadioController(
+      backend: backend,
+      library: RadioLibrary(MemoryStorage()),
+      retryDelay: (_) => Duration.zero,
+    );
+    addTearDown(controller.dispose);
+
+    await controller.tune(_stationWithLines());
+    expect(controller.status, PlaybackStatus.playing);
+    backend.onError?.call('connection lost');
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(controller.status, PlaybackStatus.playing);
+    expect(controller.reconnecting, isFalse);
+    expect(backend.started.length, greaterThan(1));
   });
 
   test('volume clamp and mute affect backend volume', () async {

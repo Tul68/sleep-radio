@@ -17,12 +17,14 @@ class RadioSettings {
     this.fadeSeconds = 8,
     this.resumeLast = false,
     this.language,
+    this.theme = 'night',
   });
 
   final double volume;
   final int fadeSeconds;
   final bool resumeLast;
   final String? language;
+  final String theme;
 
   static const Object _noValue = Object();
 
@@ -31,6 +33,7 @@ class RadioSettings {
     int? fadeSeconds,
     bool? resumeLast,
     Object? language = _noValue,
+    String? theme,
   }) =>
       RadioSettings(
         volume: (volume ?? this.volume).clamp(0.0, 1.0).toDouble(),
@@ -39,12 +42,14 @@ class RadioSettings {
         language: identical(language, _noValue)
             ? this.language
             : language as String?,
+        theme: theme ?? this.theme,
       );
 
   Map<String, Object?> toJson() => {
         'volume': volume,
         'fadeSeconds': fadeSeconds,
         'resumeLast': resumeLast,
+        'theme': theme,
         if (language != null) 'language': language,
       };
 
@@ -53,6 +58,7 @@ class RadioSettings {
         fadeSeconds: (json['fadeSeconds'] as num? ?? 8).toInt().clamp(1, 30).toInt(),
         resumeLast: json['resumeLast'] as bool? ?? false,
         language: json['language'] as String?,
+        theme: json['theme'] as String? ?? 'night',
       );
 }
 
@@ -67,13 +73,16 @@ class RadioLibrary extends ChangeNotifier {
   RadioSettings settings = const RadioSettings();
   final Set<String> favorites = <String>{};
   List<String> recent = <String>[];
+  List<String?> presets = List<String?>.filled(6, null);
 
   static const _customKey = 'stations';
   static const _lastKey = 'last_station';
   static const _settingsKey = 'settings';
   static const _favoritesKey = 'favorites';
   static const _recentKey = 'recent';
+  static const _presetsKey = 'presets';
   static const _recentLimit = 12;
+  static const presetCount = 6;
 
   Future<void> load() async {
     final rawCustom = await storage.read(_customKey);
@@ -107,6 +116,14 @@ class RadioLibrary extends ChangeNotifier {
     if (recIds is List) {
       recent = recIds.whereType<String>().take(_recentLimit).toList();
     }
+    final pre = await _readJson(_presetsKey, (raw) => raw);
+    final preIds = pre?['ids'];
+    if (preIds is List) {
+      for (var i = 0; i < presetCount && i < preIds.length; i++) {
+        final value = preIds[i];
+        presets[i] = value is String && value.isNotEmpty ? value : null;
+      }
+    }
     notifyListeners();
   }
 
@@ -134,10 +151,79 @@ class RadioLibrary extends ChangeNotifier {
     custom = custom.where((s) => s.id != id).toList();
     favorites.remove(id);
     recent.remove(id);
+    for (var i = 0; i < presetCount; i++) {
+      if (presets[i] == id) presets[i] = null;
+    }
     if (lastStationId == id) lastStationId = null;
     await _save();
     await _writeJson(_favoritesKey, {'ids': favorites.toList()});
     await _writeJson(_recentKey, {'ids': recent});
+    await _writeJson(_presetsKey, {'ids': presets});
+  }
+
+  Future<void> setPreset(int index, String? id) async {
+    if (index < 0 || index >= presetCount) return;
+    presets[index] = id;
+    await _writeJson(_presetsKey, {'ids': presets});
+    notifyListeners();
+  }
+
+  /// Adds stations from a backup or playlist, deduplicating by URL and id.
+  Future<int> importCustom(List<Station> incoming) async {
+    final knownIds = <String>{for (final s in custom) s.id};
+    final knownUrls = <String>{for (final s in custom) s.url};
+    var added = 0;
+    for (final station in incoming) {
+      if (station.url.isEmpty ||
+          StationCatalog.validateUrl(station.url) == null ||
+          knownIds.contains(station.id) ||
+          knownUrls.contains(station.url)) {
+        continue;
+      }
+      custom = [...custom, station];
+      knownIds.add(station.id);
+      knownUrls.add(station.url);
+      added++;
+    }
+    if (added > 0) await _save();
+    return added;
+  }
+
+  /// Applies one decoded backup/restore payload without destroying settings
+  /// that the payload does not contain.
+  Future<void> importSnapshot({
+    List<Station>? customStations,
+    Iterable<String>? favoriteIds,
+    List<String>? recentIds,
+    RadioSettings? settingsValue,
+    List<String?>? presetIds,
+    String? lastId,
+  }) async {
+    if (customStations != null) await importCustom(customStations);
+    if (favoriteIds != null) {
+      favorites.addAll(favoriteIds.where((id) => stationById(id) != null));
+      await _writeJson(_favoritesKey, {'ids': favorites.toList()});
+    }
+    if (recentIds != null) {
+      recent = recentIds
+          .where((id) => stationById(id) != null)
+          .take(_recentLimit)
+          .toList();
+      await _writeJson(_recentKey, {'ids': recent});
+    }
+    if (presetIds != null) {
+      for (var i = 0; i < presetCount && i < presetIds.length; i++) {
+        final id = presetIds[i];
+        presets[i] = id != null && stationById(id) != null ? id : null;
+      }
+      await _writeJson(_presetsKey, {'ids': presets});
+    }
+    if (settingsValue != null) await updateSettings(settingsValue);
+    if (lastId != null && stationById(lastId) != null) {
+      lastStationId = lastId;
+      await storage.write(_lastKey, lastId);
+    }
+    notifyListeners();
   }
 
   Future<void> remember(String id) async {
@@ -201,10 +287,14 @@ class RadioController extends ChangeNotifier {
   RadioController({
     required this.backend,
     required this.library,
+    this.retryDelay = defaultRetryDelay,
   });
+
+  static Duration defaultRetryDelay(int round) => Duration(seconds: round);
 
   final RadioBackend backend;
   final RadioLibrary library;
+  final Duration Function(int round) retryDelay;
 
   Station? current;
   PlaybackStatus status = PlaybackStatus.idle;
@@ -212,8 +302,16 @@ class RadioController extends ChangeNotifier {
   double volume = 1.0;
   bool muted = false;
 
+  /// Which candidate line is being tried and how many recovery rounds ran.
+  /// The now-playing bar uses these to explain what the app is doing.
+  int lineIndex = 0;
+  int lineCount = 1;
+  int attempt = 0;
+  bool reconnecting = false;
+
   int _generation = 0;
   bool _fading = false;
+  bool _recovering = false;
 
   bool get isActive =>
       status == PlaybackStatus.connecting || status == PlaybackStatus.playing;
@@ -233,38 +331,89 @@ class RadioController extends ChangeNotifier {
     current = station;
     status = PlaybackStatus.connecting;
     error = null;
+    attempt = 0;
+    reconnecting = false;
+    lineIndex = 0;
+    lineCount = station.candidates.length;
     await backend.setVolume(effectiveVolume);
     notifyListeners();
 
+    final ok = await _tryLines(station, generation, 0);
+    if (generation != _generation) return;
+    if (ok) {
+      if (remember) await library.remember(station.id);
+    } else {
+      status = PlaybackStatus.error;
+      reconnecting = false;
+      notifyListeners();
+    }
+  }
+
+  /// Tries ordered stream candidates until one confirms playback. Errors
+  /// after that confirmation go to [_recover] instead of ending playback.
+  Future<bool> _tryLines(Station station, int generation, int startLine) async {
+    final urls = station.candidates;
+    lineCount = urls.length;
+    String? lastError;
+    for (var i = startLine; i < urls.length; i++) {
+      if (generation != _generation) return false;
+      lineIndex = i;
+      notifyListeners();
+      try {
+        await backend.start(urls[i], (reason) {
+          if (generation == _generation) {
+            unawaited(_recover(station, generation, reason));
+          }
+        }).timeout(const Duration(seconds: 22));
+        if (generation != _generation) return false;
+        status = PlaybackStatus.playing;
+        error = null;
+        attempt = 0;
+        reconnecting = false;
+        notifyListeners();
+        return true;
+      } on TimeoutException {
+        lastError = 'timeout';
+      } on MissingPluginException {
+        lastError = 'unsupported';
+      } on PlatformException catch (e) {
+        lastError = e.message ?? e.code;
+      } catch (e) {
+        lastError = e.toString();
+      }
+    }
+    if (generation != _generation) return false;
+    error = lastError ?? 'offline';
+    return false;
+  }
+
+  /// A live stream dropped mid-play: keep the media session "playing" so the
+  /// FN menu's background permission survives, retry the same lines with a
+  /// short backoff, and only show an error when recovery is exhausted.
+  Future<void> _recover(Station station, int generation, String reason) async {
+    if (_recovering || _fading || generation != _generation) return;
+    _recovering = true;
     try {
-      await backend.start(station.url, (reason) {
-        if (generation != _generation) return;
-        status = PlaybackStatus.error;
+      for (var round = 1; round <= 2; round++) {
+        if (generation != _generation || _fading) return;
+        attempt = round;
+        reconnecting = true;
+        status = PlaybackStatus.connecting;
         error = reason;
         notifyListeners();
-      }).timeout(const Duration(seconds: 22));
-      if (generation != _generation) return;
-      status = PlaybackStatus.playing;
-      error = null;
-      if (remember) await library.remember(station.id);
-    } on TimeoutException {
-      if (generation != _generation) return;
-      status = PlaybackStatus.error;
-      error = 'timeout';
-    } on MissingPluginException {
+        await Future<void>.delayed(retryDelay(round));
+        if (await _tryLines(station, generation, 0) ||
+            generation != _generation) {
+          return;
+        }
+      }
       if (generation != _generation) return;
       status = PlaybackStatus.error;
-      error = 'unsupported';
-    } on PlatformException catch (e) {
-      if (generation != _generation) return;
-      status = PlaybackStatus.error;
-      error = e.message ?? e.code;
-    } catch (e) {
-      if (generation != _generation) return;
-      status = PlaybackStatus.error;
-      error = e.toString();
+      reconnecting = false;
+      notifyListeners();
+    } finally {
+      _recovering = false;
     }
-    notifyListeners();
   }
 
   Future<void> retry() async {
@@ -278,6 +427,9 @@ class RadioController extends ChangeNotifier {
     await backend.stop();
     status = PlaybackStatus.idle;
     error = null;
+    attempt = 0;
+    reconnecting = false;
+    lineIndex = 0;
     if (clearCurrent) current = null;
     notifyListeners();
   }

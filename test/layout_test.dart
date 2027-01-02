@@ -27,6 +27,9 @@ void main() {
   for (final size in sizes) {
     testWidgets('adapts to ${size.width.toInt()}x${size.height.toInt()}',
         (tester) async {
+      final palette = palettes[sizes.indexOf(size) % palettes.length];
+      setActivePalette(palette);
+      addTearDown(() => setActivePalette(nightPalette));
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -76,6 +79,54 @@ void main() {
       expect(box.size.height, lessThan(50),
           reason: 'app title must not wrap into a vertical column');
       expect(find.byType(GridView), findsOneWidget);
+      expect(activePalette.id, palette.id);
+    });
+  }
+
+  for (final overlay in [OverlayMode.menu, OverlayMode.presets]) {
+    testWidgets('renders $overlay without overflow at 640x480', (tester) async {
+      tester.view.physicalSize = const Size(640, 480);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final library = RadioLibrary(MemoryStorage());
+      await library.load();
+      final player = RadioController(
+        backend: FakeRadioBackend(),
+        library: library,
+      );
+      final directory = RadioDirectory();
+      await tester.runAsync(() => directory.load());
+      final search = StationSearchController(
+        directory: directory,
+        library: library,
+        l10n: const L10n(true),
+      );
+      addTearDown(player.dispose);
+      addTearDown(search.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: nightTheme(),
+          home: SleepRadioShell(
+            player: player,
+            library: library,
+            timer: SleepTimer(),
+            l10n: const L10n(true),
+            directory: directory,
+            search: search,
+            clock: () => DateTime.utc(2026, 1, 1, 23, 15),
+            initialOverlay: overlay,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.takeException(), isNull);
+      expect(find.byType(SleepRadioShell), findsOneWidget);
     });
   }
 }

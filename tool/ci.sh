@@ -50,6 +50,25 @@ else
 fi
 "$flutter" analyze --no-pub
 
+# The bundled directory is offline by design: every shipped stream must have
+# passed a real HTTP probe recorded in directory_health.json.
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+directory = json.loads(Path('assets/radio_directory.json').read_text())
+health = json.loads(Path('assets/directory_health.json').read_text())
+entries = directory['entries']
+if not 120 <= len(entries) <= 180:
+    raise SystemExit(f'directory has {len(entries)} entries; expected 120-180')
+if len({e['id'] for e in entries}) != len(entries):
+    raise SystemExit('duplicate station ids in directory')
+missing = [e['id'] for e in entries if not health['entries'].get(e['url'], {}).get('ok')]
+if missing:
+    raise SystemExit(f'unprobed or unreachable streams: {missing[:5]}')
+print(f"directory health: {health['ok']}/{health['probed']} streams, {len(entries)} entries")
+PY
+
 if [[ "$mode" == capture ]]; then
   mkdir -p build/screenshots
   "$flutter" test --no-pub test/screenshot_test.dart --update-goldens
@@ -60,7 +79,7 @@ fi
 
 "$flutter" test --no-pub \
   test/stations_test.dart test/sleep_timer_test.dart test/radio_controller_test.dart \
-  test/radio_directory_test.dart test/layout_test.dart
+  test/radio_directory_test.dart test/backup_test.dart test/layout_test.dart
 
 if [[ "$mode" == test ]]; then
   exit

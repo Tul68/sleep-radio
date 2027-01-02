@@ -70,8 +70,11 @@ void main() {
     OverlayMode overlay = OverlayMode.none,
     Duration? countdown,
     String query = '',
+    NightPalette? palette,
   }) async {
     await loadRealFonts(tester);
+    setActivePalette(palette ?? nightPalette);
+    addTearDown(() => setActivePalette(nightPalette));
     tester.view.physicalSize = const Size(1024, 768);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {
@@ -180,6 +183,28 @@ void main() {
       group: StationGroup.relax,
       golden: 'settings.png',
       overlay: OverlayMode.settings,
+    );
+  });
+
+  testWidgets('main menu', (tester) async {
+    await render(
+      tester,
+      station: StationCatalog.builtins.first,
+      group: StationGroup.relax,
+      golden: 'menu.png',
+      overlay: OverlayMode.menu,
+    );
+  });
+
+  testWidgets('warm amber theme', (tester) async {
+    await render(
+      tester,
+      station: StationCatalog.builtins.first,
+      group: StationGroup.relax,
+      golden: 'theme-amber.png',
+      palette: amberPalette,
+      timerOption: SleepTimerOption.minutes30,
+      countdown: const Duration(minutes: 24, seconds: 18),
     );
   });
 }

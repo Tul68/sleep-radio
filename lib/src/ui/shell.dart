@@ -3,19 +3,32 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:gizlet_device_input/gizlet_device_input.dart';
 
+import '../backup.dart';
 import '../radio_controller.dart';
 import '../radio_directory.dart';
 import '../search_controller.dart';
+import '../shared_dir.dart';
 import '../sleep_timer.dart';
 import '../stations.dart';
 import '../strings.dart';
+import 'menu_sheet.dart';
+import 'presets_sheet.dart';
 import 'search_sheet.dart';
 import 'settings_sheet.dart';
 import 'station_editor.dart';
 import 'theme.dart';
 import 'timer_sheet.dart';
 
-enum OverlayMode { none, timer, editor, deleteConfirm, search, settings }
+enum OverlayMode {
+  none,
+  timer,
+  editor,
+  deleteConfirm,
+  search,
+  settings,
+  menu,
+  presets,
+}
 
 /// Which station list is shown. L/R cycles through these.
 enum ViewMode { relax, regular, favorites, recent }
@@ -38,6 +51,7 @@ class SleepRadioShell extends StatefulWidget {
     this.initialOverlay = OverlayMode.none,
     this.initialCountdown,
     this.onExit,
+    this.backup,
   });
 
   final RadioController player;
@@ -53,6 +67,7 @@ class SleepRadioShell extends StatefulWidget {
   final OverlayMode initialOverlay;
   final Duration? initialCountdown;
   final VoidCallback? onExit;
+  final BackupService? backup;
 
   @override
   State<SleepRadioShell> createState() => _SleepRadioShellState();
@@ -63,10 +78,13 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
   late OverlayMode overlay;
   Station? deleting;
   String? focusedStationId;
+  int? focusedPreset;
   String? toast;
   Timer? ticker;
   Timer? toastTimer;
   Duration? frozenCountdown;
+
+  late final BackupService backup;
 
   RadioController get player => widget.player;
   RadioLibrary get library => widget.library;
@@ -81,6 +99,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
         : ViewMode.relax;
     overlay = widget.initialOverlay;
     frozenCountdown = widget.initialCountdown;
+    backup = widget.backup ?? BackupService(library, createSharedFiles());
     player.addListener(_onPlayerChanged);
     ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
@@ -188,6 +207,77 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
   void _openSettings() {
     setState(() => overlay = OverlayMode.settings);
   }
+
+  void _openMenu() {
+    setState(() => overlay = OverlayMode.menu);
+  }
+
+  void _openPresets() {
+    focusedPreset = 0;
+    setState(() => overlay = OverlayMode.presets);
+  }
+
+  void _cycleTheme() {
+    final current = library.settings.theme;
+    final index = palettes.indexWhere((p) => p.id == current);
+    final next = palettes[(index + 1) % palettes.length];
+    unawaited(library.updateSettings(library.settings.copyWith(theme: next.id)));
+    _showToast(l10n.themeName(next.id));
+  }
+
+  Future<void> _exportBackup() async {
+    await backup.exportBackup();
+    _showToast(l10n.backupExported);
+  }
+
+  Future<void> _importBackup() async {
+    final count = await backup.importBackup();
+    _showToast(count < 0 ? l10n.backupFailed : l10n.backupImported(count));
+  }
+
+  Future<void> _importM3u() async {
+    final count = await backup.importPlaylists();
+    _showToast(count < 0
+        ? l10n.m3uEmpty
+        : l10n.m3uImported(count));
+  }
+
+  Future<void> _playPreset(int index) async {
+    final id = index < library.presets.length ? library.presets[index] : null;
+    final station = id == null ? null : library.stationById(id);
+    if (station == null) {
+      _showToast(l10n.presetsEmpty);
+      return;
+    }
+    setState(() => overlay = OverlayMode.none);
+    await _play(station);
+  }
+
+  Future<void> _storePreset() async {
+    final index = focusedPreset;
+    final station = player.current;
+    if (index == null || station == null) return;
+    await library.setPreset(index, station.id);
+    _showToast(l10n.presetsSaved);
+  }
+
+  Future<void> _clearPreset() async {
+    final index = focusedPreset;
+    if (index == null) return;
+    await library.setPreset(index, null);
+    _showToast(l10n.presetsCleared);
+  }
+
+  List<MenuAction> get _menuActions => [
+        MenuAction(l10n.menuSearch, _openSearch),
+        MenuAction(l10n.menuEditor, _openEditor),
+        MenuAction(l10n.menuPresets, _openPresets),
+        MenuAction(l10n.menuSettings, _openSettings),
+        MenuAction(l10n.menuTheme, _cycleTheme),
+        MenuAction(l10n.menuExport, () => unawaited(_exportBackup())),
+        MenuAction(l10n.menuImport, () => unawaited(_importBackup())),
+        MenuAction(l10n.menuM3u, () => unawaited(_importM3u())),
+      ];
 
   Future<void> _saveStation(Station station) async {
     await library.add(station);
@@ -306,6 +396,28 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
       _settingsButton(button);
       return true;
     }
+    if (overlay == OverlayMode.menu) {
+      if (button == GizletButton.b) {
+        _closeOverlay();
+        return true;
+      }
+      return null;
+    }
+    if (overlay == OverlayMode.presets) {
+      if (button == GizletButton.b) {
+        _closeOverlay();
+        return true;
+      }
+      if (button == GizletButton.y) {
+        unawaited(_storePreset());
+        return true;
+      }
+      if (button == GizletButton.x) {
+        unawaited(_clearPreset());
+        return true;
+      }
+      return null;
+    }
 
     switch (button) {
       case GizletButton.l1:
@@ -334,7 +446,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
         }
         return true;
       case GizletButton.start:
-        _openSearch();
+        _openMenu();
         return true;
       case GizletButton.select:
         unawaited(player.toggleMute());
@@ -497,6 +609,24 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
                   scale: scale,
                   languageLabel: widget.languageLabel,
                   onClose: _closeOverlay,
+                ),
+              if (overlay == OverlayMode.menu)
+                MenuSheet(
+                  l10n: l10n,
+                  scale: scale,
+                  actions: _menuActions,
+                ),
+              if (overlay == OverlayMode.presets)
+                PresetsSheet(
+                  l10n: l10n,
+                  scale: scale,
+                  library: library,
+                  onPlay: (index) => unawaited(_playPreset(index)),
+                  onFocus: (index) {
+                    if (mounted && focusedPreset != index) {
+                      setState(() => focusedPreset = index);
+                    }
+                  },
                 ),
             ],
           ),
@@ -671,7 +801,7 @@ class _Header extends StatelessWidget {
         12 * scale,
         7 * scale,
       ),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: nightColors.bgDeep,
         border: Border(bottom: BorderSide(color: nightColors.border)),
       ),
@@ -1046,7 +1176,11 @@ class _NowPlayingBar extends StatelessWidget {
     final scale = metrics.scale;
     final station = player.current;
     final statusText = switch (player.status) {
-      PlaybackStatus.connecting => l10n.connecting,
+      PlaybackStatus.connecting => player.reconnecting
+          ? l10n.reconnectingText(player.attempt)
+          : (player.lineCount > 1
+              ? l10n.connectingLine(player.lineIndex + 1, player.lineCount)
+              : l10n.connecting),
       PlaybackStatus.playing => l10n.nowPlaying,
       PlaybackStatus.error =>
         '${l10n.errorPrefix}: ${player.error ?? l10n.offlineHint}',
@@ -1066,7 +1200,7 @@ class _NowPlayingBar extends StatelessWidget {
         12 * scale,
         6 * scale,
       ),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: nightColors.bgDeep,
         border: Border(top: BorderSide(color: nightColors.border)),
       ),
@@ -1087,7 +1221,7 @@ class _NowPlayingBar extends StatelessWidget {
                   value: player.effectiveVolume,
                   minHeight: 4 * scale,
                   backgroundColor: nightColors.surface,
-                  valueColor: const AlwaysStoppedAnimation(nightColors.accent),
+                  valueColor: AlwaysStoppedAnimation(nightColors.accent),
                 ),
               ),
               SizedBox(width: 8 * scale),

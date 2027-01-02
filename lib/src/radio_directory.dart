@@ -19,6 +19,7 @@ class DirectoryEntry {
     required this.bitrate,
     required this.source,
     required this.description,
+    this.altUrls = const <String>[],
   });
 
   factory DirectoryEntry.fromJson(Map<String, Object?> json) => DirectoryEntry(
@@ -37,6 +38,10 @@ class DirectoryEntry {
         bitrate: json['bitrate'] as int? ?? 128,
         source: json['source'] as String? ?? '',
         description: json['description'] as String? ?? '',
+        altUrls: (json['altUrls'] as List? ?? const [])
+            .whereType<String>()
+            .where((u) => StationCatalog.validateUrl(u) != null)
+            .toList(),
       );
 
   final String id;
@@ -50,6 +55,7 @@ class DirectoryEntry {
   final int bitrate;
   final String source;
   final String description;
+  final List<String> altUrls;
 
   String name(L10n l10n) => l10n.zh ? nameZh : nameEn;
 
@@ -68,6 +74,7 @@ class DirectoryEntry {
         url: url,
         group: group,
         custom: true,
+        urls: altUrls,
       );
 
   String get haystack => [
@@ -101,6 +108,14 @@ class RadioDirectory {
     '低码率',
     '雷鬼',
     '节日',
+    '白噪音',
+    '自然声',
+    '古典',
+    '轻音乐',
+    '慢拍',
+    '钢琴',
+    '蓝调',
+    '社区电台',
   ];
 
   static const assetPath = 'assets/radio_directory.json';

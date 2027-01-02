@@ -110,6 +110,55 @@ class L10n {
   String get diagDirectory => zh ? '目录电台' : 'Directory stations';
   String get diagLast => zh ? '上次收听' : 'Last played';
   String get diagNone => zh ? '无' : 'none';
+  String get diagLines => zh ? '备用线路' : 'Backup lines';
+  String get diagAttempt => zh ? '重连次数' : 'Recovery attempts';
+
+  // Line failover and recovery
+  String connectingLine(int index, int total) => zh
+      ? '正在连接 · 线路 $index/$total'
+      : 'Connecting · line $index/$total';
+  String reconnectingText(int round) => zh
+      ? '信号波动 · 重连中（第 $round 次）'
+      : 'Signal unstable · reconnecting ($round)';
+
+  // Main menu opened by Start
+  String get menuTitle => zh ? '主菜单' : 'Main menu';
+  String get menuSearch => zh ? '搜索电台目录' : 'Search directory';
+  String get menuEditor => zh ? '添加自定义电台' : 'Add custom station';
+  String get menuPresets => zh ? '预设槽' : 'Preset slots';
+  String get menuSettings => zh ? '设置与诊断' : 'Settings & diagnostics';
+  String get menuTheme => zh ? '切换主题' : 'Change theme';
+  String get menuExport => zh ? '导出备份' : 'Export backup';
+  String get menuImport => zh ? '导入备份' : 'Import backup';
+  String get menuM3u => zh ? '导入 M3U 播放列表' : 'Import M3U playlists';
+  String get menuHint =>
+      zh ? '十字键 选择 · A 确认 · B 返回' : 'D-pad select · A confirm · B back';
+
+  // Themes
+  String get settingsTheme => zh ? '外观主题' : 'Appearance';
+  String themeName(String id) => switch (id) {
+        'oled' => zh ? '纯黑 OLED' : 'OLED black',
+        'amber' => zh ? '暖琥珀' : 'Warm amber',
+        _ => zh ? '夜色' : 'Night',
+      };
+
+  // Presets
+  String get presetsTitle => zh ? '预设槽' : 'Preset slots';
+  String get presetsEmpty => zh ? '空槽位' : 'Empty';
+  String get presetsHint => zh
+      ? 'A 播放 · Y 存入当前电台 · X 清空 · B 返回'
+      : 'A play · Y store current · X clear · B back';
+  String get presetsSaved => zh ? '已存入预设' : 'Preset saved';
+  String get presetsCleared => zh ? '已清空预设' : 'Preset cleared';
+
+  // Backup and playlists
+  String get backupExported => zh ? '备份已导出到共享目录' : 'Backup exported to shared dir';
+  String backupImported(int count) =>
+      zh ? '已导入 $count 个电台' : 'Imported $count stations';
+  String get backupFailed => zh ? '未找到备份或格式错误' : 'No valid backup found';
+  String m3uImported(int count) =>
+      zh ? '已从 M3U 导入 $count 个电台' : 'Imported $count stations from M3U';
+  String get m3uEmpty => zh ? '共享目录没有 M3U 列表' : 'No M3U playlists in shared dir';
 
   String timerChoice(int minutes) =>
       minutes == 0 ? timerOff : '$minutes $timerMinutes';
@@ -126,10 +175,10 @@ class L10n {
   }
 
   String get hintBar => zh
-      ? '十字键 选台 · A 播放 · X 定时 · Y 收藏 · L/R 分类 · Start 搜索 · Select 静音 · B 停止'
-      : 'D-pad select · A play · X timer · Y favorite · L/R tabs · Start search · Select mute · B stop';
+      ? '十字键 选台 · A 播放 · X 定时 · Y 收藏/删除 · L/R 分类 · Start 菜单 · Select 静音 · B 停止'
+      : 'D-pad select · A play · X timer · Y favorite/delete · L/R tabs · Start menu · Select mute · B stop';
   String get hintBarShort => zh
-      ? 'A 播放 · X 定时 · Start 搜索 · Select 静音 · B 停止'
-      : 'A play · X timer · Start search · Select mute · B stop';
+      ? 'A 播放 · X 定时 · Start 菜单 · Select 静音 · B 停止'
+      : 'A play · X timer · Start menu · Select mute · B stop';
   String get editorBackHint => zh ? 'B 返回 · A 确认' : 'B back · A confirm';
 }

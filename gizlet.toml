@@ -1,6 +1,6 @@
 id = "io.github.tul68.sleep-radio"
 name = "Sleep Radio"
-version = "0.2.1"
+version = "0.3.0"
 kind = "app"
 runtime = 1
 category = "app"
@@ -18,12 +18,14 @@ screenshots = [
   "store/screenshots/add-station.png",
   "store/screenshots/search.png",
   "store/screenshots/settings.png",
+  "store/screenshots/menu.png",
+  "store/screenshots/theme-amber.png",
 ]
 
-description = "A calm internet radio for Gizlet handhelds: an offline directory of 65 public streams with keyword and tag search, favorites and recent stations, custom stream URLs, and an adjustable fade-out sleep timer that keeps playing from the home screen."
+description = "A calm internet radio for Gizlet handhelds: 165 verified offline streams with keyword and tag search, automatic backup-line failover, favorites, recent stations and presets, three low-light themes, backup and M3U import, and an adjustable fade-out sleep timer that keeps playing from the home screen."
 
 [descriptions]
-zh-CN = "为 Gizlet 掌机做的助眠网络收音机：内置 65 个公开电台目录，支持关键词/标签搜索添加、收藏与最近播放、自定义流地址、可调淡出定时关闭，回主页也能继续收听。"
+zh-CN = "为 Gizlet 掌机做的助眠网络收音机：内置 165 个实测公开电台与备用线路自动切换，支持关键词/标签搜索、收藏与最近播放、预设槽、三套夜间主题、备份与 M3U 导入、可调淡出定时关闭，回主页也能继续收听。"
 
 [names]
 zh-CN = "睡眠电台"
@@ -74,8 +76,8 @@ actions = { zh-CN = "静音或取消静音" }
 
 [[controls]]
 button = "start"
-action = "Search the offline station directory"
-actions = { zh-CN = "打开离线电台目录搜索" }
+action = "Open the main menu (search, presets, backup, settings)"
+actions = { zh-CN = "打开主菜单（搜索、预设、备份、主题、设置）" }
 
 [[packages]]
 target = "aarch64-unknown-linux-gnu"

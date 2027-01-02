@@ -18,6 +18,7 @@ class Station {
     required this.url,
     required this.group,
     this.custom = false,
+    this.urls = const <String>[],
   });
 
   final String id;
@@ -28,6 +29,21 @@ class Station {
   final String url;
   final StationGroup group;
   final bool custom;
+
+  /// Extra stream candidates (mirrors or lower bitrates) from the directory
+  /// or a user backup. Kept const-friendly so `builtins` stays a const list.
+  final List<String> urls;
+
+  /// Ordered candidates: the primary [url] first, then unique valid extras.
+  /// Tried in order when a line fails to start or drops mid-play.
+  List<String> get candidates => urls.isEmpty
+      ? <String>[url]
+      : <String>[
+          url,
+          ...urls.where(
+            (u) => u != url && StationCatalog.validateUrl(u) != null,
+          ),
+        ];
 
   String name(L10n l10n) => l10n.zh ? nameZh : nameEn;
   String subtitle(L10n l10n) => l10n.zh ? subtitleZh : subtitleEn;
@@ -52,21 +68,28 @@ class Station {
         'subtitleEn': subtitleEn,
         'url': url,
         'group': group.name,
+        if (urls.isNotEmpty) 'urls': urls,
       };
 
   factory Station.fromJson(Map<String, Object?> json) {
     final name = (json['nameZh'] as String? ?? '').trim();
+    final primary = json['url'] as String? ?? '';
+    final extras = (json['urls'] as List? ?? const [])
+        .whereType<String>()
+        .where((u) => u != primary && StationCatalog.validateUrl(u) != null)
+        .toList();
     return Station(
       id: json['id'] as String? ?? 'custom-${name.hashCode}',
       nameZh: name.isEmpty ? (json['nameEn'] as String? ?? 'Station') : name,
       nameEn: (json['nameEn'] as String? ?? json['nameZh'] as String? ?? 'Station'),
       subtitleZh: json['subtitleZh'] as String? ?? '',
       subtitleEn: json['subtitleEn'] as String? ?? '',
-      url: json['url'] as String? ?? '',
+      url: primary,
       group: json['group'] == 'regular'
           ? StationGroup.regular
           : StationGroup.relax,
       custom: true,
+      urls: extras,
     );
   }
 }

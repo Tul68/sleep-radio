@@ -1,27 +1,62 @@
 #!/usr/bin/env python3
-"""Build the bundled, offline radio directory.
+"""Build the bundled, offline radio directory and its health report.
 
 Sources (all public, listener-supported services):
   * https://somafm.com/channels.json            channel ids, titles, genres
   * https://api.somafm.com/<id>.pls            real stream URLs for each channel
   * https://stream.radioparadise.com/*         Radio Paradise streams
+  * https://de1.api.radio-browser.info/        community station catalogue
 
 The generated JSON is committed as assets/radio_directory.json, so the app can
-search and add stations without any network request of its own. Run this script
-occasionally to refresh upstream stream URLs; verify a sample before shipping.
+search and add stations without any network request of its own. Every stream
+gets a real HTTP probe (Range GET, audio content type) and the outcome is
+written to assets/directory_health.json, which CI checks.
+
+Usage:
+  python tool/generate_directory.py            # uses cached upstream data
+  python tool/generate_directory.py --probe   # re-probe every stream
+
+Run occasionally to refresh upstream URLs; verify a sample before shipping.
 """
 
 import concurrent.futures
 import json
 import re
 import sys
+import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "radio_directory.json"
+HEALTH_OUT = ROOT / "assets" / "directory_health.json"
 CACHE = ROOT / ".workbuddy" / "dir-cache"
 GENERATED = "2027-01-02"
+TARGET_TOTAL = 165
+RB_API = "https://de1.api.radio-browser.info/json/stations/search"
+
+# (Radio Browser tag, Chinese label, secondary Chinese label, group)
+RB_TAGS = [
+    ("ambient", "氛围", "助眠", "relax"),
+    ("sleep", "助眠", "白噪音", "relax"),
+    ("meditation", "助眠", "氛围", "relax"),
+    ("nature", "自然声", "助眠", "relax"),
+    ("chillout", "休闲", "助眠", "relax"),
+    ("downtempo", "慢拍", "助眠", "relax"),
+    ("new age", "氛围", "新世纪", "relax"),
+    ("classical", "古典", "轻音乐", "relax"),
+    ("piano", "钢琴", "轻音乐", "relax"),
+    ("jazz", "爵士", "休闲", "regular"),
+    ("smooth jazz", "爵士", "休闲", "relax"),
+    ("lounge", "休闲", "爵士", "relax"),
+    ("bossa", "爵士", "世界音乐", "regular"),
+    ("world", "世界音乐", "休闲", "regular"),
+    ("blues", "蓝调", "休闲", "regular"),
+    ("folk", "民谣", "轻音乐", "regular"),
+    ("acoustic", "民谣", "轻音乐", "relax"),
+]
+BLOCKLIST = ("erotica", "porn", "xxx", "sex", "adult", "hardcore", "nsfw")
 
 # (Chinese name, pinyin) for each SomaFM channel id.
 ZH = {
@@ -150,12 +185,110 @@ def cached(name, url):
     return text
 
 
+def all_streams(pls_text):
+    """Every mirror in a PLS, in the order the broadcaster lists them."""
+    return [m.group(1).strip() for m in re.finditer(r"^File\d+=(.+)$", pls_text, re.M)]
+
+
 def first_stream(pls_text):
-    match = re.search(r"^File1=(.+)$", pls_text, re.M)
-    return match.group(1).strip() if match else None
+    streams = all_streams(pls_text)
+    return streams[0] if streams else None
 
 
-def build():
+def alternates(primary, *groups, limit=6):
+    out, seen = [], {primary}
+    for group in groups:
+        for url in group:
+            if url not in seen and url.startswith("https://"):
+                seen.add(url)
+                out.append(url)
+                if len(out) >= limit:
+                    return out
+    return out
+
+
+def rb_candidates():
+    """Community catalogue rows, cached after one fetch per tag."""
+    path = CACHE / "radio-browser.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def fetch(info):
+        tag, label, label2, group = info
+        url = f"{RB_API}?tag={urllib.parse.quote(tag)}&limit=40&hidebroken=true&order=votes&reverse=true"
+        try:
+            return info, json.loads(get(url, timeout=25))
+        except Exception as exc:
+            print(f"radio-browser {tag}: {exc}", file=sys.stderr)
+            return info, []
+
+    merged = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        for info, rows in pool.map(fetch, RB_TAGS):
+            tag, label, label2, group = info
+            for row in rows:
+                url = (row.get("url_resolved") or "").strip()
+                name = (row.get("name") or "").lstrip("#").strip()
+                if (not url.startswith("https://") or row.get("hls") or
+                        not name or any(b in name.lower() for b in BLOCKLIST)):
+                    continue
+                if url not in merged:
+                    merged[url] = {
+                        "url": url,
+                        "name": name[:64],
+                        "tags": sorted({label, label2, tag}),
+                        "group": group,
+                        "bitrate": int(row.get("bitrate") or 128),
+                        "votes": int(row.get("votes") or 0),
+                        "codec": (row.get("codec") or "").upper(),
+                    }
+                else:
+                    merged[url]["tags"] = sorted(set(merged[url]["tags"] + [label, label2]))
+    out = sorted(merged.values(), key=lambda r: (-r["votes"], r["name"]))
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def probe_stream(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "SleepRadio-Directory/1.0",
+        "Range": "bytes=0-1024",
+        "Icy-MetaData": "0",
+    })
+    started = time.time()
+    try:
+        with urllib.request.urlopen(req, timeout=9) as response:
+            content_type = response.headers.get("Content-Type", "")
+            response.read(512)
+            ok = response.status in (200, 206) and any(
+                key in content_type.lower()
+                for key in ("audio", "mpeg", "aac", "ogg", "octet-stream")
+            )
+            return url, {
+                "ok": ok,
+                "status": response.status,
+                "content_type": content_type,
+                "latency_ms": round((time.time() - started) * 1000),
+            }
+    except Exception as exc:
+        return url, {"ok": False, "error": str(exc)[:120]}
+
+
+def probe_all(urls, force=False):
+    path = CACHE / "probe.json"
+    known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    pending = [u for u in urls if force or u not in known]
+    if pending:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+            for url, result in pool.map(probe_stream, pending):
+                known[url] = result
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(known, ensure_ascii=False), encoding="utf-8")
+    return {u: known[u] for u in urls if u in known}
+
+
+def build(force_probe=False):
     channels = json.loads(cached("channels.json", "https://somafm.com/channels.json"))["channels"]
 
     def fetch(channel):
@@ -165,11 +298,18 @@ def build():
                      if p["format"] == "mp3" and p["quality"] == "highest"), None)
         low = next((p for p in playlists
                     if p["format"] == "aacp" and p["quality"] == "low"), None)
-        result = {"channel": channel, "main": None, "low": None}
+        result = {
+            "channel": channel, "main": None, "low": None,
+            "main_all": [], "low_all": [],
+        }
         if main:
-            result["main"] = first_stream(cached(f"{cid}.pls", main["url"]))
+            text = cached(f"{cid}.pls", main["url"])
+            result["main"] = first_stream(text)
+            result["main_all"] = all_streams(text)
         if low:
-            result["low"] = first_stream(cached(f"{cid}-low.pls", low["url"]))
+            text = cached(f"{cid}-low.pls", low["url"])
+            result["low"] = first_stream(text)
+            result["low_all"] = all_streams(text)
         return result
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
@@ -203,6 +343,7 @@ def build():
             "bitrate": bitrate,
             "source": "SomaFM",
             "description": channel["description"],
+            "altUrls": alternates(url, item["main_all"][1:], item["low_all"]),
         })
         if cid in LOW_BITRATE and item["low"]:
             entries.append({
@@ -217,6 +358,7 @@ def build():
                 "bitrate": 32,
                 "source": "SomaFM",
                 "description": channel["description"],
+                "altUrls": alternates(item["low"], item["low_all"][1:], item["main_all"]),
             })
 
     for cid, zh, pinyin, en, url, group, tags in RP:
@@ -232,25 +374,68 @@ def build():
             "bitrate": 128,
             "source": "Radio Paradise",
             "description": "Listener-supported commercial-free radio.",
+            "altUrls": [],
         })
 
+    # Community stations: keep enough probed HTTPS streams to reach a curated
+    # catalogue of about 165 entries, still entirely offline at runtime.
+    needed = max(0, TARGET_TOTAL - len(entries))
+    known_urls = {e["url"] for e in entries}
+    known_urls.update(u for e in entries for u in e.get("altUrls", []))
+    candidates = [r for r in rb_candidates() if r["url"] not in known_urls][:needed * 3]
+    probe_all([r["url"] for r in candidates], force=force_probe)
+    cache = CACHE / "probe.json"
+    probe_result = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
+    for row in candidates:
+        if len(entries) >= TARGET_TOTAL:
+            break
+        if not probe_result.get(row["url"], {}).get("ok"):
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "", row["name"].lower())[:24] or "station"
+        entries.append({
+            "id": f"rb-{slug}-{len(entries)}",
+            "nameZh": row["name"],
+            "nameEn": row["name"],
+            "pinyin": row["name"].lower(),
+            "tags": sorted(set(row["tags"] + ["社区电台"])),
+            "genre": row["tags"][0] if row["tags"] else "other",
+            "group": row["group"],
+            "url": row["url"],
+            "bitrate": row["bitrate"],
+            "source": "Radio Browser",
+            "description": f"Community station · {row['codec'] or 'MP3'} · {row['bitrate']} kbps",
+            "altUrls": [],
+        })
+
+    urls = [e["url"] for e in entries]
+    health = probe_all(urls, force=force_probe)
     return {
-        "schema": 1,
+        "schema": 2,
         "generated": GENERATED,
         "sources": [
             "https://somafm.com/channels.json",
             "https://api.somafm.com/<channel>.pls",
             "https://stream.radioparadise.com/",
+            "https://de1.api.radio-browser.info/",
         ],
         "entries": entries,
+    }, {
+        "schema": 1,
+        "generated": GENERATED,
+        "probed": len(health),
+        "ok": sum(1 for r in health.values() if r.get("ok")),
+        "entries": health,
     }
 
 
 if __name__ == "__main__":
-    data = build()
+    force = "--probe" in sys.argv
+    data, health = build(force_probe=force)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    HEALTH_OUT.write_text(json.dumps(health, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     counts = {}
     for e in data["entries"]:
         counts[e["group"]] = counts.get(e["group"], 0) + 1
     print(f"wrote {OUT} with {len(data['entries'])} entries {counts}")
+    print(f"wrote {HEALTH_OUT}: {health['ok']}/{health['probed']} streams reachable")

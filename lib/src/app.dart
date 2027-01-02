@@ -85,10 +85,7 @@ class _SleepRadioAppState extends State<SleepRadioApp> {
   void _changeLanguage(String? language) {
     final effective = language ?? gizletLanguage();
     final next = L10n.fromLanguage(effective);
-    unawaited(library.updateSettings(RadioSettings(
-      volume: library.settings.volume,
-      fadeSeconds: library.settings.fadeSeconds,
-      resumeLast: library.settings.resumeLast,
+    unawaited(library.updateSettings(library.settings.copyWith(
       language: language,
     )));
     setState(() => l10n = next);
@@ -121,41 +118,47 @@ class _SleepRadioAppState extends State<SleepRadioApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: l10n.appName,
-      debugShowCheckedModeBanner: false,
-      theme: nightTheme(),
-      shortcuts: const <ShortcutActivator, Intent>{},
-      home: GizletInputScope(
-        input: input,
-        child: Scaffold(
-          backgroundColor: nightColors.bg,
-          body: FutureBuilder<void>(
-            future: loadAll,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState != ConnectionState.done) {
-                return Center(
-                  child: CircularProgressIndicator(color: nightColors.accent),
+    return ListenableBuilder(
+      listenable: library,
+      builder: (context, _) {
+        setActivePalette(paletteById(library.settings.theme));
+        return MaterialApp(
+        title: l10n.appName,
+        debugShowCheckedModeBanner: false,
+        theme: nightTheme(),
+        shortcuts: const <ShortcutActivator, Intent>{},
+        home: GizletInputScope(
+          input: input,
+          child: Scaffold(
+            backgroundColor: nightColors.bg,
+            body: FutureBuilder<void>(
+              future: loadAll,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return Center(
+                    child: CircularProgressIndicator(color: nightColors.accent),
+                  );
+                }
+                return SafeArea(
+                  child: SleepRadioShell(
+                    player: player,
+                    library: library,
+                    timer: timer,
+                    l10n: l10n,
+                    directory: directory,
+                    search: search,
+                    languageLabel: languageLabel,
+                    onLanguageChange: _changeLanguage,
+                    clock: widget.clock ?? DateTime.now,
+                    onExit: widget.onExit ?? SystemNavigator.pop,
+                  ),
                 );
-              }
-              return SafeArea(
-                child: SleepRadioShell(
-                  player: player,
-                  library: library,
-                  timer: timer,
-                  l10n: l10n,
-                  directory: directory,
-                  search: search,
-                  languageLabel: languageLabel,
-                  onLanguageChange: _changeLanguage,
-                  clock: widget.clock ?? DateTime.now,
-                  onExit: widget.onExit ?? SystemNavigator.pop,
-                ),
-              );
-            },
+              },
+            ),
           ),
-        ),
       ),
+        );
+      },
     );
   }
 }

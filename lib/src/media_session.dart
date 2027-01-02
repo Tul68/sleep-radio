@@ -21,12 +21,12 @@ class SleepMediaSession {
   L10n l10n;
   final GizletMediaSession session;
 
+  /// Only transport commands are exposed to the system. Switching stations
+  /// from the FN menu / Now Playing dock can interrupt the fade-out timer or
+  /// restart a stream the user settled on, so it stays an in-app L/R action.
   static const actions = {
     MediaAction.play,
     MediaAction.pause,
-    MediaAction.next,
-    MediaAction.previous,
-    MediaAction.skipTo,
     MediaAction.stop,
   };
 
@@ -76,28 +76,12 @@ class SleepMediaSession {
         _paused = null;
         await player.stop(clearCurrent: false);
       case MediaNext():
-        await _step(1);
       case MediaPrevious():
-        await _step(-1);
-      case MediaSkipTo(:final index):
-        final station = player.current ?? _paused;
-        if (station == null) return;
-        final list = library.stations(station.group);
-        if (index < 0 || index >= list.length) return;
-        await _tune(list[index]);
+      case MediaSkipTo():
+        break; // Not advertised; never change stations from the background.
       case MediaSeek():
         break; // Live streams have no seek position.
     }
-  }
-
-  Future<void> _step(int step) async {
-    final station = player.current ?? _paused;
-    if (station == null) return;
-    final list = library.stations(station.group);
-    if (list.isEmpty) return;
-    final index = list.indexWhere((item) => item.id == station.id);
-    final next = index < 0 ? 0 : (index + step + list.length) % list.length;
-    await _tune(list[next]);
   }
 
   Future<void> _tune(Station station) async {

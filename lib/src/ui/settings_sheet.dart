@@ -93,6 +93,11 @@ class SettingsSheet extends StatelessWidget {
                         value: languageLabel,
                         scale: scale,
                       ),
+                      _Row(
+                        label: l10n.settingsTheme,
+                        value: l10n.themeName(library.settings.theme),
+                        scale: scale,
+                      ),
                       SizedBox(height: 8 * scale),
                       Text(
                         l10n.diagTitle,
@@ -131,6 +136,16 @@ class SettingsSheet extends StatelessWidget {
                       _Row(
                         label: l10n.diagLast,
                         value: library.lastStationId ?? l10n.diagNone,
+                        scale: scale,
+                      ),
+                      _Row(
+                        label: l10n.diagLines,
+                        value: '${(player.current?.candidates.length ?? 1) - 1}',
+                        scale: scale,
+                      ),
+                      _Row(
+                        label: l10n.diagAttempt,
+                        value: player.reconnecting ? '${player.attempt}' : '0',
                         scale: scale,
                       ),
                       SizedBox(height: 8 * scale),
