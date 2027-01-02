@@ -63,7 +63,9 @@ Custom stations, favorites, recent stations, settings and the last-tuned station
 
 ## Verification
 
-Desktop / CI: `flutter analyze`, unit tests (including directory search and five layout sizes), golden captures at 1024×768, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing. For the `v0.1.1` stable release, the `.gzl` downloaded from Gizlet Store matched the API sha256; its `CHECKSUMS`, `manifest.json` (version `0.1.1`, `background: ["audio"]`, `entry: flutter-pi`), `flutter-pi.conf`, bundled fonts and runner channels were verified, and the Store page served the four final screenshots.
+Desktop / CI: `flutter analyze`, unit tests (including directory search and five layout sizes), golden captures at 1024×768, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing.
+
+For `v0.2.0` stable the published `.gzl` (16,917,224 B) matched the API sha256 `8d1a8513…e35`; `CHECKSUMS` all passed, `manifest.json` reported version `0.2.0` with `background: ["audio"]`, `entry: flutter-pi`, `flutter-pi.conf` was `logical_size=640x480`, `assets/radio_directory.json` inside the package held all 65 entries, bundled fonts and the four runner channels were present, and the Store page referenced the six final screenshots. `status: ready`, `scan: clean`, `visibility: published` (awaiting editorial approval). The earlier `v0.1.1` release was verified the same way (four screenshots at that time).
 
 Real handheld (needs a Gizlet OS device with background play): physical D-pad/A/B/L/R/Start/Select, screen readability at 640×480 and 720×480, live stream audio, timer fade-out, FN menu "Home, keep playing", Now Playing commands, and returning to the Launcher. Items not yet run on a physical device are reported as untested.
 
