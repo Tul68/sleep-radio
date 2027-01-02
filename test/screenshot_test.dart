@@ -112,6 +112,8 @@ void main() {
           initialGroup: group,
           initialOverlay: overlay,
           initialCountdown: countdown,
+          animateVisualizer: false,
+          visualizerTick: 210,
         ),
       ),
     );

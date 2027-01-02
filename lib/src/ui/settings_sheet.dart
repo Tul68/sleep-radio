@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../radio_controller.dart';
 import '../radio_directory.dart';
+import '../spectrum_source.dart';
 import '../strings.dart';
 import 'theme.dart';
 
@@ -16,6 +17,7 @@ class SettingsSheet extends StatelessWidget {
     required this.l10n,
     required this.scale,
     required this.languageLabel,
+    required this.spectrumSource,
     required this.onClose,
   });
 
@@ -25,6 +27,7 @@ class SettingsSheet extends StatelessWidget {
   final L10n l10n;
   final double scale;
   final String languageLabel;
+  final SpectrumSource spectrumSource;
   final VoidCallback onClose;
 
   @override
@@ -96,6 +99,16 @@ class SettingsSheet extends StatelessWidget {
                       _Row(
                         label: l10n.settingsTheme,
                         value: l10n.themeName(library.settings.theme),
+                        scale: scale,
+                      ),
+                      _Row(
+                        label: l10n.settingsVisualizer,
+                        value: l10n.vizName(library.settings.visualizer),
+                        scale: scale,
+                      ),
+                      _Row(
+                        label: l10n.vizSource,
+                        value: l10n.vizSourceName(spectrumSource.isReal),
                         scale: scale,
                       ),
                       SizedBox(height: 8 * scale),

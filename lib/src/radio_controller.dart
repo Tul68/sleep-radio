@@ -18,6 +18,7 @@ class RadioSettings {
     this.resumeLast = false,
     this.language,
     this.theme = 'night',
+    this.visualizer = 'aura',
   });
 
   final double volume;
@@ -25,6 +26,7 @@ class RadioSettings {
   final bool resumeLast;
   final String? language;
   final String theme;
+  final String visualizer;
 
   static const Object _noValue = Object();
 
@@ -34,6 +36,7 @@ class RadioSettings {
     bool? resumeLast,
     Object? language = _noValue,
     String? theme,
+    String? visualizer,
   }) =>
       RadioSettings(
         volume: (volume ?? this.volume).clamp(0.0, 1.0).toDouble(),
@@ -43,6 +46,7 @@ class RadioSettings {
             ? this.language
             : language as String?,
         theme: theme ?? this.theme,
+        visualizer: visualizer ?? this.visualizer,
       );
 
   Map<String, Object?> toJson() => {
@@ -50,6 +54,7 @@ class RadioSettings {
         'fadeSeconds': fadeSeconds,
         'resumeLast': resumeLast,
         'theme': theme,
+        'visualizer': visualizer,
         if (language != null) 'language': language,
       };
 
@@ -59,6 +64,7 @@ class RadioSettings {
         resumeLast: json['resumeLast'] as bool? ?? false,
         language: json['language'] as String?,
         theme: json['theme'] as String? ?? 'night',
+        visualizer: json['visualizer'] as String? ?? 'aura',
       );
 }
 

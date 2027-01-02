@@ -8,6 +8,8 @@ Second scope (2027-01-02, `0.2.0`), after a real 720×480 handheld photo showed 
 
 Third scope (2027-01-02, `0.3.0`), benchmarked against ChunLei-FM and the author's ChunLei-inspired `mengshu-shuffle`: **165** probed offline streams with up to six real backup lines each, automatic line failover and mid-stream recovery with visible status, three low-light themes, six preset slots, backup export/import and M3U playlist import, and a Start main menu. ChunLei features that need Android APIs (real FFT spectrum, notification console, launcher icon swapping, location-based tuning) or a different runner (GStreamer buffering tiers, recording) are deliberately out of scope; see [ASSETS.md](ASSETS.md) and the project log. No local music library, accounts, remote search API, equalizer or sleep stats.
 
+Fourth scope (2027-01-02, `0.4.0`), after benchmarking Gizlet OS's own runtime and GitHub's audio visualizers: **32-band / 30 fps audio-responsive visualizer** with three looks (bars, aurora rings, orbit), theme-aware palettes, an optional GLES3 fragment shader for the aurora look and a Canvas fallback, plus a persisted on/off/style setting. This is deliberately **audio-responsive animation, not a real FFT**: the runner's `xyz.luan/audioplayers` plugin only exposes transport controls, and its GStreamer bus discards `GST_MESSAGE_ELEMENT`, so `spectrum` messages cannot reach Dart without patching `gizlet/flutter-pi`. `SpectrumSource` is the seam for a later native FFT source (Dart FFI to a PipeWire monitor + PFFFT/kissfft, or a runner-side `spectrum` bypass); the diagnostics sheet always states which source is live. ChunLei-FM's real 16-band FFT needs Media3's PCM bypass, and Milkdrop/projectM-class effects need render-to-texture feedback that Flutter's `FragmentShader` does not offer.
+
 There is no browser (`wasm32-unknown-emscripten`) package: playback uses flutter-pi's GStreamer-backed `xyz.luan/audioplayers` protocol, which has no equivalent in the sandboxed gizlet.io web player. The desktop/web target provides a UI preview only; audio playback is verified on Gizlet OS handhelds.
 
 ## Controls
@@ -27,7 +29,9 @@ Gizlet buttons are read through `gizlet_device_input` v2.4.0 via `GizletInputSco
 
 Desktop native fallback uses device-input's default keys (arrows/WASD, Space/Enter/K = A, Backspace/J = B, I = X, U = Y, Q = L, E = R, O = Select, P = Start). System volume keys work on Gizlet OS while playing.
 
-Inside **Search**: L/R cycle tags, X clears the keyword, Y picks the group a station is added to, Start toggles "this group only", Select switches focus region, B returns. Inside **Settings**: L/R adjust volume, X cycles the fade-out length, Y toggles resume-on-start, Start cycles the language, B returns. Inside **Presets**: A plays the focused slot, Y stores the current station, X clears it, B returns. The gear button in the now-playing bar also opens Settings.
+Inside **Search**: L/R cycle tags, X clears the keyword, Y picks the group a station is added to, Start toggles "this group only", Select switches focus region, B returns. Inside **Settings**: L/R adjust volume, X cycles the fade-out length, Y toggles resume-on-start, Start cycles the language, Select cycles the visualizer, B returns. Inside **Presets**: A plays the focused slot, Y stores the current station, X clears it, B returns. The gear button in the now-playing bar also opens Settings.
+
+The **visualizer** is switched from the Start menu or with Select in Settings, cycling `off → bars → aura → orbit`. Off removes the layer and stops its ticker (zero CPU/GPU cost); the other looks are pure functions of a 30 fps tick and a per-station seed, so they never touch the audio thread and the Store screenshots are reproducible. The aurora look additionally tries `shaders/aurora.frag` via `FragmentProgram.fromAsset` and falls back to Canvas if the runner has no GLES3 runtime-effect support. `RepaintBoundary` keeps it off the station grid's repaint path.
 
 The **Start menu** is the single entry point for directory search, adding a custom station, preset slots, theme switching, backup export/import, M3U import (`GIZLET_SHARED_DIR/playlists/*.m3u|m3u8`, 500-station cap) and settings. Backup is `backup.json` in `GIZLET_SHARED_DIR`; the app falls back to `GIZLET_SAVE_DIR` when the shared directory is missing, per the official shared-downloads rules. Themes are night (default), OLED black and warm amber, all low-light.
 
@@ -45,7 +49,7 @@ Use Flutter **3.47.0** and set `FLUTTER_SDK` or put `flutter` on `PATH`.
 | --- | --- |
 | `./scripts/dev.sh run` | Runs the keyboard-friendly Chrome UI preview |
 | `./scripts/dev.sh build` | Builds the Flutter web app into `build/web/` |
-| `./scripts/dev.sh test` | Runs `flutter analyze` and unit tests incl. directory and multi-size layout tests (`tool/ci.sh` bootstraps Flutter 3.47.0 on ARM64 Linux if needed) |
+| `./scripts/dev.sh test` | Runs `flutter analyze` and unit tests incl. directory, multi-size layout and visualizer budget tests (`tool/ci.sh` bootstraps Flutter 3.47.0 on ARM64 Linux if needed) |
 | `./scripts/dev.sh capture` | Renders the real 1024×768 Store screenshots into `dist/screenshots/` |
 | `./scripts/dev.sh package` | Builds and verifies the `aarch64-unknown-linux-gnu` `lite` `.gzl` in `dist/` (ARM64 Linux host or CI) |
 | `python tool/generate_directory.py [--probe]` | Refreshes `assets/radio_directory.json` (165 curated streams + backup lines) and `assets/directory_health.json` from SomaFM PLS mirrors, Radio Paradise and the Radio Browser community catalogue; `--probe` re-runs the real HTTP reachability check. CI rejects a release whose shipped streams are not all probed OK |
@@ -56,6 +60,8 @@ Use Flutter **3.47.0** and set `FLUTTER_SDK` or put `flutter` on `PATH`.
 - `assets/radio_directory.json` — 165 offline station entries (name, pinyin, tags, genre, group, URL, bitrate, source, `altUrls`).
 - `assets/directory_health.json` — real HTTP probe results for every shipped stream; checked by CI.
 - `lib/src/backup.dart`, `lib/src/shared_dir*.dart` — backup codec, M3U parser and `GIZLET_SHARED_DIR` access.
+- `lib/src/spectrum_source.dart` — `SpectrumSource` seam, `SpectrumFrame`, procedural 32-band source and visualizer style enum.
+- `lib/src/ui/visualizer.dart`, `shaders/aurora.frag` — animated layer (Canvas + optional GLES3 shader) and its fallback.
 - `lib/src/ui/menu_sheet.dart`, `lib/src/ui/presets_sheet.dart`, `lib/src/ui/theme.dart` — Start menu, preset slots and the three palettes.
 - `lib/src/stations.dart` — curated public streams and custom station validation.
 - `lib/src/radio_directory.dart` — directory model, tag list and case-insensitive AND search with prefix ranking.
@@ -72,7 +78,7 @@ Custom stations, favorites, recent stations, settings and the last-tuned station
 
 ## Verification
 
-Desktop / CI: `flutter analyze`, unit tests (directory search, backup/M3U, line failover, five layout sizes with a theme matrix and the two new overlays), a `directory_health.json` check that every shipped stream was probed OK, golden captures at 1024×768, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing.
+Desktop / CI: `flutter analyze`, unit tests (directory search, backup/M3U, line failover, five layout sizes with a theme matrix and the two new overlays, deterministic visualizer frames / 32-band 30 fps budget / style cycle / settings round-trip), a `directory_health.json` check that every shipped stream was probed OK, golden captures at 1024×768 with a frozen visualizer tick, `.gzl` checksum and manifest verification, plus Store API release/install checks after publishing. The shader path is optional and device-unverified; Canvas is the verified renderer.
 
 For `v0.2.0` stable the published `.gzl` (16,917,224 B) matched the API sha256 `8d1a8513…e35`; `CHECKSUMS` all passed, `manifest.json` reported version `0.2.0` with `background: ["audio"]`, `entry: flutter-pi`, `flutter-pi.conf` was `logical_size=640x480`, `assets/radio_directory.json` inside the package held all 65 entries, bundled fonts and the four runner channels were present, and the Store page referenced the six final screenshots. `status: ready`, `scan: clean`, `visibility: published` (awaiting editorial approval). The earlier `v0.1.1` release was verified the same way (four screenshots at that time).
 

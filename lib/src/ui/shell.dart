@@ -9,6 +9,7 @@ import '../radio_directory.dart';
 import '../search_controller.dart';
 import '../shared_dir.dart';
 import '../sleep_timer.dart';
+import '../spectrum_source.dart';
 import '../stations.dart';
 import '../strings.dart';
 import 'menu_sheet.dart';
@@ -18,6 +19,7 @@ import 'settings_sheet.dart';
 import 'station_editor.dart';
 import 'theme.dart';
 import 'timer_sheet.dart';
+import 'visualizer.dart';
 
 enum OverlayMode {
   none,
@@ -52,6 +54,8 @@ class SleepRadioShell extends StatefulWidget {
     this.initialCountdown,
     this.onExit,
     this.backup,
+    this.animateVisualizer = true,
+    this.visualizerTick = 0,
   });
 
   final RadioController player;
@@ -68,6 +72,8 @@ class SleepRadioShell extends StatefulWidget {
   final Duration? initialCountdown;
   final VoidCallback? onExit;
   final BackupService? backup;
+  final bool animateVisualizer;
+  final int visualizerTick;
 
   @override
   State<SleepRadioShell> createState() => _SleepRadioShellState();
@@ -85,6 +91,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
   Duration? frozenCountdown;
 
   late final BackupService backup;
+  late final SpectrumSource spectrumSource = const ProceduralSpectrumSource();
 
   RadioController get player => widget.player;
   RadioLibrary get library => widget.library;
@@ -109,6 +116,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
     player.removeListener(_onPlayerChanged);
     ticker?.cancel();
     toastTimer?.cancel();
+    spectrumSource.dispose();
     super.dispose();
   }
 
@@ -225,6 +233,16 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
     _showToast(l10n.themeName(next.id));
   }
 
+  /// Off -> bars -> aura -> orbit -> off. Turning it off removes the layer
+  /// and stops its ticker, so the visualizer costs nothing when disabled.
+  void _cycleVisualizer() {
+    final next = nextVisualizerStyle(visualizerStyle(library.settings.visualizer));
+    unawaited(library.updateSettings(
+      library.settings.copyWith(visualizer: next.name),
+    ));
+    _showToast(l10n.vizName(next.name));
+  }
+
   Future<void> _exportBackup() async {
     await backup.exportBackup();
     _showToast(l10n.backupExported);
@@ -274,6 +292,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
         MenuAction(l10n.menuPresets, _openPresets),
         MenuAction(l10n.menuSettings, _openSettings),
         MenuAction(l10n.menuTheme, _cycleTheme),
+        MenuAction(l10n.menuVisualizer, _cycleVisualizer),
         MenuAction(l10n.menuExport, () => unawaited(_exportBackup())),
         MenuAction(l10n.menuImport, () => unawaited(_importBackup())),
         MenuAction(l10n.menuM3u, () => unawaited(_importM3u())),
@@ -345,7 +364,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
         final next = options[(index + 1) % options.length];
         widget.onLanguageChange?.call(next == 'auto' ? null : next);
       case GizletButton.select:
-        unawaited(player.toggleMute());
+        _cycleVisualizer();
       default:
         break;
     }
@@ -490,6 +509,19 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
             ),
           child: Stack(
             children: [
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: SpectrumVisualizer(
+                    source: spectrumSource,
+                    style: visualizerStyle(library.settings.visualizer),
+                    palette: activePalette,
+                    active: playingHere,
+                    seed: spectrumSeed(current?.id),
+                    animate: widget.animateVisualizer,
+                    initialTick: widget.visualizerTick,
+                  ),
+                ),
+              ),
               Column(
                 children: [
                   _Header(
@@ -610,6 +642,7 @@ class _SleepRadioShellState extends State<SleepRadioShell> {
                   l10n: l10n,
                   scale: scale,
                   languageLabel: widget.languageLabel,
+                  spectrumSource: spectrumSource,
                   onClose: _closeOverlay,
                 ),
               if (overlay == OverlayMode.menu)

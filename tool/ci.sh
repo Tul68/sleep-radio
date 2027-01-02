@@ -79,7 +79,8 @@ fi
 
 "$flutter" test --no-pub \
   test/stations_test.dart test/sleep_timer_test.dart test/radio_controller_test.dart \
-  test/radio_directory_test.dart test/backup_test.dart test/layout_test.dart
+  test/radio_directory_test.dart test/backup_test.dart test/layout_test.dart \
+  test/visualizer_test.dart
 
 if [[ "$mode" == test ]]; then
   exit

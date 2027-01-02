@@ -100,8 +100,8 @@ class L10n {
   String get settingsLanguage => zh ? '界面语言' : 'Language';
   String get settingsLanguageAuto => zh ? '跟随系统' : 'Follow system';
   String get settingsHint =>
-      zh ? 'L/R 调音量 · X 淡出时长 · Y 恢复播放 · Start 语言 · B 返回'
-         : 'L/R volume · X fade · Y resume · Start language · B back';
+      zh ? 'L/R 调音量 · X 淡出 · Y 恢复 · Start 语言 · Select 可视化 · B 返回'
+         : 'L/R volume · X fade · Y resume · Start language · Select visual · B back';
   String get diagTitle => zh ? '诊断信息' : 'Diagnostics';
   String get diagStatus => zh ? '播放状态' : 'Playback status';
   String get diagUrl => zh ? '当前流' : 'Current stream';
@@ -141,6 +141,20 @@ class L10n {
         'amber' => zh ? '暖琥珀' : 'Warm amber',
         _ => zh ? '夜色' : 'Night',
       };
+
+  // Visualizer
+  String get menuVisualizer => zh ? '切换可视化' : 'Change visualizer';
+  String get settingsVisualizer => zh ? '频谱可视化' : 'Visualizer';
+  String get vizSource => zh ? '频谱来源' : 'Spectrum source';
+  String vizName(String id) => switch (id) {
+        'bars' => zh ? '律动光柱' : 'Bars',
+        'aura' => zh ? '极光光环' : 'Aura',
+        'orbit' => zh ? '星轨' : 'Orbit',
+        _ => zh ? '关闭' : 'Off',
+      };
+  String vizSourceName(bool real) => real
+      ? (zh ? '真实 FFT' : 'Real FFT')
+      : (zh ? '音频响应动画' : 'Audio response');
 
   // Presets
   String get presetsTitle => zh ? '预设槽' : 'Preset slots';
